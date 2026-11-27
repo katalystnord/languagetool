@@ -1596,6 +1596,80 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
       <example>Materialet kan ha varit gräs eller säv.</example>
       <example>Han kunde varit snällare.</example>
     </rule>
+    <rulegroup id="MODAL_PRESENS" name="Infinitiv förväntas efter modalt hjälpverb, inte presens">
+      <!-- A modal auxiliary takes a bare infinitive complement: "kan gå",
+           not "kan går"; "vill ha", not "vill har". Sourced from
+           SweLL-gold (L2 learner essays, error-annotated): M-Verb is the
+           third largest error tag in the corpus, and finite-for-
+           infinitive after a modal is a large share of it (aggregate
+           counts in the notes repo's implementation-plan.md, 2026-11-27).
+           The live checker caught none of it before this rule.
+
+           Same general mechanism as DUBBELSUPINUM and MODAL_UTAN_HA: a
+           closed list of modals as trigger, any VB:PRS-tagged verb as
+           target, the synthesizer producing the infinitive. One optional
+           satsadverbial is allowed between them ("kan inte går").
+
+           Exceptions, each for a known false-positive shape:
+           - the target also has an infinitive reading (deponents and
+             s-passives like "hoppas", "finnas" where present and
+             infinitive coincide or the tagger is unsure);
+           - a subject pronoun follows the target: the modal then ends a
+             subordinate clause and the main clause inverts ("om du vill
+             går vi dit", "om du vill kan vi ses"), where the "present"
+             verb is correct;
+           - the target also has an adverb, conjunction, subjunction or
+             preposition reading: "för" (föra) and "när" (nära) are
+             tagged VB:PRS too, and fired on correct treebank text like
+             "kan för kvinnan vara" and "kan när som helst" (first
+             regression run: 12 hits, all this shape).
+           VB:PRS:PF is included so deponent present forms ("finns")
+           are caught.
+           har/ger/tar/blir/drar/ber have their own sub-rule because the
+           synthesizer also offers the archaic infinitive (hava, giva,
+           taga, bliva, draga, bedja); for exactly these verbs the modern
+           infinitive is the present form minus "r", built directly. -->
+      <rule>
+        <pattern>
+          <token postag="VB:(PRS|PRT)" postag_regexp="yes" regexp="yes">kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde</token>
+          <token min="0" regexp="yes">inte|aldrig|också|alltid|bara|gärna|nog|ju|säkert|kanske|verkligen|faktiskt|även|redan|snart|då</token>
+          <marker>
+            <token postag="VB:PRS(:PF)?" postag_regexp="yes">
+              <exception postag="VB:INF.*" postag_regexp="yes"/>
+              <exception postag="(AB|KN|PP|SN).*" postag_regexp="yes"/>
+              <exception regexp="yes">har|ger|tar|blir|drar|ber</exception>
+              <exception scope="next" regexp="yes">jag|du|han|hon|vi|ni|man|de|dom</exception>
+            </token>
+          </marker>
+        </pattern>
+        <message>Efter ett modalt hjälpverb som "\1" används infinitiv. Menade du: <suggestion><match no="3" postag="VB:PRS(:PF)?" postag_regexp="yes" postag_replace="VB:INF$1"/></suggestion>?</message>
+        <example correction="gå">Hon kan <marker>går</marker> hem nu.</example>
+        <example correction="komma">Han kan inte <marker>kommer</marker> i morgon.</example>
+        <example correction="finnas">Det kan <marker>finns</marker> problem.</example>
+        <example>Hon kan gå hem nu.</example>
+        <example>Du kan när som helst växla tillbaka.</example>
+        <example>Det skulle för övrigt vara intressant.</example>
+        <example>Om du vill går vi dit i morgon.</example>
+        <example>Jag hoppas att du kan hoppas på det.</example>
+      </rule>
+      <rule>
+        <pattern>
+          <token postag="VB:(PRS|PRT)" postag_regexp="yes" regexp="yes">kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde</token>
+          <token min="0" regexp="yes">inte|aldrig|också|alltid|bara|gärna|nog|ju|säkert|kanske|verkligen|faktiskt|även|redan|snart|då</token>
+          <marker>
+            <token regexp="yes">har|ger|tar|blir|drar|ber
+              <exception scope="next" regexp="yes">jag|du|han|hon|vi|ni|man|de|dom</exception>
+            </token>
+          </marker>
+        </pattern>
+        <message>Efter ett modalt hjälpverb som "\1" används infinitiv. Menade du: <suggestion><match no="3" regexp_match="r$" regexp_replace=""/></suggestion>?</message>
+        <example correction="ha">Jag vill <marker>har</marker> en ny jacka.</example>
+        <example correction="ge">Ni ska <marker>ger</marker> mig pengarna tillbaka.</example>
+        <example correction="bli">Det kan <marker>blir</marker> svårt.</example>
+        <example>Jag vill ha en ny jacka.</example>
+        <example>Om du vill har vi tid i morgon.</example>
+      </rule>
+    </rulegroup>
     <rule id="BISATSORDFOLJD_ATT" name="Bisatsordföljd: satsadverbialet 'inte' ska stå före det finita verbet">
       <!-- kth-granska-error-taxonomy.md §11's first sub-pattern:
            adverb placement in subordinate clauses, e.g. "Han sa att
