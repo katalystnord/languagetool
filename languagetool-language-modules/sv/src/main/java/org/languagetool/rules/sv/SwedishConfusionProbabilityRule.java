@@ -52,6 +52,13 @@ public class SwedishConfusionProbabilityRule extends ConfusionProbabilityRule {
       tokenRegex("de|dessa|dom"),
       token("små"),
       posRegex("NN:PLU")
+    ),
+    Arrays.asList(
+      // "mellan dem", "på dem": after a preposition "dem" is always the
+      // right (object) form. Found as the native-text false alarms of
+      // "dem -> de" (Talbanken+LinES, 2026-11-27).
+      posRegex("PP"),
+      token("dem")
     )
   );
 
