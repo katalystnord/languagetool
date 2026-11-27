@@ -127,7 +127,8 @@ public final class TreebankRuleRegressionCheck {
       "APOSTROF_GENITIV",
       "EN_BESTAMD",
       "EN_JJ_SVAG",
-      "DEN_JJ_OBESTAMD"
+      "DEN_JJ_OBESTAMD",
+      "MODAL_PRETERITUM"
     ));
 
     Path treebankDir = Paths.get(System.getProperty("treebank.dir",
