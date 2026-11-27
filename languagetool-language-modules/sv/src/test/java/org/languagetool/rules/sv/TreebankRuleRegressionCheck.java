@@ -81,6 +81,7 @@ public final class TreebankRuleRegressionCheck {
       "MODAL_PRESENS",
       "PREDIKATIV_KONGRUENS",
       "POSSESSIV_NUMERUS",
+      "RIKTNING_DAR_DIT",
       "JJ.OBESTAMD_bestamd.NN",
       "ETT_JJ.UTRUM_t-ord.NN",
       "EN_JJ.NEUTRAL_n-ord.NN",

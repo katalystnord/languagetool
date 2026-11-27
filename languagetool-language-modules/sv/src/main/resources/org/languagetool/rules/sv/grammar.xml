@@ -1923,6 +1923,40 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <example>Vi stöder våra föredragande.</example>
       </rule>
     </rulegroup>
+    <rule id="RIKTNING_DAR_DIT" name="'dit' efter rörelseverb med riktning, inte 'där'">
+      <!-- "Vi flyttade dit förra året", not "flyttade där": a verb of
+           directed motion takes the directional adverb "dit" (to there),
+           not the locative "där" (at there). Sourced from SweLL-gold:
+           där->dit is 32 + 5 (FR) learner corrections, the top
+           substitution the n-gram evaluator could not handle (där/dit,
+           best p=0.943), because the deciding verb is often outside a
+           3-gram window and "där" is far more frequent overall.
+
+           Only verbs whose movement always has a destination are
+           triggers (flytta, resa, åka, komma, flyga, köra in the sense
+           of driving somewhere, ta sig, återvända, skicka). Verbs of
+           manner of motion (gå, springa, promenera, cykla) are left out:
+           "vi promenerade där" (walked around there) is correct. The
+           following token must end the phrase (punctuation, a
+           conjunction or a time expression), which keeps out split
+           particle forms like "där ifrån", "där förbi". -->
+      <pattern>
+        <token inflected="yes" regexp="yes">flytta|resa|åka|komma|flyga|återvända|skicka|ta|köra</token>
+        <token min="0" regexp="yes">sig|också|inte|aldrig|ofta|sedan|sen|direkt|genast|tillbaka</token>
+        <marker>
+          <token>där</token>
+        </marker>
+        <token regexp="yes">\.|,|!|\?|;|och|men|eftersom|för|när|igen|tillsammans|också|med|nästa|idag|igår|imorgon|förra|varje|efter|i|på|som</token>
+      </pattern>
+      <message>Efter ett verb som anger riktning används "dit", inte "där". Menade du: <suggestion>dit</suggestion>?</message>
+      <example correction="dit">Vi flyttade <marker>där</marker> förra året.</example>
+      <example correction="dit">Jag åkte <marker>där</marker> med tåget.</example>
+      <example correction="dit">Hon kom <marker>där</marker> igen.</example>
+      <example>Vi flyttade dit förra året.</example>
+      <example>Vi promenerade där i parken.</example>
+      <example>Vi bodde där i fem år.</example>
+      <example>Han kom där ifrån.</example>
+    </rule>
     <rule id="BISATSORDFOLJD_ATT" name="Bisatsordföljd: satsadverbialet 'inte' ska stå före det finita verbet">
       <!-- kth-granska-error-taxonomy.md §11's first sub-pattern:
            adverb placement in subordinate clauses, e.g. "Han sa att
