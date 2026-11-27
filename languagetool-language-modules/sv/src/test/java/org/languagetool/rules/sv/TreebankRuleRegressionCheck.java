@@ -118,7 +118,13 @@ public final class TreebankRuleRegressionCheck {
       "ELLIPS_BARN_UTBILDNINGSNAMNDEN",
       "DUBBELSUPINUM",
       "MODAL_UTAN_HA",
-      "BISATSORDFOLJD_ATT"
+      "BISATSORDFOLJD_ATT",
+      "DEN_HAR_BESTAMD",
+      "GENITIV_BESTAMD",
+      "RAKNEORD_PLURAL",
+      "ATT_INFINITIV",
+      "HA_SUPINUM",
+      "APOSTROF_GENITIV"
     ));
 
     Path treebankDir = Paths.get(System.getProperty("treebank.dir",
