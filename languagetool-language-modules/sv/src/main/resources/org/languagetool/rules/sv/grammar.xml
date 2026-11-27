@@ -2042,6 +2042,180 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <example>Vänskap är de där människor delar något.</example>
       </rule>
     </rulegroup>
+    <rulegroup id="BESTAMNING_GENUS" name="Bestämningsordet ska ha samma genus som substantivet">
+      <!-- Gender agreement for determiners the article and possessive
+           rules do not cover: den/det (+ här/där) before a definite noun,
+           vilken/vilket, ingen/inget, annan/annat and egen/eget.
+           någon/något were tried and left out: on web text they were
+           mostly pronouns ("Har någon tips", "något pappa har tvättat"). Only nouns with a single gender and no other part of
+           speech take part. SweLL M-Gend. -->
+      <antipattern>
+        <!-- "Jag gav den barnet": "den" is the direct object. -->
+        <token inflected="yes" regexp="yes">ge|ges|skänka|visa|lära|erbjuda|låna|sälja|betala|skicka|ta|lämna|räcka</token>
+        <token regexp="yes">den|det</token>
+      </antipattern>
+      <antipattern>
+        <!-- "Det hunden inte får göra", "det kvinnan just sagt", "den där
+             huvudkontoret är": den/det is a pronoun (what, the one) and the
+             definite noun starts a clause. The determiner reading needs the
+             noun phrase to end there, so any following verb, adverb,
+             pronoun, noun, adjective or unknown word blocks the rule. -->
+        <token regexp="yes">den|det|Den|Det</token>
+        <token min="0" regexp="yes">här|där</token>
+        <token postag="NN:BF.*" postag_regexp="yes"/>
+        <token postag="(VB|AB|PN|NN|JJ|IE).*|UNKNOWN" postag_regexp="yes"/>
+      </antipattern>
+      <antipattern>
+        <!-- "är det fadern som", "Var det kometen?", "blev det etiketten":
+             "det" is the subject after the verb (cleft or inversion). -->
+        <token regexp="yes">är|var|blir|blev|vore|fick|får|gör|gjorde|har|hade|kan|kunde|ska|skulle|måste|vill|ville|bör|borde|lär|torde</token>
+        <token regexp="yes">det|Det</token>
+      </antipattern>
+      <antipattern>
+        <token>bland</token>
+        <token>annat</token>
+      </antipattern>
+      <rule>
+        <pattern>
+          <marker>
+            <token regexp="yes">den|Den</token>
+          </marker>
+          <token min="0" regexp="yes">här|där</token>
+          <token postag="NN:BF:SIN:NOM:NEU" regexp="yes" case_sensitive="yes">[a-zåäöéü]{2,}
+              <exception postag="(NN:.*:UTR|NN:OF|VB|JJ|AB|PP|KN|SN|PN|PM|NL|IE).*" postag_regexp="yes"/>
+          </token>
+        </pattern>
+        <message>Substantivet "\3" är ett ett-ord. Menade du: <suggestion><match no="1" regexp_match="(?iu)den" regexp_replace="det" case_conversion="preserve"/></suggestion>?</message>
+        <example correction="det">Jag bor i <marker>den</marker> huset.</example>
+        <example correction="Det">Vi köpte <marker>Den</marker> här huset.</example>
+        <example>Det hunden inte får göra är att skälla.</example>
+        <example>Jag bor i det huset.</example>
+      </rule>
+      <rule>
+        <pattern>
+          <marker>
+            <token regexp="yes">det|Det</token>
+          </marker>
+          <token min="0" regexp="yes">här|där</token>
+          <token postag="NN:BF:SIN:NOM:UTR" regexp="yes" case_sensitive="yes">[a-zåäöéü]{2,}
+              <exception postag="(NN:.*:NEU|NN:OF|VB|JJ|AB|PP|KN|SN|PN|PM|NL|IE).*" postag_regexp="yes"/>
+          </token>
+        </pattern>
+        <message>Substantivet "\3" är ett en-ord. Menade du: <suggestion><match no="1" regexp_match="(?iu)det" regexp_replace="den" case_conversion="preserve"/></suggestion>?</message>
+        <example correction="den">Jag gillar <marker>det</marker> bilen.</example>
+        <example>Jag gillar den bilen.</example>
+        <example>Enligt honom är det fadern som bestämmer.</example>
+        <example>Vi åt bland annat strömming.</example>
+      </rule>
+      <rule>
+        <pattern>
+          <marker>
+            <token regexp="yes">vilken|Vilken<exception scope="previous" postag="PP.*" postag_regexp="yes"/></token>
+          </marker>
+          <token postag="NN:OF:SIN:NOM:NEU" regexp="yes" case_sensitive="yes">[a-zåäöéü]{2,}
+              <exception postag="(NN:.*:UTR|NN:BF|VB|JJ|AB|PP|KN|SN|PN|PM|NL|IE).*" postag_regexp="yes"/>
+          </token>
+        </pattern>
+        <message>Substantivet "\2" är ett ett-ord. Menade du: <suggestion><match no="1" regexp_match="(?iu)vilken" regexp_replace="vilket" case_conversion="preserve"/></suggestion>?</message>
+        <example correction="Vilket"><marker>Vilken</marker> hus bor du i?</example>
+        <example>Vilket hus bor du i?</example>
+      </rule>
+      <rule>
+        <pattern>
+          <marker>
+            <token regexp="yes">vilket|Vilket<exception scope="previous" postag="PP.*" postag_regexp="yes"/></token>
+          </marker>
+          <token postag="NN:OF:SIN:NOM:UTR" regexp="yes" case_sensitive="yes">[a-zåäöéü]{2,}
+              <exception postag="(NN:.*:NEU|NN:BF|VB|JJ|AB|PP|KN|SN|PN|PM|NL|IE).*" postag_regexp="yes"/>
+              <exception regexp="yes">fotografi|ting</exception>
+          </token>
+        </pattern>
+        <message>Substantivet "\2" är ett en-ord. Menade du: <suggestion><match no="1" regexp_match="(?iu)vilket" regexp_replace="vilken" case_conversion="preserve"/></suggestion>?</message>
+        <example correction="vilken">Jag vet inte <marker>vilket</marker> bil hon har.</example>
+        <example>Jag vet inte vilken bil hon har.</example>
+      </rule>
+      <rule>
+        <pattern>
+          <marker>
+            <token regexp="yes">ingen|Ingen</token>
+          </marker>
+          <token postag="NN:OF:SIN:NOM:NEU" regexp="yes" case_sensitive="yes">[a-zåäöéü]{2,}
+              <exception postag="(NN:.*:UTR|NN:BF|VB|JJ|AB|PP|KN|SN|PN|PM|NL|IE).*" postag_regexp="yes"/>
+          </token>
+        </pattern>
+        <message>Substantivet "\2" är ett ett-ord. Menade du: <suggestion><match no="1" regexp_match="(?iu)ingen" regexp_replace="inget" case_conversion="preserve"/></suggestion>?</message>
+        <example correction="inget">Det finns <marker>ingen</marker> hus här.</example>
+        <example>Det finns inget hus här.</example>
+      </rule>
+      <rule>
+        <pattern>
+          <marker>
+            <token regexp="yes">inget|Inget</token>
+          </marker>
+          <token postag="NN:OF:SIN:NOM:UTR" regexp="yes" case_sensitive="yes">[a-zåäöéü]{2,}
+              <exception postag="(NN:.*:NEU|NN:BF|VB|JJ|AB|PP|KN|SN|PN|PM|NL|IE).*" postag_regexp="yes"/>
+              <exception regexp="yes">fotografi|ting</exception>
+          </token>
+        </pattern>
+        <message>Substantivet "\2" är ett en-ord. Menade du: <suggestion><match no="1" regexp_match="(?iu)inget" regexp_replace="ingen" case_conversion="preserve"/></suggestion>?</message>
+        <example correction="ingen">Det finns <marker>inget</marker> bil här.</example>
+        <example>Det finns ingen bil här.</example>
+      </rule>
+      <rule>
+        <pattern>
+          <marker>
+            <token regexp="yes">annan|Annan</token>
+          </marker>
+          <token postag="NN:OF:SIN:NOM:NEU" regexp="yes" case_sensitive="yes">[a-zåäöéü]{2,}
+              <exception postag="(NN:.*:UTR|NN:BF|VB|JJ|AB|PP|KN|SN|PN|PM|NL|IE).*" postag_regexp="yes"/>
+          </token>
+        </pattern>
+        <message>Substantivet "\2" är ett ett-ord. Menade du: <suggestion><match no="1" regexp_match="(?iu)annan" regexp_replace="annat" case_conversion="preserve"/></suggestion>?</message>
+        <example correction="annat">Det är en <marker>annan</marker> problem.</example>
+        <example>Det är ett annat problem.</example>
+      </rule>
+      <rule>
+        <pattern>
+          <marker>
+            <token regexp="yes">annat|Annat</token>
+          </marker>
+          <token postag="NN:OF:SIN:NOM:UTR" regexp="yes" case_sensitive="yes">[a-zåäöéü]{2,}
+              <exception postag="(NN:.*:NEU|NN:BF|VB|JJ|AB|PP|KN|SN|PN|PM|NL|IE).*" postag_regexp="yes"/>
+              <exception regexp="yes">fotografi|ting</exception>
+          </token>
+        </pattern>
+        <message>Substantivet "\2" är ett en-ord. Menade du: <suggestion><match no="1" regexp_match="(?iu)annat" regexp_replace="annan" case_conversion="preserve"/></suggestion>?</message>
+        <example correction="annan">Vi ses en <marker>annat</marker> dag.</example>
+        <example>Vi ses en annan dag.</example>
+      </rule>
+      <rule>
+        <pattern>
+          <marker>
+            <token regexp="yes">egen|Egen</token>
+          </marker>
+          <token postag="NN:OF:SIN:NOM:NEU" regexp="yes" case_sensitive="yes">[a-zåäöéü]{2,}
+              <exception postag="(NN:.*:UTR|NN:BF|VB|JJ|AB|PP|KN|SN|PN|PM|NL|IE).*" postag_regexp="yes"/>
+          </token>
+        </pattern>
+        <message>Substantivet "\2" är ett ett-ord. Menade du: <suggestion><match no="1" regexp_match="(?iu)egen" regexp_replace="eget" case_conversion="preserve"/></suggestion>?</message>
+        <example correction="eget">Alla har sitt <marker>egen</marker> kök.</example>
+        <example>Alla har sitt eget kök.</example>
+      </rule>
+      <rule>
+        <pattern>
+          <marker>
+            <token regexp="yes">eget|Eget</token>
+          </marker>
+          <token postag="NN:OF:SIN:NOM:UTR" regexp="yes" case_sensitive="yes">[a-zåäöéü]{2,}
+              <exception postag="(NN:.*:NEU|NN:BF|VB|JJ|AB|PP|KN|SN|PN|PM|NL|IE).*" postag_regexp="yes"/>
+              <exception regexp="yes">fotografi|ting</exception>
+          </token>
+        </pattern>
+        <message>Substantivet "\2" är ett en-ord. Menade du: <suggestion><match no="1" regexp_match="(?iu)eget" regexp_replace="egen" case_conversion="preserve"/></suggestion>?</message>
+        <example correction="egen">De har en <marker>eget</marker> bil.</example>
+        <example>De har en egen bil.</example>
+      </rule>
+    </rulegroup>
     <rulegroup id="EN_BESTAMD" name="Obestämd artikel följs av obestämd form">
       <!-- "en bil", not "en bilen"; "ett hus", not "ett huset". A common
            learner error (SweLL M-Def). "en" is also the generic pronoun

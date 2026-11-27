@@ -2,3 +2,6 @@
 # This does not add words to the spell checker, see hunspell/spelling.txt for that.
 # File Encoding: UTF-8
 # Format: three tab-separated fields: fullform baseform postags
+# urin is utrum (SAOL: urin -en); the DSSO entry had it as neuter.
+urin	urin	NN:OF:SIN:NOM:UTR
+urins	urin	NN:OF:SIN:GEN:UTR
