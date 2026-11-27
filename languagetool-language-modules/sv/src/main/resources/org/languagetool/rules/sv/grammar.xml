@@ -1147,6 +1147,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
       <pattern>
         <token>sin</token>
         <token postag="NN:OF:S.*:NEU" postag_regexp="yes">
+          <exception postag="NN:.*:UTR" postag_regexp="yes"/>
           <!-- "grund" (foundation/basis) is overwhelmingly used as utrum
                ("sin grund" = its basis, in the very common "ha sin grund
                i" construction); it also has a genuine but rare neuter
@@ -1163,6 +1164,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
       <pattern>
         <token>sitt</token>
         <token postag="NN:OF:S.*:UTR" postag_regexp="yes">
+          <exception postag="NN:.*:NEU" postag_regexp="yes"/>
           <!-- "för" is overwhelmingly a preposition/conjunction/adverb; its
                rare noun reading ("en för" = a ship's bow) false-matched
                "göra sitt för att ..." (a fixed idiom, "do one's part",
@@ -1179,6 +1181,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
       <pattern>
         <token>min</token>
         <token postag="NN:OF:S.*:NEU" postag_regexp="yes">
+          <exception postag="NN:.*:UTR" postag_regexp="yes"/>
           <!-- "grund": same ambiguity as SIN.NEUTRAL_n-ord.NN above. "var"
                is overwhelmingly the past tense of "vara" (was), but has a
                real, rare neuter noun reading ("var" = pus, medical), which
@@ -1199,17 +1202,20 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
       <pattern>
         <token>mitt</token>
         <token postag="NN:OF:S.*:UTR" postag_regexp="yes">
+          <exception postag="NN:.*:NEU" postag_regexp="yes"/>
           <!-- same "för" ambiguity as SITT.UTRUM_t-ord.NN above -->
           <exception>för</exception>
         </token>
       </pattern>
       <message>Substantivet "\2" är utrum (en-ord) och styr då "min" istället för "mitt". Menade du: <suggestion>min \2</suggestion>?</message>
       <example correction="min bil">Jag sålde <marker>mitt bil</marker>.</example>
+      <example>Det som påverkar mitt val av kläder är priset.</example>
     </rule>
     <rule id="DIN.NEUTRAL_n-ord.NN" name="Rätt genus på possessivpronomen (din/ditt)">
       <pattern>
         <token>din</token>
         <token postag="NN:OF:S.*:NEU" postag_regexp="yes">
+          <exception postag="NN:.*:UTR" postag_regexp="yes"/>
           <exception regexp="yes">grund|var</exception>
         </token>
       </pattern>
@@ -1220,16 +1226,19 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
       <pattern>
         <token>ditt</token>
         <token postag="NN:OF:S.*:UTR" postag_regexp="yes">
+          <exception postag="NN:.*:NEU" postag_regexp="yes"/>
           <exception>för</exception>
         </token>
       </pattern>
       <message>Substantivet "\2" är utrum (en-ord) och styr då "din" istället för "ditt". Menade du: <suggestion>din \2</suggestion>?</message>
       <example correction="din bil">Du sålde <marker>ditt bil</marker>.</example>
+      <example>Om ditt val av kläder är annorlunda än normen.</example>
     </rule>
     <rule id="VAR.NEUTRAL_n-ord.NN" name="Rätt genus på possessivpronomen (vår/vårt)">
       <pattern>
         <token>vår</token>
         <token postag="NN:OF:S.*:NEU" postag_regexp="yes">
+          <exception postag="NN:.*:UTR" postag_regexp="yes"/>
           <!-- same "grund"/"var" ambiguities as the other NEU-matching
                possessive rules above -->
           <exception regexp="yes">grund|var</exception>
@@ -1242,6 +1251,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
       <pattern>
         <token>vårt</token>
         <token postag="NN:OF:S.*:UTR" postag_regexp="yes">
+          <exception postag="NN:.*:NEU" postag_regexp="yes"/>
           <exception>för</exception>
         </token>
       </pattern>
@@ -1252,6 +1262,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
       <pattern>
         <token>er</token>
         <token postag="NN:OF:S.*:NEU" postag_regexp="yes">
+          <exception postag="NN:.*:UTR" postag_regexp="yes"/>
           <!-- "er" is riskier than the other possessives: it doubles as the
                object-pronoun form of "ni" (you), so "vi bryr er om ...",
                "jag ger er ..." etc. are extremely common and put all sorts
@@ -1299,6 +1310,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
       <pattern>
         <token>ert</token>
         <token postag="NN:OF:S.*:UTR" postag_regexp="yes">
+          <exception postag="NN:.*:NEU" postag_regexp="yes"/>
           <exception>för</exception>
         </token>
       </pattern>
