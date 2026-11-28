@@ -130,7 +130,8 @@ public final class TreebankRuleRegressionCheck {
       "DEN_JJ_OBESTAMD",
       "MODAL_PRETERITUM",
       "BESTAMNING_GENUS",
-      "HUVUDSATS_ADVERB_FORE_VERB"
+      "HUVUDSATS_ADVERB_FORE_VERB",
+      "V2_INVERSION_ADVERB"
     ));
 
     Path treebankDir = Paths.get(System.getProperty("treebank.dir",
