@@ -2202,6 +2202,23 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <example>Alla har sitt eget kök.</example>
       </rule>
       <rule>
+        <!-- A neuter determiner settles the gender, so nouns with a stray
+             adjective reading ("rum", also "rum sjö") are fine here. -->
+        <pattern>
+          <token regexp="yes">sitt|mitt|ditt|vårt|ert|ett</token>
+          <marker>
+            <token regexp="yes">egen|Egen</token>
+          </marker>
+          <token postag="NN:OF:SIN:NOM:NEU" regexp="yes" case_sensitive="yes">[a-zåäöéü]{2,}
+              <exception postag="(NN:.*:UTR|NN:BF|VB|AB|PP|KN|SN|PN|PM|NL|IE).*" postag_regexp="yes"/>
+          </token>
+        </pattern>
+        <message>Substantivet "\3" är ett ett-ord. Menade du: <suggestion><match no="2" regexp_match="(?iu)egen" regexp_replace="eget" case_conversion="preserve"/></suggestion>?</message>
+        <example correction="eget">Alla har sitt <marker>egen</marker> rum.</example>
+        <example>Alla har sitt eget rum.</example>
+        <example>Barnen har sina egna rum.</example>
+      </rule>
+      <rule>
         <pattern>
           <marker>
             <token regexp="yes">eget|Eget</token>
