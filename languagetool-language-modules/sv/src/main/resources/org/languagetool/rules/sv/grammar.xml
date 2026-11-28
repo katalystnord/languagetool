@@ -3547,7 +3547,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
           <marker>
             <token case_sensitive="yes">de</token>
           </marker>
-          <token regexp="yes">och|eller|som|också|själva|alla|med|på|till|från|igen|igår|idag|imorgon|ofta|länge|förut|sedan|sen|ibland|om|men|innan|när|att</token>
+          <token regexp="yes">och|eller|som|också|själva|alla|med|på|till|från|igen|igår|idag|imorgon|länge|förut|sedan|sen|om|men|innan|när|att</token>
         </pattern>
         <message>Efter en preposition används objektsformen. Menade du: <suggestion>dem</suggestion>?</message>
         <example correction="dem">Jag pratade med <marker>de</marker> igår.</example>
