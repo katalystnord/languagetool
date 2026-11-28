@@ -1944,7 +1944,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
           <marker>
             <token postag="PN" regexp="yes">mina|dina|sina|våra|era</token>
           </marker>
-          <token postag="NN:OF:SIN:NOM:UTR" postag_regexp="yes">
+          <token postag="NN:OF:SIN:NOM:UTR">
             <exception postag="NN:.*:PLU.*" postag_regexp="yes"/>
             <exception postag="(JJ:BF|JJ:P|AB|PP|KN).*" postag_regexp="yes"/>
             <exception regexp="yes">.*(ande|ende)</exception>
@@ -1973,14 +1973,14 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <token regexp="yes">här|där</token>
       </antipattern>
       <antipattern>
-        <token regexp="yes">den|det|de|dom|Den|Det|De|Dom</token>
+        <token regexp="yes">den|det|de|dom</token>
         <token>där</token>
         <token postag="NN.*" postag_regexp="yes"/>
         <token postag="VB:(PRS|PRT).*" postag_regexp="yes"/>
       </antipattern>
       <rule>
         <pattern>
-          <token regexp="yes">den|Den</token>
+          <token>den</token>
           <token regexp="yes">här|där</token>
           <marker>
             <token postag="NN:OF:SIN:NOM:UTR">
@@ -2000,7 +2000,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
       </rule>
       <rule>
         <pattern>
-          <token regexp="yes">det|Det</token>
+          <token>det</token>
           <token regexp="yes">här|där</token>
           <marker>
             <token postag="NN:OF:SIN:NOM:NEU">
@@ -2022,7 +2022,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
       </rule>
       <rule>
         <pattern>
-          <token regexp="yes">de|De|dom|Dom</token>
+          <token regexp="yes">de|dom</token>
           <token regexp="yes">här|där</token>
           <marker>
             <token postag="NN:OF:PLU:NOM:.*" postag_regexp="yes">
@@ -2060,7 +2060,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
              definite noun starts a clause. The determiner reading needs the
              noun phrase to end there, so any following verb, adverb,
              pronoun, noun, adjective or unknown word blocks the rule. -->
-        <token regexp="yes">den|det|Den|Det</token>
+        <token regexp="yes">den|det</token>
         <token min="0" regexp="yes">här|där</token>
         <token postag="NN:BF.*" postag_regexp="yes"/>
         <token postag="(VB|AB|PN|NN|JJ|IE).*|UNKNOWN" postag_regexp="yes"/>
@@ -2069,7 +2069,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <!-- "är det fadern som", "Var det kometen?", "blev det etiketten":
              "det" is the subject after the verb (cleft or inversion). -->
         <token regexp="yes">är|var|blir|blev|vore|fick|får|gör|gjorde|har|hade|kan|kunde|ska|skulle|måste|vill|ville|bör|borde|lär|torde</token>
-        <token regexp="yes">det|Det</token>
+        <token>det</token>
       </antipattern>
       <antipattern>
         <token>bland</token>
@@ -2078,10 +2078,10 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
       <rule>
         <pattern>
           <marker>
-            <token regexp="yes">den|Den</token>
+            <token>den</token>
           </marker>
           <token min="0" regexp="yes">här|där</token>
-          <token postag="NN:BF:SIN:NOM:NEU" regexp="yes" case_sensitive="yes">[a-zåäöéü]{2,}
+          <token postag="NN:BF:SIN:NOM:NEU" regexp="yes" case_sensitive="yes">[a-zåäöéü]{2,60}
               <exception postag="(NN:.*:UTR|NN:OF|VB|JJ|AB|PP|KN|SN|PN|PM|NL|IE).*" postag_regexp="yes"/>
           </token>
         </pattern>
@@ -2094,10 +2094,10 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
       <rule>
         <pattern>
           <marker>
-            <token regexp="yes">det|Det</token>
+            <token>det</token>
           </marker>
           <token min="0" regexp="yes">här|där</token>
-          <token postag="NN:BF:SIN:NOM:UTR" regexp="yes" case_sensitive="yes">[a-zåäöéü]{2,}
+          <token postag="NN:BF:SIN:NOM:UTR" regexp="yes" case_sensitive="yes">[a-zåäöéü]{2,60}
               <exception postag="(NN:.*:NEU|NN:OF|VB|JJ|AB|PP|KN|SN|PN|PM|NL|IE).*" postag_regexp="yes"/>
           </token>
         </pattern>
@@ -2110,9 +2110,9 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
       <rule>
         <pattern>
           <marker>
-            <token regexp="yes">vilken|Vilken<exception scope="previous" postag="PP.*" postag_regexp="yes"/></token>
+            <token>vilken<exception scope="previous" postag="PP.*" postag_regexp="yes"/></token>
           </marker>
-          <token postag="NN:OF:SIN:NOM:NEU" regexp="yes" case_sensitive="yes">[a-zåäöéü]{2,}
+          <token postag="NN:OF:SIN:NOM:NEU" regexp="yes" case_sensitive="yes">[a-zåäöéü]{2,60}
               <exception postag="(NN:.*:UTR|NN:BF|VB|JJ|AB|PP|KN|SN|PN|PM|NL|IE).*" postag_regexp="yes"/>
           </token>
         </pattern>
@@ -2123,9 +2123,9 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
       <rule>
         <pattern>
           <marker>
-            <token regexp="yes">vilket|Vilket<exception scope="previous" postag="PP.*" postag_regexp="yes"/></token>
+            <token>vilket<exception scope="previous" postag="PP.*" postag_regexp="yes"/></token>
           </marker>
-          <token postag="NN:OF:SIN:NOM:UTR" regexp="yes" case_sensitive="yes">[a-zåäöéü]{2,}
+          <token postag="NN:OF:SIN:NOM:UTR" regexp="yes" case_sensitive="yes">[a-zåäöéü]{2,60}
               <exception postag="(NN:.*:NEU|NN:BF|VB|JJ|AB|PP|KN|SN|PN|PM|NL|IE).*" postag_regexp="yes"/>
               <exception regexp="yes">fotografi|ting</exception>
           </token>
@@ -2137,9 +2137,9 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
       <rule>
         <pattern>
           <marker>
-            <token regexp="yes">ingen|Ingen</token>
+            <token>ingen</token>
           </marker>
-          <token postag="NN:OF:SIN:NOM:NEU" regexp="yes" case_sensitive="yes">[a-zåäöéü]{2,}
+          <token postag="NN:OF:SIN:NOM:NEU" regexp="yes" case_sensitive="yes">[a-zåäöéü]{2,60}
               <exception postag="(NN:.*:UTR|NN:BF|VB|JJ|AB|PP|KN|SN|PN|PM|NL|IE).*" postag_regexp="yes"/>
           </token>
         </pattern>
@@ -2150,9 +2150,9 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
       <rule>
         <pattern>
           <marker>
-            <token regexp="yes">inget|Inget</token>
+            <token>inget</token>
           </marker>
-          <token postag="NN:OF:SIN:NOM:UTR" regexp="yes" case_sensitive="yes">[a-zåäöéü]{2,}
+          <token postag="NN:OF:SIN:NOM:UTR" regexp="yes" case_sensitive="yes">[a-zåäöéü]{2,60}
               <exception postag="(NN:.*:NEU|NN:BF|VB|JJ|AB|PP|KN|SN|PN|PM|NL|IE).*" postag_regexp="yes"/>
               <exception regexp="yes">fotografi|ting</exception>
           </token>
@@ -2164,9 +2164,9 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
       <rule>
         <pattern>
           <marker>
-            <token regexp="yes">annan|Annan</token>
+            <token>annan</token>
           </marker>
-          <token postag="NN:OF:SIN:NOM:NEU" regexp="yes" case_sensitive="yes">[a-zåäöéü]{2,}
+          <token postag="NN:OF:SIN:NOM:NEU" regexp="yes" case_sensitive="yes">[a-zåäöéü]{2,60}
               <exception postag="(NN:.*:UTR|NN:BF|VB|JJ|AB|PP|KN|SN|PN|PM|NL|IE).*" postag_regexp="yes"/>
           </token>
         </pattern>
@@ -2177,9 +2177,9 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
       <rule>
         <pattern>
           <marker>
-            <token regexp="yes">annat|Annat</token>
+            <token>annat</token>
           </marker>
-          <token postag="NN:OF:SIN:NOM:UTR" regexp="yes" case_sensitive="yes">[a-zåäöéü]{2,}
+          <token postag="NN:OF:SIN:NOM:UTR" regexp="yes" case_sensitive="yes">[a-zåäöéü]{2,60}
               <exception postag="(NN:.*:NEU|NN:BF|VB|JJ|AB|PP|KN|SN|PN|PM|NL|IE).*" postag_regexp="yes"/>
               <exception regexp="yes">fotografi|ting</exception>
           </token>
@@ -2191,9 +2191,9 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
       <rule>
         <pattern>
           <marker>
-            <token regexp="yes">egen|Egen</token>
+            <token>egen</token>
           </marker>
-          <token postag="NN:OF:SIN:NOM:NEU" regexp="yes" case_sensitive="yes">[a-zåäöéü]{2,}
+          <token postag="NN:OF:SIN:NOM:NEU" regexp="yes" case_sensitive="yes">[a-zåäöéü]{2,60}
               <exception postag="(NN:.*:UTR|NN:BF|VB|JJ|AB|PP|KN|SN|PN|PM|NL|IE).*" postag_regexp="yes"/>
           </token>
         </pattern>
@@ -2207,9 +2207,9 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <pattern>
           <token regexp="yes">sitt|mitt|ditt|vårt|ert|ett</token>
           <marker>
-            <token regexp="yes">egen|Egen</token>
+            <token>egen</token>
           </marker>
-          <token postag="NN:OF:SIN:NOM:NEU" regexp="yes" case_sensitive="yes">[a-zåäöéü]{2,}
+          <token postag="NN:OF:SIN:NOM:NEU" regexp="yes" case_sensitive="yes">[a-zåäöéü]{2,60}
               <exception postag="(NN:.*:UTR|NN:BF|VB|AB|PP|KN|SN|PN|PM|NL|IE).*" postag_regexp="yes"/>
           </token>
         </pattern>
@@ -2221,9 +2221,9 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
       <rule>
         <pattern>
           <marker>
-            <token regexp="yes">eget|Eget</token>
+            <token>eget</token>
           </marker>
-          <token postag="NN:OF:SIN:NOM:UTR" regexp="yes" case_sensitive="yes">[a-zåäöéü]{2,}
+          <token postag="NN:OF:SIN:NOM:UTR" regexp="yes" case_sensitive="yes">[a-zåäöéü]{2,60}
               <exception postag="(NN:.*:NEU|NN:BF|VB|JJ|AB|PP|KN|SN|PN|PM|NL|IE).*" postag_regexp="yes"/>
               <exception regexp="yes">fotografi|ting</exception>
           </token>
@@ -2239,16 +2239,16 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
            ("Det ger en känslan av frihet": gives one the feeling), so
            ditransitive verbs before it are excepted. -->
       <antipattern>
-        <token inflected="yes" regexp="yes">ge|ges|visa|lära|påminna|skänka|låta|ge|erbjuda|bjuda|kosta|spara|ta</token>
+        <token inflected="yes" regexp="yes">ge|ges|visa|lära|påminna|skänka|låta|erbjuda|bjuda|kosta|spara|ta</token>
         <token regexp="yes">en|ett</token>
       </antipattern>
       <rule>
         <pattern>
-          <token regexp="yes">en|En
+          <token>en
             <exception scope="previous" regexp="yes">av|var|och|såväl|varken|än|som|till|med</exception>
           </token>
           <marker>
-            <token postag="NN:BF:SIN:NOM:UTR" regexp="yes" case_sensitive="yes">[a-zåäö]{3,}
+            <token postag="NN:BF:SIN:NOM:UTR" regexp="yes" case_sensitive="yes">[a-zåäö]{3,60}
               <exception postag="(NN:OF|VB|JJ|AB|PP|KN|SN|PN|PM|NL|IE).*" postag_regexp="yes"/>
               <exception scope="next" postag="NN.*|UNKNOWN" postag_regexp="yes"/>
             </token>
@@ -2262,11 +2262,11 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
       </rule>
       <rule>
         <pattern>
-          <token regexp="yes">ett|Ett
+          <token>ett
             <exception scope="previous" regexp="yes">av|var|och|såväl|varken|än|som</exception>
           </token>
           <marker>
-            <token postag="NN:BF:SIN:NOM:NEU" regexp="yes" case_sensitive="yes">[a-zåäö]{3,}
+            <token postag="NN:BF:SIN:NOM:NEU" regexp="yes" case_sensitive="yes">[a-zåäö]{3,60}
               <exception postag="(NN:OF|VB|JJ|AB|PP|KN|SN|PN|PM|NL|IE).*" postag_regexp="yes"/>
               <exception scope="next" postag="NN.*|UNKNOWN" postag_regexp="yes"/>
             </token>
@@ -2285,11 +2285,11 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
            excepted. -->
       <rule>
         <pattern>
-          <token regexp="yes">en|En</token>
+          <token>en</token>
           <marker>
             <token postag="JJ:BF" regexp="yes" case_sensitive="yes">[a-zåäö]+a
               <exception postag="(JJ:PU|JJ:PN|JJ:S|NN|VB|AB|PP|KN|PN|NL|RO).*" postag_regexp="yes"/>
-              <exception regexp="yes">enda|sista|första|andra|tredje|fjärde|femte|nästa|förra|hela|halva|samma|bägge|båda|egna|ena|stackars|extra|bra|gratis|äkta|annorlunda|noga|sakta|stilla|ringa|.*ande|.*ende</exception>
+              <exception regexp="yes">enda|sista|första|andra|nästa|förra|hela|halva|samma|båda|egna|ena|extra|bra|äkta|annorlunda|noga|sakta|stilla|ringa|.*ande|.*ende</exception>
             </token>
           </marker>
           <token postag="NN:OF:SIN:NOM:.*" postag_regexp="yes"/>
@@ -2302,11 +2302,11 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
       </rule>
       <rule>
         <pattern>
-          <token regexp="yes">ett|Ett</token>
+          <token>ett</token>
           <marker>
             <token postag="JJ:BF" regexp="yes" case_sensitive="yes">[a-zåäö]+a
               <exception postag="(JJ:PU|JJ:PN|JJ:S|NN|VB|AB|PP|KN|PN|NL|RO).*" postag_regexp="yes"/>
-              <exception regexp="yes">enda|sista|första|andra|tredje|fjärde|femte|nästa|förra|hela|halva|samma|bägge|båda|egna|ena|stackars|extra|bra|gratis|äkta|annorlunda|noga|sakta|stilla|ringa|.*ande|.*ende</exception>
+              <exception regexp="yes">enda|sista|första|andra|nästa|förra|hela|halva|samma|båda|egna|ena|extra|bra|äkta|annorlunda|noga|sakta|stilla|ringa|.*ande|.*ende</exception>
             </token>
           </marker>
           <token postag="NN:OF:SIN:NOM:.*" postag_regexp="yes"/>
@@ -2327,7 +2327,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
            (AbstractPatternRulePerformer), and "av" (AB, PP) or "med"
            (AB, NN, PP) list the adverb first. -->
       <antipattern>
-        <token regexp="yes">den|det|de|Den|Det|De</token>
+        <token regexp="yes">den|det|de</token>
         <token postag="JJ.*" postag_regexp="yes"/>
         <token postag="NN:OF.*" postag_regexp="yes"/>
         <token postag="(PP|KN|SN|NN|VB|AB).*|UNKNOWN" postag_regexp="yes"/>
@@ -2347,13 +2347,13 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
       </antipattern>
       <rule>
         <pattern>
-          <token regexp="yes">det|Det</token>
+          <token>det</token>
           <token postag="JJ:(BF|P)" postag_regexp="yes" regexp="yes" case_sensitive="yes">[a-zåäö]+[ae]
             <exception postag="(AB|PP|KN|PN|NL|RO|JJ:S).*" postag_regexp="yes"/>
-            <exception regexp="yes">flesta|enda|första|andra|sista|senaste|förra|nästa|samma|själva|övriga|följande|nämnda|ovannämnda|ovan|båda|bägge|egna|hela|halva|största|minsta|bästa|sämsta|.*ande|.*ende|.*ade|.*ad|.*na</exception>
+            <exception regexp="yes">flesta|enda|första|andra|sista|senaste|förra|nästa|samma|själva|övriga|följande|nämnda|ovannämnda|båda|bägge|egna|hela|halva|största|minsta|bästa|sämsta|.*ande|.*ende|.*ade|.*ad|.*na</exception>
           </token>
           <marker>
-            <token postag="NN:OF:SIN:NOM:NEU" postag_regexp="yes" regexp="yes" case_sensitive="yes">[a-zåäö]{3,}
+            <token postag="NN:OF:SIN:NOM:NEU" regexp="yes" case_sensitive="yes">[a-zåäö]{3,60}
               <exception postag="(NN:BF|VB|JJ|AB|PP|KN|SN|PN|PM|NL|IE).*" postag_regexp="yes"/>
               <exception scope="next" regexp="yes">som|man|jag|du|han|hon|vi|ni|de|dom|det|den|där|när|-</exception>
               <exception scope="next" regexp="yes">,|;|:|\(</exception>
@@ -2368,13 +2368,13 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
       </rule>
       <rule>
         <pattern>
-          <token regexp="yes">den|Den</token>
+          <token>den</token>
           <token postag="JJ:(BF|P)" postag_regexp="yes" regexp="yes" case_sensitive="yes">[a-zåäö]+[ae]
             <exception postag="(AB|PP|KN|PN|NL|RO|JJ:S).*" postag_regexp="yes"/>
-            <exception regexp="yes">flesta|enda|första|andra|sista|senaste|förra|nästa|samma|själva|övriga|följande|nämnda|ovannämnda|ovan|båda|bägge|egna|hela|halva|största|minsta|bästa|sämsta|.*ande|.*ende|.*ade|.*ad|.*na</exception>
+            <exception regexp="yes">flesta|enda|första|andra|sista|senaste|förra|nästa|samma|själva|övriga|följande|nämnda|ovannämnda|båda|bägge|egna|hela|halva|största|minsta|bästa|sämsta|.*ande|.*ende|.*ade|.*ad|.*na</exception>
           </token>
           <marker>
-            <token postag="NN:OF:SIN:NOM:UTR" postag_regexp="yes" regexp="yes" case_sensitive="yes">[a-zåäö]{3,}
+            <token postag="NN:OF:SIN:NOM:UTR" regexp="yes" case_sensitive="yes">[a-zåäö]{3,60}
               <exception postag="(NN:BF|VB|JJ|AB|PP|KN|SN|PN|PM|NL|IE).*" postag_regexp="yes"/>
               <exception scope="next" regexp="yes">som|man|jag|du|han|hon|vi|ni|de|dom|det|den|där|när|-</exception>
               <exception scope="next" regexp="yes">,|;|:|\(</exception>
@@ -2387,13 +2387,13 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
       </rule>
       <rule>
         <pattern>
-          <token regexp="yes">de|De</token>
+          <token>de</token>
           <token postag="JJ:(BF|P)" postag_regexp="yes" regexp="yes" case_sensitive="yes">[a-zåäö]+[ae]
             <exception postag="(AB|PP|KN|PN|NL|RO|JJ:S).*" postag_regexp="yes"/>
-            <exception regexp="yes">flesta|enda|första|andra|sista|senaste|förra|nästa|samma|själva|övriga|följande|nämnda|ovannämnda|ovan|båda|bägge|egna|hela|halva|största|minsta|bästa|sämsta|.*ande|.*ende|.*ade|.*ad|.*na</exception>
+            <exception regexp="yes">flesta|enda|första|andra|sista|senaste|förra|nästa|samma|själva|övriga|följande|nämnda|ovannämnda|båda|bägge|egna|hela|halva|största|minsta|bästa|sämsta|.*ande|.*ende|.*ade|.*ad|.*na</exception>
           </token>
           <marker>
-            <token postag="NN:OF:PLU:NOM:.*" postag_regexp="yes" regexp="yes" case_sensitive="yes">[a-zåäö]{3,}
+            <token postag="NN:OF:PLU:NOM:.*" postag_regexp="yes" regexp="yes" case_sensitive="yes">[a-zåäö]{3,60}
               <exception postag="(NN:BF|VB|JJ|AB|PP|KN|SN|PN|PM|NL|IE).*" postag_regexp="yes"/>
               <exception scope="next" regexp="yes">som|man|jag|du|han|hon|vi|ni|de|dom|det|den|där|när|-</exception>
               <exception scope="next" regexp="yes">,|;|:|\(</exception>
@@ -2453,9 +2453,9 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
       <rule>
         <pattern>
           <marker>
-            <token postag="NN:OF:SIN:GEN.*" postag_regexp="yes" regexp="yes" case_sensitive="yes">[a-zåäö]{3,}s
+            <token postag="NN:OF:SIN:GEN.*" postag_regexp="yes" regexp="yes" case_sensitive="yes">[a-zåäö]{3,60}s
               <exception postag="(NN|PM|JJ|AB|PP|KN|SN|PN|VB|NL)(?!.*GEN).*" postag_regexp="yes"/>
-              <exception regexp="yes">.*as|bios|arts|spins|längds|obs|news|sports</exception>
+              <exception regexp="yes">.*as|bios|arts|spins|längds|news|sports</exception>
             </token>
             <token postag="NN:BF:SIN:NOM:.*" postag_regexp="yes">
               <exception regexp="yes">morse|klockan|dagen|dygnet|natten|året</exception>
@@ -2487,9 +2487,9 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
            the number is a name, not a count. -->
       <rule>
         <pattern>
-          <token regexp="yes">två|tre|fyra|fem|sju|åtta|nio|tio|elva|tolv|tjugo|hundra|tusen|många|flera|några|Två|Tre|Fyra|Fem|Sju|Åtta|Nio|Tio|Många|Flera|Några<exception scope="previous" regexp="yes">klass|nummer|kapitel|sida|grupp|division|steg|nivå|avsnitt|del|säsong|typ|topp|tabell|figur|bilaga</exception></token>
+          <token regexp="yes">två|tre|fyra|fem|sju|åtta|nio|tio|elva|tolv|tjugo|hundra|tusen|många|flera|några<exception scope="previous" regexp="yes">klass|nummer|kapitel|sida|grupp|division|steg|nivå|avsnitt|del|säsong|typ|topp|tabell|figur|bilaga</exception></token>
           <marker>
-            <token postag="NN:OF:SIN:NOM:UTR" regexp="yes" case_sensitive="yes">[a-zåäö]{3,}
+            <token postag="NN:OF:SIN:NOM:UTR" regexp="yes" case_sensitive="yes">[a-zåäö]{3,60}
               <exception postag="(NN:OF:PLU|NN:BF|VB|JJ|AB|PP|KN|SN|PN|PM|NL).*" postag_regexp="yes"/>
               <exception regexp="yes">.*(are|er|ande|ende|s|x|z)|poäng|balsam|snurr|bacon|service|standard|typ|topp|åring|heltid|deltid|kvadrat|måndag|tisdag|onsdag|torsdag|fredag|lördag|söndag|kvart|januari|februari|mars|april|maj|juni|juli|augusti|september|oktober|november|december|noll|sex</exception>
               <exception scope="next" regexp="yes">och|eller|samt|,|/|-|–|\d.*</exception>
@@ -2514,9 +2514,9 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
       </rule>
       <rule>
         <pattern>
-          <token regexp="yes">två|tre|fyra|fem|sju|åtta|nio|tio|elva|tolv|tjugo|hundra|tusen|många|flera|några|Två|Tre|Fyra|Fem|Sju|Åtta|Nio|Tio|Många|Flera|Några<exception scope="previous" regexp="yes">klass|nummer|kapitel|sida|grupp|division|steg|nivå|avsnitt|del|säsong|typ|topp|tabell|figur|bilaga</exception></token>
+          <token regexp="yes">två|tre|fyra|fem|sju|åtta|nio|tio|elva|tolv|tjugo|hundra|tusen|många|flera|några<exception scope="previous" regexp="yes">klass|nummer|kapitel|sida|grupp|division|steg|nivå|avsnitt|del|säsong|typ|topp|tabell|figur|bilaga</exception></token>
           <marker>
-            <token postag="NN:OF:SIN:NOM:NEU" regexp="yes" case_sensitive="yes">[a-zåäö]{2,}e
+            <token postag="NN:OF:SIN:NOM:NEU" regexp="yes" case_sensitive="yes">[a-zåäö]{2,60}e
               <exception postag="(NN:OF:PLU|NN:BF|VB|JJ|AB|PP|KN|SN|PN|PM|NL).*" postag_regexp="yes"/>
               <exception scope="next" regexp="yes">och|eller|samt|,|/|-|–|\d.*</exception>
               <exception scope="next" postag="NN.*|JJ.*|VB:PPC.*|UNKNOWN" postag_regexp="yes"/>
@@ -2581,13 +2581,13 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
       <antipattern>
         <!-- "att folierade bilar", "att upphandlade myndigheter": a weak
              past form before a noun is an attributive participle. -->
-        <token regexp="yes">att|Att</token>
+        <token>att</token>
         <token regexp="yes">.*(ade|de|te|dde)</token>
         <token postag="(NN|JJ).*|UNKNOWN" postag_regexp="yes"/>
       </antipattern>
       <rule>
         <pattern>
-          <token regexp="yes">att|Att<exception scope="previous" regexp="yes">,|så|trots|fast|fastän|förutsatt|därför|eftersom|bara|utom</exception></token>
+          <token>att<exception scope="previous" regexp="yes">,|så|trots|fast|fastän|förutsatt|därför|eftersom|bara|utom</exception></token>
           <marker>
             <token postag="VB:PRS(:PF)?" postag_regexp="yes">
               <exception postag="VB:INF.*" postag_regexp="yes"/>
@@ -2605,7 +2605,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
       </rule>
       <rule>
         <pattern>
-          <token regexp="yes">att|Att<exception scope="previous" regexp="yes">,|så|trots|fast|fastän|förutsatt|därför|eftersom|bara|utom</exception></token>
+          <token>att<exception scope="previous" regexp="yes">,|så|trots|fast|fastän|förutsatt|därför|eftersom|bara|utom</exception></token>
           <marker>
             <token postag="VB:PRT(:PF)?" postag_regexp="yes" regexp="yes" case_sensitive="yes">[a-zåäö]+
               <exception postag="(VB:INF|VB:PRS|VB:SUP|VB:PPC|VB:IMP|NN|JJ|AB|KN|PP|SN|PN|PM|NL).*" postag_regexp="yes"/>
@@ -2642,7 +2642,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
       </antipattern>
       <rule>
         <pattern>
-          <token regexp="yes">har|hade|Har|Hade</token>
+          <token regexp="yes">har|hade</token>
           <token min="0" regexp="yes">inte|aldrig|också|alltid|bara|redan|nog|ju|säkert|verkligen|faktiskt|även|just|precis</token>
           <marker>
             <token postag="VB:PRT(:PF)?" postag_regexp="yes">
@@ -2662,7 +2662,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
       </rule>
       <rule>
         <pattern>
-          <token regexp="yes">har|hade|Har|Hade</token>
+          <token regexp="yes">har|hade</token>
           <token min="0" regexp="yes">inte|aldrig|också|alltid|bara|redan|nog|ju|säkert|verkligen|faktiskt|även|just|precis</token>
           <marker>
             <and>
@@ -2852,7 +2852,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
           <token regexp="yes">när|eftersom|medan|innan|tills|ifall|om|varför|hur|huruvida|att</token>
           <marker>
             <token regexp="yes">jag|du|han|hon|vi|ni|man|det|den|de|dom</token>
-            <token regexp="yes" inflected="yes">ha</token>
+            <token inflected="yes">ha</token>
             <token>redan</token>
           </marker>
           <token postag="VB:SUP" />
