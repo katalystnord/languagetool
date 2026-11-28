@@ -133,7 +133,8 @@ public final class TreebankRuleRegressionCheck {
       "HUVUDSATS_ADVERB_FORE_VERB",
       "V2_INVERSION_ADVERB",
       "DE_DEM",
-      "BISATSORDFOLJD"
+      "BISATSORDFOLJD",
+      "V2_INVERSION_BISATS"
     ));
 
     Path treebankDir = Paths.get(System.getProperty("treebank.dir",
