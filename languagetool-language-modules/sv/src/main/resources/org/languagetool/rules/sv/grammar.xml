@@ -2933,7 +2933,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
           <exception postag="VB:(PRS|PRT).*" postag_regexp="yes"/>
           <!-- a subject pronoun after the finite verb means inversion,
                i.e. a main clause before the comma -->
-          <exception regexp="yes">[,.;:!?"”“»«()–-]|så|och|men|eller|att|som|jag|du|han|hon|vi|ni|man|dom</exception>
+          <exception regexp="yes">[,.;:!?"”“»«()&#x2013;-]|så|och|men|eller|att|som|jag|du|han|hon|vi|ni|man|dom</exception>
         </token>
         <token>,</token>
         <marker>
