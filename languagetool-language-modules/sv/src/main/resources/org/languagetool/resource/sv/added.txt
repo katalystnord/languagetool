@@ -5,3 +5,8 @@
 # urin is utrum (SAOL: urin -en); the DSSO entry had it as neuter.
 urin	urin	NN:OF:SIN:NOM:UTR
 urins	urin	NN:OF:SIN:GEN:UTR
+# Cardinal numerals that DSSO lost to a homograph (två/fyra the verbs, sex
+# the noun): tre, fem, sju and the rest are tagged NL.
+två	två	NL
+fyra	fyra	NL
+sex	sex	NL
