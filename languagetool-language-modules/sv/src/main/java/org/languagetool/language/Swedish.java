@@ -132,4 +132,14 @@ public class Swedish extends LanguageWithModel {
   protected SpellingCheckRule createDefaultSpellingRule(ResourceBundle messages) throws IOException {
     return new HunspellRule(messages, this, null, null);
   }
+
+  @Override
+  protected int getPriorityForId(String id) {
+    // The determiner rule knows the noun's gender ("sitt egen kök" -> "eget");
+    // the n-gram pair egen/egna can only offer "egna" for the same word.
+    if (id.equals("BESTAMNING_GENUS")) {
+      return 1;
+    }
+    return super.getPriorityForId(id);
+  }
 }
