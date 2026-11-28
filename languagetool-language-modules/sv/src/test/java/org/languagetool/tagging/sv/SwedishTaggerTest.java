@@ -51,7 +51,7 @@ public class SwedishTaggerTest {
     // correct, not a regression, everything else in this string is
     // byte-for-byte unchanged from before the merge.
     TestTools.myAssert("Det är nog bäst att du får en klubba till",
-        "Det/[den]PN|Det/[det]PN -- är/[vara]VB:PRS -- nog/[nog]AB -- bäst/[bra]JJ:S|bäst/[bäst]AB|bäst/[god]JJ:S -- att/[att]KN -- du/[du]PN -- får/[få]VB:PRS|får/[får]NN:OF:PLU:NOM:NEU|får/[får]NN:OF:SIN:NOM:NEU -- en/[en]NN:OF:SIN:NOM:UTR|en/[en]PN|en/[man]PN -- klubba/[klubba]NN:OF:SIN:NOM:UTR|klubba/[klubba]VB:IMP|klubba/[klubba]VB:INF -- till/[till]AB|till/[till]PP", tokenizer, tagger);
+        "Det/[den]PN|Det/[det]PN -- är/[vara]VB:PRS -- nog/[nog]AB -- bäst/[bra]AB|bäst/[bra]JJ:S|bäst/[bäst]AB|bäst/[god]JJ:S -- att/[att]KN -- du/[du]PN -- får/[få]VB:PRS|får/[får]NN:OF:PLU:NOM:NEU|får/[får]NN:OF:SIN:NOM:NEU -- en/[en]NN:OF:SIN:NOM:UTR|en/[en]PN|en/[man]PN -- klubba/[klubba]NN:OF:SIN:NOM:UTR|klubba/[klubba]VB:IMP|klubba/[klubba]VB:INF -- till/[till]AB|till/[till]PP", tokenizer, tagger);
 
     // en + passant/[null]null
     // Hon/[ho]... and det/[den]PN and en/[man]PN are new since the SALDO

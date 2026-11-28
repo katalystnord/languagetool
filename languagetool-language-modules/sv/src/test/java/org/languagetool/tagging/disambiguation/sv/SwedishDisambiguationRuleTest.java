@@ -62,7 +62,7 @@ public class SwedishDisambiguationRuleTest {
     // multi-word chunk reading, not replacing it, correct disambiguator
     // behavior is to preserve both.
     TestTools.myAssert("Te från Sri Lanka är mycket gott.",
-        "/[null]SENT_START Te/[te]NN:OF:NON:NOM:UTR|Te/[te]NN:OF:PLU:NOM:UTR|Te/[te]NN:OF:SIN:NOM:NEU|Te/[te]VB:IMP|Te/[te]VB:INF  /[null]null från/[från]PP  /[null]null Sri/[Sri Lanka]<PM:NOM>  /[null]null Lanka/[Sri Lanka]</PM:NOM>|Lanka/[lanka]NN:OF:SIN:NOM:UTR  /[null]null är/[vara]VB:PRS  /[null]null mycket/[mycken]JJ:PN|mycket/[mycket]AB  /[null]null gott/[god]JJ:PN|gott/[gott]AB ./[null]null", tokenizer, sentenceTokenizer, tagger, disambiguator);
+        "/[null]SENT_START Te/[te]NN:OF:NON:NOM:UTR|Te/[te]NN:OF:PLU:NOM:UTR|Te/[te]NN:OF:SIN:NOM:NEU|Te/[te]VB:IMP|Te/[te]VB:INF  /[null]null från/[från]PP  /[null]null Sri/[Sri Lanka]<PM:NOM>  /[null]null Lanka/[Sri Lanka]</PM:NOM>|Lanka/[lanka]NN:OF:SIN:NOM:UTR  /[null]null är/[vara]VB:PRS  /[null]null mycket/[mycken]JJ:PN|mycket/[mycket]AB  /[null]null gott/[god]JJ:PN|gott/[gott]AB|gott/[gott]NN:OF:SIN:NOM:NEU ./[null]null", tokenizer, sentenceTokenizer, tagger, disambiguator);
     // fuskandet and nivå were previously untagged ([null]null); both now
     // correctly tagged from SALDO ("nivå" = level, common gender; "fuskandet"
     // = definite form of "fuskande", a neuter -ande gerund noun from "fuska").
