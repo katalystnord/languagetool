@@ -59,6 +59,14 @@ public class SwedishConfusionProbabilityRule extends ConfusionProbabilityRule {
       // "dem -> de" (Talbanken+LinES, 2026-11-27).
       posRegex("PP"),
       token("dem")
+    ),
+    Arrays.asList(
+      // "Dem känner jag väl", "och dem gillar vi": a subject pronoun
+      // after the verb means "dem" is a fronted object, so the object
+      // form is right.
+      token("dem"),
+      posRegex("VB:(PRS|PRT).*"),
+      tokenRegex("jag|du|han|hon|vi|ni|man")
     )
   );
 
