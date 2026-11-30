@@ -20,6 +20,11 @@ on:
 permissions:
   contents: read
 
+# A newer push to the same branch makes an older run pointless.
+concurrency:
+  group: swedish-checks-${{ github.ref }}
+  cancel-in-progress: true
+
 env:
   # Pinned so a treebank update cannot change the result unnoticed.
   TALBANKEN_SHA: c434778d9511be5c35a6a11531f0107a960fb5d6
