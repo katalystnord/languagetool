@@ -1,3 +1,27 @@
+## About this fork: Swedish
+
+This fork of [languagetool-org/languagetool](https://github.com/languagetool-org/languagetool) improves the Swedish module. The branch `sv-improvements` holds the work, kept level with upstream `master`. It is cut into small pull requests for upstream, the `sv-pr-*` branches, each based on upstream `master` and passing the Swedish tests there:
+
+| Order | Branch | Contents |
+|---|---|---|
+| 1 | `sv-pr-word-order` | Word order: verb second, adverb placement in subordinate clauses |
+| 2 | `sv-pr-verbs` | Verb forms after modals, "att" and "ha" |
+| 3 | `sv-pr-pronouns` | de/dem, reflexive possessives |
+| 4 | `sv-pr-fixed-expressions` | Fixed expressions, compound hyphens, genitive apostrophe |
+| 5 | `sv-pr-np-gender` | Gender agreement in noun phrases |
+| 6 | `sv-pr-np-definiteness` | Definiteness and number agreement |
+| 7 | `sv-pr-dictionary` | Tagger and synthesizer dictionary with SALDO (CC BY 4.0) |
+| 8 | `sv-pr-after-dictionary` | Agreement rules that need PR 7's readings |
+| 9 | `sv-pr-java-rules` | Six Java rules (needs PR 7) |
+| 10 | `sv-pr-hunspell` | Spelling dictionary: hunspell-sv |
+
+Every new grammar rule has zero hits on the 17,760 sentences of the UD Talbanken and LinES treebanks; the `Swedish checks` workflow re-runs that check and the Swedish tests on every push. Related data and tools:
+[sv-ngram-index](https://huggingface.co/datasets/katalystnord/sv-ngram-index) and
+[sv-ngram-corpus](https://huggingface.co/datasets/katalystnord/sv-ngram-corpus) (n-gram data for the confusion pairs),
+[swedish-pos-dict](https://github.com/katalystnord/swedish-pos-dict) (dictionary build scripts).
+
+---
+
 ## LanguageTool
 
 **LanguageTool** is open-source proofreading software for English, Spanish, French, German,
