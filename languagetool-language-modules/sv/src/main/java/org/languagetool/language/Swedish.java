@@ -106,10 +106,17 @@ public class Swedish extends Language {
             new UppercaseSentenceStartRule(messages, this),
             new LongSentenceRule(messages, userConfig, 40),
             new WordRepeatRule(messages, this),
+            new SwedishWordRepeatBeginningRule(messages, this),
             new WordCoherencyRule(messages),
             new MultipleWhitespaceRule(messages, this),
             new SentenceWhitespaceRule(messages),
-            new CompoundRule(messages, this, userConfig)
+            new CompoundRule(messages, this, userConfig),
+            new SwedishDashRule(messages),
+            new CompoundCoherencyRule(messages),
+            new MissingVerbRule(messages, this),
+            new SwedishPassiveSentenceRule(messages, this, userConfig),
+            new SwedishReadabilityRule(messages, this, userConfig, true),
+            new SwedishReadabilityRule(messages, this, userConfig, false)
     );
   }
 
