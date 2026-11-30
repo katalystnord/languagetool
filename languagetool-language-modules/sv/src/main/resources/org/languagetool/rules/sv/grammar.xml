@@ -235,6 +235,714 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
       <message>Denna ordföljd är ofta otydlig, försök med att flytta "till" efter substantivet eller byt ut det mot ytterligare. Dvs. prova att skriva <suggestion>\1 \3 \2</suggestion>.</message>
       <example correction="en klubba till">Det är nog bäst att du får <marker>en till klubba</marker>.</example>
     </rule>
+    <rule id="EN.NEUTRAL_n-ord.NN" name="Rätt obestämd artikel (en/ett)">
+      <!-- Complementary to JJ.OCH_n-ord.NN/JJ.OCH_t-ord.NN above (which
+           need an adjective between the article and noun): the plain
+           "en/ett + noun, no adjective" case, arguably the single most
+           common shape of this error in real writing ("en hus" / "ett
+           bil").
+
+           Verified against the full 17,760-sentence Talbanken+LinES
+           corpus (TreebankRuleRegressionCheck). First pass, with only
+           "grund"/"var"/"vara" excepted (the identical, already-proven
+           ambiguity on DENNA.NEUTRAL_n-ord.NN and the SIN/MIN/DIN/VAR
+           possessive rules below): 121 false positives, two distinct
+           causes, neither the open-ended invariant-adjective problem
+           that killed the bare-adjective rule above. (1) Present
+           participles (-ande forms, e.g. "forskande" in "en forskande
+           blick") are a genuinely productive class that can always
+           nominalize in Swedish, so every one of them carries a
+           spurious NN:NEU reading alongside its real JJ/VB:PREPC one;
+           excluding any token that also has a JJ or VB reading closes
+           this whole class at once rather than listing participles one
+           by one. (2) A handful of genuinely dual-gender nouns in the
+           dictionary (öga, kaffe, te, martini: colloquially "en" is
+           completely normal for all of these even where a formal NEU
+           reading also exists) and one true JJ/NN homograph (djup, "a
+           deep place" as a noun vs. the adjective "deep") needed a
+           direct word-list exception, the same kind already used
+           throughout this file.
+
+           A third, unexpected class turned up in a further check:
+           querying the dictionary source directly (not just corpus
+           hits) for every wordform carrying BOTH an
+           NN:OF:SIN:NOM:NEU and an NN:OF:SIN:NOM:UTR reading found 61
+           of them total across the whole dictionary (agn, as, bak,
+           bål, beta, bete, borr, byk, damm, fax, galler, glycin, grand,
+           hov, imperativ, intervall, kast, klick, knarr, kvarter, labb,
+           lag, lager, lägg, lår, led, lock, lov, moj, napp, nöt, pick,
+           pip, plan, plugg, pris, ras, rev, reversal, schack, skrot,
+           slask, snack, snitt, snurr, spann, spänn, stubb, sudd, sug,
+           telefax, test, ton, trav, vad, val, varp, plus grund/var/vara
+           already excepted above) — a genuinely small, closed set (61
+           out of a 279k-line dictionary), not a systemic tagging
+           problem, so safe to except wholesale rather than treat as an
+           open-ended risk the way the bare-adjective rule's invariant
+           adjectives were. Corpus mining separately surfaced a handful
+           more not in that exact tag shape (gräns, lag, slags, titan,
+           ö, and the "s"/"k" tokens from the "s k"/"s.k." abbreviation
+           for "så kallad") which the dictionary-source query above
+           didn't catch, most likely compiled into the dictionary via a
+           later merge step than the raw source dump was queried
+           against; added from direct corpus evidence instead. Also
+           found: "åldrande" (present participle of "åldras", "aging"),
+           unlike every other -ande participle here, has no VB:PREPC
+           reading at all in this dictionary, only the nominalized
+           NN:NEU one, so the generic JJ/VB exclusion above doesn't
+           catch it; and "väl" carries the same rare NN:NEU "weal/
+           welfare" reading already documented and excepted on
+           ER.NEUTRAL_n-ord.NN elsewhere in this file. Final result: 0
+           false positives against the full 17,760-sentence corpus,
+           same bar as every other rule in this file. -->
+      <pattern>
+        <token>en</token>
+        <token postag="NN:OF:SIN:.*:NEU" postag_regexp="yes">
+          <exception regexp="yes">grund|var|vara|kaffe|te|martini|djup|s|gräns|lag|slags|titan|ö|åldrande|duns|väl|agn|as|bak|bål|beta|bete|borr|byk|damm|fax|galler|glycin|grand|hov|imperativ|intervall|kast|klick|knarr|kvarter|labb|lager|lägg|lår|led|lock|lov|moj|napp|nöt|pick|pip|plan|plugg|pris|ras|rev|reversal|schack|skrot|slask|snack|snitt|snurr|spann|spänn|stubb|sudd|sug|telefax|test|ton|trav|vad|val|varp</exception>
+          <exception postag="JJ:.*|VB:.*" postag_regexp="yes"/>
+        </token>
+      </pattern>
+      <message>Substantivet "\2" är neutrum (ett-ord) och bör då föregås av "ett" istället för "en". Menade du: <suggestion>ett \2</suggestion>?</message>
+      <example correction="ett hus">Jag såg <marker>en hus</marker>.</example>
+      <example>All framgång har en grund att stå på.</example>
+      <example>Han gav mig en forskande blick.</example>
+      <example>Han tog en djup klunk te och suckade.</example>
+      <example>Kan jag få en kaffe och en kaka, tack?</example>
+      <example>Man placerar därför uranet i en s k moderator.</example>
+      <example>Det är mycket svårt att dra en gräns mellan de två.</example>
+      <example>Efter den 1 juli 1972 gäller nämligen en lag om avrundning.</example>
+      <example>Han bodde ensam i en lerhydda med en slags veranda.</example>
+      <example>Legenden berättar att Zeus åtrådde en titan vid namn Metis.</example>
+      <example>Vi bodde på den lilla ö där de båda var födda.</example>
+      <example>Han bodde kvar på ön, en åldrande man med gott minne.</example>
+      <example>Dudley ramlade av stolen med en duns som skakade hela köket.</example>
+      <example>Gå till en väl utrustad servicestation.</example>
+    </rule>
+    <rule id="ETT.UTRUM_t-ord.NN" name="Rätt obestämd artikel (en/ett)">
+      <!-- Mirror of EN.NEUTRAL_n-ord.NN above, same verification method
+           and same two failure classes found on this side too. "för"
+           and "med" carry a genuine but rare NN:UTR reading (för = a
+           ship's bow, med = an archaic word for a comrade), the same
+           rare-noun-reading collision already documented and excepted
+           elsewhere in this file (för on SITT/MITT/DITT/VART/
+           ERT.UTRUM_t-ord.NN). Also checked "vid" (adjacent risk, same
+           preposition family) but the dictionary carries no NN reading
+           for it at all (AB/JJ:PU/PP only), so it's left out rather
+           than excepted on a guess. "öga", "urinprov", "kvarter",
+           "val", "faktum", "halvsekel" and "pris" are genuinely
+           dual-gender/ambiguously-tagged in the dictionary (NN:NEU and
+           NN:UTR both present, same class documented at length on
+           EN.NEUTRAL_n-ord.NN above, including its 61-word closed-set
+           dictionary-source list, applied here too since the ambiguity
+           is symmetric), and "smalt" collides with a rare noun sense
+           (a cobalt-blue pigment) of the adjective "smal"'s neuter
+           form; the generic JJ/VB exclusion (see the sibling rule
+           above) catches "smalt" and any similarly-shaped adjective/
+           participle homograph automatically. "fotografi" is a
+           genuine dictionary gap rather than a real ambiguity: this
+           dictionary only carries a UTR reading for it, missing the
+           correct NEU reading entirely ("ett fotografi" is the
+           standard correct form), so it needs excepting here even
+           though there's no real "en/ett" choice to make for this
+           word at all. Final result: 0 false positives against the
+           full 17,760-sentence corpus, same bar as every other rule
+           in this file. -->
+      <pattern>
+        <token>ett</token>
+        <token postag="NN:OF:SIN:.*:UTR" postag_regexp="yes">
+          <exception regexp="yes">för|med|öga|urinprov|kvarter|val|faktum|halvsekel|pris|fotografi|agn|as|bak|bål|beta|bete|borr|byk|damm|fax|galler|glycin|grand|grund|hov|imperativ|intervall|kast|klick|knarr|labb|lag|lager|lägg|lår|led|lock|lov|moj|napp|nöt|pick|pip|plan|plugg|ras|rev|reversal|schack|skrot|slask|snack|snitt|snurr|spann|spänn|stubb|sudd|sug|telefax|test|ton|trav|vad|var|vara|varp</exception>
+          <exception postag="JJ:.*|VB:.*" postag_regexp="yes"/>
+        </token>
+      </pattern>
+      <message>Substantivet "\2" är utrum (en-ord) och bör då föregås av "en" istället för "ett". Menade du: <suggestion>en \2</suggestion>?</message>
+      <example correction="en bil">Jag såg <marker>ett bil</marker>.</example>
+      <example>Ett för mycket är bättre än ett för lite.</example>
+      <example>Machie kastade ett öga på värmepannan.</example>
+      <example>Han hade ett smalt ärr i pannan.</example>
+      <example>Blir resultatet tveksamt kompletteras det med analys av ett urinprov.</example>
+      <example>Han gick ett kvarter söderut.</example>
+      <example>Om det är ett val mellan A och B.</example>
+      <example>Är det ett faktum?</example>
+      <example>Det är ännu inte ett halvsekel sedan dess.</example>
+      <example>Från ett pris på femtio kronor är man nu nere i en tia.</example>
+      <example>Kan en hund se vad ett fotografi föreställer?</example>
+    </rule>
+    <rule id="ETT_JJ.UTRUM_t-ord.NN" name="Rätt obestämd artikel och adjektivböjning (en/ett)">
+      <!-- roadmap.md Phase C2 item 3 ("ett stort villa"-class,
+           agreement-rule-design.md §4 item 3): determiner and
+           adjective agree with EACH OTHER (both neutrum: "ett stort"),
+           but not with the noun's actual gender ("villa" is utrum,
+           "en villa"). The inverse gap from JJ.OBESTAMD_bestamd.NN
+           above: that rule catches determiner+noun agreeing but the
+           adjective not matching either; this one catches
+           determiner+adjective agreeing but the NOUN not matching
+           either. Both need the three-way check EN.NEUTRAL_n-ord.NN/
+           ETT.UTRUM_t-ord.NN didn't need (no adjective in the way
+           there). Suggestion corrects both the article and the
+           adjective's form together.
+
+           Reuses the exact same noun-side exception list as
+           ETT.UTRUM_t-ord.NN above verbatim: the ambiguity is
+           identical (a genuinely dual-gender or gap-ridden word
+           looking like it needs correcting when it doesn't), an
+           adjective sitting in between doesn't change which nouns are
+           ambiguous. No separate invariant-adjective risk on the
+           middle token the way the rejected bare-adjective rule had:
+           here the adjective is required to already agree with the
+           determiner, so an invariant word like "bra" only fires this
+           rule when the noun is genuinely the wrong gender for the
+           determiner regardless of "bra" itself, a real error either
+           way, not a false positive.
+
+           Known miss, not a false positive: "villa" itself, this
+           class's own KTH-taxonomy example word ("ett stort villa"),
+           can't be caught here, it shares a spelling with the verb
+           "villa" (to mislead) and so carries a VB:IMP/VB:INF reading
+           that the generic JJ/VB exclusion above (needed for the real
+           participle/homograph noise found on every sibling rule)
+           also excludes it under. Accepted: the same precision-over-
+           recall bias as the rest of this project, catching "ett
+           stort bil" instead demonstrates the same mechanism cleanly.
+
+           Corpus run also found "öra" (ear) genuinely dual-tagged
+           NN:NEU/NN:UTR like several words on the sibling rules'
+           lists, and on the mirror rule below, "öl" (dual-tagged, "en
+           öl" is completely normal colloquial usage even where a
+           formal NEU reading exists too, same shape as kaffe/te/
+           martini), "före" (a rare NN:NEU reading colliding with the
+           fixed "före detta" idiom, same idiom already documented on
+           DETTA.UTRUM_t-ord.NN elsewhere in this file), and "dosis"
+           (genuinely dual-tagged, a loanword with variable gender in
+           practice). All excepted by name on their respective rule.
+
+           Verified against the full 17,760-sentence Talbanken+LinES
+           corpus via TreebankRuleRegressionCheck: 0 false positives,
+           same bar as every other rule in this file. -->
+      <pattern>
+        <token>ett</token>
+        <token postag="JJ:PN">
+          <exception postag="JJ:BF"/>
+          <exception regexp="yes">blå|grå|rosa|lila|beige|orange|medelålders|vid|noga|ringa|sakta|stilla|äkta|prima|purpurne|reda|redo|sekunda|silverne|solo|udda|urbota|varse|vice|ynka|öde|övermaga|djävla|groggy|himla|jädra|jäkla|mysko|nedra|pytte|reko|sabla|avsides|dekrepitus|emeritus|gammaldags|halvvägs|inhyses|insides|invärtes|motvalls|oherrans|rudis|rättskaffens|smaskens|stackars|särdeles|topless|urminnes|utrikes|utsocknes|utvärtes|bakis|bergis|byxis|hejans|hyvens|jädrans|lajbans|poppis|skakis|tjänis|väldans|allen|allround|bråttom|camp|cerise|ens|fjärran|framåt|förbi|gay|jalu|kvitt|lagom|loss|omsams|piggelin|pirum|remi|renons|sams|osams|selfmade|slut|släkt|solokvist|synd|tabu|tipptopp|turkos|biff|buss|ding|finemang|haj|hipp|kaputt|knas|kul|lajban|less|näck|okej|flott|knockout|live|läck|läns|saker|urarva|berått|fatt|lurt|lytt|lönt|otalt|strömt|ömse|diverse|respektive</exception>
+        </token>
+        <token postag="NN:OF:SIN:.*:UTR" postag_regexp="yes">
+          <exception regexp="yes">för|med|öga|öra|urinprov|kvarter|val|faktum|halvsekel|pris|fotografi|agn|as|bak|bål|beta|bete|borr|byk|damm|fax|galler|glycin|grand|grund|hov|imperativ|intervall|kast|klick|knarr|labb|lag|lager|lägg|lår|led|lock|lov|moj|napp|nöt|pick|pip|plan|plugg|ras|rev|reversal|schack|skrot|slask|snack|snitt|snurr|spann|spänn|stubb|sudd|sug|telefax|test|ton|trav|vad|var|vara|varp</exception>
+          <exception postag="JJ:.*|VB:.*" postag_regexp="yes"/>
+        </token>
+      </pattern>
+      <message>Substantivet "\3" är utrum (en-ord) och kräver då "en" och adjektivets utrumform. Menade du: <suggestion>en <match no="2" postag="JJ:PU"/> \3</suggestion>?</message>
+      <example correction="en stor bil">Vi köpte <marker>ett stort bil</marker>.</example>
+      <example>Ett stort hus stod på kullen.</example>
+      <example>Han har ett bra betyg i matte.</example>
+      <example>Vi lyssnade med ett halvt öra.</example>
+    </rule>
+    <rule id="EN_JJ.NEUTRAL_n-ord.NN" name="Rätt obestämd artikel och adjektivböjning (en/ett)">
+      <!-- Mirror of ETT_JJ.UTRUM_t-ord.NN above; see that rule's
+           comment. Reuses EN.NEUTRAL_n-ord.NN's exact noun-side
+           exception list. -->
+      <pattern>
+        <token>en</token>
+        <token postag="JJ:PU">
+          <exception postag="JJ:BF"/>
+          <exception regexp="yes">blå|grå|rosa|lila|beige|orange|medelålders|vid|noga|ringa|sakta|stilla|äkta|prima|purpurne|reda|redo|sekunda|silverne|solo|udda|urbota|varse|vice|ynka|öde|övermaga|djävla|groggy|himla|jädra|jäkla|mysko|nedra|pytte|reko|sabla|avsides|dekrepitus|emeritus|gammaldags|halvvägs|inhyses|insides|invärtes|motvalls|oherrans|rudis|rättskaffens|smaskens|stackars|särdeles|topless|urminnes|utrikes|utsocknes|utvärtes|bakis|bergis|byxis|hejans|hyvens|jädrans|lajbans|poppis|skakis|tjänis|väldans|allen|allround|bråttom|camp|cerise|ens|fjärran|framåt|förbi|gay|jalu|kvitt|lagom|loss|omsams|piggelin|pirum|remi|renons|sams|osams|selfmade|slut|släkt|solokvist|synd|tabu|tipptopp|turkos|biff|buss|ding|finemang|haj|hipp|kaputt|knas|kul|lajban|less|näck|okej|flott|knockout|live|läck|läns|saker|urarva|berått|fatt|lurt|lytt|lönt|otalt|strömt|ömse|diverse|respektive</exception>
+        </token>
+        <token postag="NN:OF:SIN:.*:NEU" postag_regexp="yes">
+          <exception regexp="yes">grund|var|vara|kaffe|te|martini|djup|s|gräns|lag|slags|titan|ö|öl|före|dosis|åldrande|duns|väl|agn|as|bak|bål|beta|bete|borr|byk|damm|fax|galler|glycin|grand|hov|imperativ|intervall|kast|klick|knarr|kvarter|labb|lager|lägg|lår|led|lock|lov|moj|napp|nöt|pick|pip|plan|plugg|pris|ras|rev|reversal|schack|skrot|slask|snack|snitt|snurr|spann|spänn|stubb|sudd|sug|telefax|test|ton|trav|vad|val|varp</exception>
+          <exception postag="JJ:.*|VB:.*" postag_regexp="yes"/>
+        </token>
+      </pattern>
+      <message>Substantivet "\3" är neutrum (ett-ord) och kräver då "ett" och adjektivets neutrumform. Menade du: <suggestion>ett <match no="2" postag="JJ:PN"/> \3</suggestion>?</message>
+      <example correction="ett stort hus">Vi köpte <marker>en stor hus</marker>.</example>
+      <example>En stor villa stod på kullen.</example>
+      <example>Hon har en bra idé.</example>
+      <example>Han kunde lika gärna ta en vanlig öl.</example>
+      <example>Han var en amerikansk före detta reklamdirektör.</example>
+      <example>Jag drev omkring med en stadig dosis av orienten.</example>
+    </rule>
+    <rule id="SAMORDNAD_JJ.NEUTRAL_n-ord.NN" name="Rätt böjning av samordnade adjektiv (neutrum)">
+      <!-- roadmap.md's "gult och röd hus"-class (KTH taxonomy §6e,
+           coordinated adjectives): two adjectives joined by "och" both
+           attributively modify the same noun and so both need to agree
+           with it, but only the first is checked by every other rule in
+           this file (ETT_JJ.UTRUM_t-ord.NN and friends only ever look at
+           the token immediately after the determiner). "ett gult och
+           röd hus" has the first adjective correctly inflected for the
+           neuter noun "hus" but the second left in its utrum form.
+
+           Deliberately NOT built the same way as the rejected bare
+           JJ.NEUTRAL_n-ord.NN/JJ.UTRUM_t-ord.NN attempt above (a bare
+           adjective next to a noun with no determiner anchor): here the
+           determiner and first adjective both anchor the construction
+           explicitly, so this isn't the same open-ended "adjective with
+           no checkable relationship" problem.
+
+           The real risk carried over from that rejection is still live
+           on the SECOND adjective, though: Swedish's invariant-adjective
+           class (colors, comparatives, loanwords, SAG §57's oböjliga
+           adjektiv) doesn't take neuter -t, so "ett stort och smart hus"
+           is completely correct even though "smart" looks bare. Solved
+           the same way JJ.OBESTAMD_bestamd.NN below solves the mirror
+           problem for definite form: the dictionary already tags every
+           invariant adjective with BOTH its JJ:PN and JJ:PU readings on
+           the same token (e.g. "smart[smart/JJ:PN,smart/JJ:PU]"),
+           because it genuinely is valid in both slots. Requiring the
+           second adjective to carry ONLY a JJ:PU reading, with no JJ:PN
+           reading at all, isolates exactly the case where the word is
+           genuinely gender-marked and in the wrong gender ("röd", which
+           the dictionary tags only as JJ:PU) from the invariant class,
+           without needing a hand-built exception list at all.
+
+           Real attributive occurrences of this exact construction are
+           rare in ordinary text (a corpus check for "gult och röd" found
+           only the idiomatic adverbial "i gult och rött" [color-scheme
+           idiom, no following noun, not matched by this pattern] and no
+           genuine attributive hits either way), so this rule is mostly
+           precautionary/structural rather than mined from an observed
+           failure, the same situation as SAG-sourced hardening
+           elsewhere in this file.
+
+           Verified against the full 17,760-sentence Talbanken+LinES
+           corpus via TreebankRuleRegressionCheck: 0 false positives,
+           same bar as every other rule in this file. -->
+      <pattern>
+        <token>ett</token>
+        <token postag="JJ:PN"/>
+        <token>och</token>
+        <token postag="JJ:PU">
+          <exception postag="JJ:PN"/>
+          <exception postag="JJ:BF"/>
+          <exception postag="VB:.*" postag_regexp="yes"/>
+        </token>
+        <token postag="NN:OF:SIN:.*:NEU" postag_regexp="yes">
+          <exception regexp="yes">grund|var|vara|kaffe|te|martini|djup|s|gräns|lag|slags|titan|ö|öl|före|dosis|åldrande|duns|väl|agn|as|bak|bål|beta|bete|borr|byk|damm|fax|galler|glycin|grand|hov|imperativ|intervall|kast|klick|knarr|kvarter|labb|lager|lägg|lår|led|lock|lov|moj|napp|nöt|pick|pip|plan|plugg|pris|ras|rev|reversal|schack|skrot|slask|snack|snitt|snurr|spann|spänn|stubb|sudd|sug|telefax|test|ton|trav|vad|val|varp</exception>
+          <exception postag="JJ:.*|VB:.*" postag_regexp="yes"/>
+        </token>
+      </pattern>
+      <message>Det andra adjektivet "\4" böjs inte i neutrum (ett-ord) trots att det tillsammans med "\2" beskriver "\5". Menade du: <suggestion>ett \2 och <match no="4" postag="JJ:PN"/> \5</suggestion>?</message>
+      <example correction="ett stort och rött hus">Vi köpte <marker>ett stort och röd hus</marker>.</example>
+      <example>Vi köpte ett stort och rött hus.</example>
+      <example>Han bodde i ett gammalt och charmigt hus.</example>
+      <example>Det var ett stort och smart hus.</example>
+      <example>Det var ett svart och vitt hus.</example>
+    </rule>
+    <rule id="SAMORDNAD_JJ.UTRUM_t-ord.NN" name="Rätt böjning av samordnade adjektiv (utrum)">
+      <!-- Mirror of SAMORDNAD_JJ.NEUTRAL_n-ord.NN above; see that rule's
+           comment. Reuses ETT_JJ.UTRUM_t-ord.NN's noun-side exception
+           list. -->
+      <pattern>
+        <token>en</token>
+        <token postag="JJ:PU"/>
+        <token>och</token>
+        <token postag="JJ:PN">
+          <exception postag="JJ:PU"/>
+          <exception postag="JJ:BF"/>
+          <exception postag="VB:.*" postag_regexp="yes"/>
+        </token>
+        <token postag="NN:OF:SIN:.*:UTR" postag_regexp="yes">
+          <exception regexp="yes">för|med|öga|öra|urinprov|kvarter|val|faktum|halvsekel|pris|fotografi|agn|as|bak|bål|beta|bete|borr|byk|damm|fax|galler|glycin|grand|grund|hov|imperativ|intervall|kast|klick|knarr|labb|lag|lager|lägg|lår|led|lock|lov|moj|napp|nöt|pick|pip|plan|plugg|ras|rev|reversal|schack|skrot|slask|snack|snitt|snurr|spann|spänn|stubb|sudd|sug|telefax|test|ton|trav|vad|var|vara|varp</exception>
+          <exception postag="JJ:.*|VB:.*" postag_regexp="yes"/>
+        </token>
+      </pattern>
+      <message>Det andra adjektivet "\4" böjs inte i utrum (en-ord) trots att det tillsammans med "\2" beskriver "\5". Menade du: <suggestion>en \2 och <match no="4" postag="JJ:PU"/> \5</suggestion>?</message>
+      <example correction="en gul och röd bil">Hon köpte <marker>en gul och rött bil</marker>.</example>
+      <example>Hon köpte en gul och röd bil.</example>
+      <example>Han hade en lång och smart plan.</example>
+      <example>Det var en svart och vit bild.</example>
+    </rule>
+    <rule id="EN_AV_GEN.NEUTRAL_n-ord.NN" name="Rätt genus i partitiv konstruktion (en/ett av ...)">
+      <!-- roadmap.md's "ett av världens högsta alptoppar"-class
+           (KTH taxonomy §6f, pronoun + genitive NP agreement,
+           agreement-rule-design.md §4 item 7): "en/ett av" introduces a
+           partitive construction picking one member out of a genitive-
+           marked noun phrase ("världens högsta alptoppar" - the world's
+           highest alpine peaks), and "en/ett" needs to agree with the
+           GENDER of the head noun at the far end of that phrase, not
+           the noun's number or the gender of anything closer by
+           ("alptopp" is utrum, so "en av världens ... alptoppar", never
+           "ett av").
+
+           The design doc flagged this as the hardest item on its list,
+           "requires spanning a genitive-marked NP", i.e. the same
+           chunking problem that put predicative agreement in its own
+           follow-up pass rather than the first batch. Solved without a
+           real chunker: real corpus sampling (46k+ raw hits for "en/ett
+           av X:s ...") showed the modifier span between the genitive
+           noun and the head noun is short in practice (0-2 tokens: a
+           superlative adjective, "mest kända"-style two-word
+           superlative, a quantifier like "få", or a participle used
+           adjectivally like "bevarade"), too varied in tag shape to
+           enumerate but short and bounded, so LanguageTool's `skip`
+           attribute (on the genitive-noun token here) covers it: search
+           up to 3 tokens ahead for the head noun rather than requiring
+           the intervening tokens to match any particular pattern.
+
+           Only the determiner itself sits inside <marker>, not the
+           whole span: with a skip-based gap, backreferences can't
+           reconstruct the skipped middle tokens for a suggestion, so
+           the fix is scoped to the one token that's actually wrong
+           ("en"/"ett") rather than trying to rewrite the full phrase.
+
+           First corpus run surfaced one real false positive on the
+           mirror rule below: "ett av artonhundratalets stora genier"
+           tags "genier" with three lemma readings at once
+           (genie/NN:UTR, geni/NN:NEU, genius/NN:UTR), a genuine
+           dictionary ambiguity where the intended neuter reading
+           ("geni", genius) sits alongside two spurious utrum ones. Same
+           shape as every other dual-gender-noun collision found
+           throughout this file, fixed the same way: excepting any
+           token that ALSO carries the opposite-gender plural reading,
+           rather than a hand-built word list (that specific list would
+           need to be built from plural surface forms, not the singular
+           ones every other rule's exception lists already use, so
+           wouldn't transfer over anyway).
+
+           Verified against the full 17,760-sentence Talbanken+LinES
+           corpus via TreebankRuleRegressionCheck: 0 false positives,
+           same bar as every other rule in this file. Confirmed firing
+           correctly on real errors and staying quiet on genuinely
+           correct partitive constructions (with and without a
+           superlative, with a participle modifier, with a possessive
+           pronoun instead of a genitive noun) via direct CLI smoke
+           test. -->
+      <pattern>
+        <marker><token>en</token></marker>
+        <token>av</token>
+        <token postag="NN:.*GEN.*" postag_regexp="yes" skip="3"/>
+        <token postag="NN:OF:PLU:.*:NEU" postag_regexp="yes">
+          <exception postag="JJ:.*|VB:.*" postag_regexp="yes"/>
+          <exception postag="NN:OF:PLU:.*:UTR" postag_regexp="yes"/>
+        </token>
+      </pattern>
+      <message>Substantivet "\4" är neutrum (ett-ord), så uttrycket bör inledas med "ett" istället för "en". Menade du: <suggestion>ett</suggestion>?</message>
+      <example correction="ett">Det är <marker>en</marker> av världens högsta hus.</example>
+      <example>Det är ett av världens högsta hus.</example>
+      <example>Han är en av landets bästa spelare.</example>
+      <example>Det var en av stadens få bevarade byggnader.</example>
+    </rule>
+    <rule id="ETT_AV_GEN.UTRUM_t-ord.NN" name="Rätt genus i partitiv konstruktion (en/ett av ...)">
+      <!-- Mirror of EN_AV_GEN.NEUTRAL_n-ord.NN above; see that rule's
+           comment, including the "genier" false positive that shaped
+           the dual-gender exception on both rules. -->
+      <pattern>
+        <marker><token>ett</token></marker>
+        <token>av</token>
+        <token postag="NN:.*GEN.*" postag_regexp="yes" skip="3"/>
+        <token postag="NN:OF:PLU:.*:UTR" postag_regexp="yes">
+          <exception postag="JJ:.*|VB:.*" postag_regexp="yes"/>
+          <exception postag="NN:OF:PLU:.*:NEU" postag_regexp="yes"/>
+        </token>
+      </pattern>
+      <message>Substantivet "\4" är utrum (en-ord), så uttrycket bör inledas med "en" istället för "ett". Menade du: <suggestion>en</suggestion>?</message>
+      <example correction="en">Det är <marker>ett</marker> av världens högsta alptoppar.</example>
+      <example>Det är en av världens högsta alptoppar.</example>
+      <example>Och mördaren, som talar till ett av artonhundratalets stora genier, svarar.</example>
+    </rule>
+    <rule id="DEN.JJ.NEUTRAL_n-ord.NN" name="Rätt bestämd artikel (den/det)">
+      <pattern>
+        <token>den</token>
+        <token postag="JJ:BF">
+          <!-- "hela" (whole) overwhelmingly starts fixed adverbial phrases
+               ("hela tiden", "hela dagen", ...) unrelated to a preceding
+               den/det that just happens to sit before them, verified
+               against real corpus text (UD Talbanken + LinES, ~11.7k
+               sentences) before excluding rather than assuming. "bra" is
+               invariant (same form as adjective and adverb), also excluded. -->
+          <exception regexp="yes">hela|bra</exception>
+        </token>
+        <token postag="NN:BF:S.*:NEU" postag_regexp="yes"/>
+      </pattern>
+      <message>Substantivet "\3" är neutrum (ett-ord) och bör då föregås av "det" istället för "den". Menade du: <suggestion>det \2 \3</suggestion>?</message>
+      <example correction="det stora huset">Jag såg <marker>den stora huset</marker>.</example>
+      <example>Han höll den hela tiden.</example>
+    </rule>
+    <rule id="DET.JJ.UTRUM_t-ord.NN" name="Rätt bestämd artikel (den/det)">
+      <antipattern>
+        <!-- "för det X" (för det första/andra/tredje...) is a fixed
+             idiomatic sentence/clause-opener ("firstly"/"secondly"/...),
+             invariant regardless of what noun happens to follow, found as
+             a real false positive against the full corpus: "För det
+             första ändringen av begreppet godkänd sökande...", "För det
+             första upphovsmännen.", "För det första:" all use this
+             pattern as a heading/label, not as genuine "det" + adjective
+             + noun agreement, confirmed by checking every "för det X"
+             occurrence in Talbanken+LinES, all shaped this way, none was
+             a genuine attributive use. Only "första" is attested in this
+             corpus, but the idiom itself isn't specific to it (för det
+             andra/tredje/... are the same construction), so this matches
+             any JJ:BF rather than hardcoding "första". Same idiom-antipattern
+             shape as "före detta" on DETTA.UTRUM_t-ord.NN below.
+
+             Known tradeoff, not airtight: "för" is also an ordinary
+             preposition, so a genuine mid-sentence error of the exact
+             same shape ("...för det första bilen jag köpte...", lowercase,
+             not sentence-initial) would also be suppressed by this
+             antipattern and go uncaught. Accepted deliberately, same
+             precision-over-recall bias as the rest of this project; no
+             such case was found in the corpus, and every real hit for
+             this exact shape was the idiom. -->
+        <token>för</token>
+        <token>det</token>
+        <token postag="JJ:BF"/>
+        <token postag="NN:BF:S.*:UTR" postag_regexp="yes"/>
+      </antipattern>
+      <pattern>
+        <token>det</token>
+        <token postag="JJ:BF">
+          <!-- see DEN.JJ.NEUTRAL_n-ord.NN above for why these are excluded -->
+          <exception regexp="yes">hela|bra</exception>
+        </token>
+        <token postag="NN:BF:S.*:UTR" postag_regexp="yes"/>
+      </pattern>
+      <message>Substantivet "\3" är utrum (en-ord) och bör då föregås av "den" istället för "det". Menade du: <suggestion>den \2 \3</suggestion>?</message>
+      <example correction="den stora bilen">Jag såg <marker>det stora bilen</marker>.</example>
+      <example>Han klarar det bra redan nu.</example>
+      <example>Jag visste det hela tiden.</example>
+      <example>För det första ändringen av begreppet godkänd sökande, som tillåter alla personer.</example>
+    </rule>
+    <rule id="DENNA.NEUTRAL_n-ord.NN" name="Rätt genus på demonstrativt pronomen (denna/detta)">
+      <pattern>
+        <token>denna</token>
+        <!-- Nominative indefinite singular neuter only, not "S.*" style
+             wildcarding: mined against 17,426 real UD Talbanken+LinES
+             sentences (2026), and the naive "S.*" pattern used by the
+             sibling possessive-pronoun rules below would ALSO match a
+             genitive noun here (NN:OF:SIN:GEN:NEU), which turned up two
+             real false positives in the corpus ("denna 1600-talets
+             [borgerliga] patricierstad", "hela detta vildmarkens
+             hemlighetsfulla liv"): the demonstrative there actually
+             agrees with a head noun one word further on, past an
+             intervening genitive modifier, not with the genitive noun
+             itself. Anchoring to :NOM excludes those without needing an
+             exception list.
+
+             The full corpus run also surfaced two more real false
+             positives once :NOM was in place: "denna var" (var/NN:NEU is
+             the rare noun "var" = pus, same ambiguity as the existing
+             "grund|var" exception on the sibling possessive-pronoun rules
+             below) and "denna ... framträdande roll" (framträdande is
+             functioning as an adjective/participle here, modifying the
+             real head noun "roll" one word later, but the dictionary
+             also carries a genuine NN:NEU reading for it, "ett
+             framträdande" = a performance/appearance).
+
+             "grund" and "vara" are added here too even without an
+             observed corpus hit for this specific rule: dictionary tag
+             dump confirms both carry an ambiguous NN:NEU reading
+             (grund/NN:OF:SIN:NOM:NEU alongside its usual UTR reading;
+             vara/NN:OF:SIN:NOM:NEU alongside its UTR reading and its verb
+             readings), the same class of risk already proven real for
+             "var" and "framträdande" above, and "grund" already carries
+             this exact exception on every sibling rule below. -->
+        <token postag="NN:OF:SIN:NOM:NEU">
+          <exception regexp="yes">grund|var|vara|framträdande</exception>
+        </token>
+      </pattern>
+      <message>Substantivet "\2" är neutrum (ett-ord) och styr då "detta" istället för "denna". Menade du: <suggestion>detta \2</suggestion>?</message>
+      <example correction="detta hus">Jag såg <marker>denna hus</marker>.</example>
+      <example>Amsterdams centrum är i våra dagar ett exempel på denna 1600-talets borgerliga patricierstad.</example>
+      <example>Denna var i vanliga fall ett ogästvänligt ställe.</example>
+      <example>Varför ges nu äktenskapet denna framträdande roll i en kristen sexualetik?</example>
+    </rule>
+    <rule id="DETTA.UTRUM_t-ord.NN" name="Rätt genus på demonstrativt pronomen (denna/detta)">
+      <!-- Shipped OFF by default at first, unlike its DENNA.NEUTRAL_n-ord.NN
+           sibling above, which passed the same full-corpus check with
+           zero exceptions needed. This direction is structurally
+           different: "detta" is used pronominally/anaphorically (as a
+           free-standing "this", referring back to an idea) far more
+           often in real text than as a determiner directly before a
+           noun, and the word immediately after it is overwhelmingly a
+           verb, preposition, or conjunction rather than a noun. The
+           risk was that many of Swedish's most common short function
+           words happen to ALSO have a rare, genuine noun reading in the
+           compiled dictionary (för, kan, vara, med, en, skulle, ...;
+           also grund and faktum), and every one of those sits directly
+           after "detta" constantly in ordinary text. Nine such words
+           turned up as real false positives in one 17,760-sentence pass.
+
+           Enabled 2026-09-10 after fixing this at the correct layer:
+           DETTA_FOLLOWER_NOT_NOUN in disambiguation.xml now removes the
+           ambiguous NN:OF:SIN:NOM:UTR reading from exactly these nine
+           words when they immediately follow "detta", so this rule's own
+           pattern below no longer needs (or carries) an exception list
+           for them at all, cleaner than growing one here the way the
+           older rules in this file do. Re-verified 0 false positives
+           against the full corpus after the change, same
+           TreebankRuleRegressionCheck as before. See the disambiguation
+           rule's own comment for the tradeoff this still doesn't remove:
+           it's the same finite 9-word list, just correctly placed. -->
+      <antipattern>
+        <!-- "före detta" (former/ex-) is a fixed, invariant idiom: "detta"
+             here doesn't agree with anything at all, it's not acting as a
+             demonstrative. Confirmed as a real false positive against the
+             same corpus once the :NOM anchoring and exceptions below
+             (see DENNA.NEUTRAL_n-ord.NN) are in place. -->
+        <token>före</token>
+        <token>detta</token>
+        <token postag="NN:OF:SIN:NOM:UTR"/>
+      </antipattern>
+      <pattern>
+        <token>detta</token>
+        <token postag="NN:OF:SIN:NOM:UTR"/>
+      </pattern>
+      <message>Substantivet "\2" är utrum (en-ord) och styr då "denna" istället för "detta". Menade du: <suggestion>denna \2</suggestion>?</message>
+      <example correction="denna bil">Jag såg <marker>detta bil</marker>.</example>
+      <example>Han är en före detta rökare.</example>
+      <example>Hela detta vildmarkens hemlighetsfulla liv pulserar i skogen.</example>
+      <example>Detta kan skada programmet.</example>
+      <example>Många anser detta vara en naturlig följd av systemet.</example>
+      <example>Jag nämner detta med respekt.</example>
+      <example>Det var där, i detta centralafrikanska territorium, som allt hände.</example>
+      <example>Jag nämner detta för Shahar.</example>
+      <example>Nedslående är att detta faktum inte uppmärksammats.</example>
+    </rule>
+    <rule id="SIN.NEUTRAL_n-ord.NN" name="Rätt genus på reflexivt possessivpronomen (sin/sitt)">
+      <pattern>
+        <token>sin</token>
+        <token postag="NN:OF:S.*:NEU" postag_regexp="yes">
+          <exception postag="NN:.*:UTR" postag_regexp="yes"/>
+          <!-- "grund" (foundation/basis) is overwhelmingly used as utrum
+               ("sin grund" = its basis, in the very common "ha sin grund
+               i" construction); it also has a genuine but rare neuter
+               reading ("ett grund" = a shoal/shallows), verified against
+               real corpus text (UD Talbanken + LinES) before excluding. -->
+          <exception regexp="yes">grund|var</exception>
+        </token>
+      </pattern>
+      <message>Substantivet "\2" är neutrum (ett-ord) och styr då "sitt" istället för "sin". Menade du: <suggestion>sitt \2</suggestion>?</message>
+      <example correction="sitt hus">Han sålde <marker>sin hus</marker>.</example>
+      <example>Den gemenskapen har sin grund i familjen.</example>
+    </rule>
+    <rule id="SITT.UTRUM_t-ord.NN" name="Rätt genus på reflexivt possessivpronomen (sin/sitt)">
+      <pattern>
+        <token>sitt</token>
+        <token postag="NN:OF:S.*:UTR" postag_regexp="yes">
+          <exception postag="NN:.*:NEU" postag_regexp="yes"/>
+          <!-- "för" is overwhelmingly a preposition/conjunction/adverb; its
+               rare noun reading ("en för" = a ship's bow) false-matched
+               "göra sitt för att ..." (a fixed idiom, "do one's part",
+               where "sitt" doesn't govern "för" at all), verified against
+               real corpus text before excluding. -->
+          <exception>för</exception>
+        </token>
+      </pattern>
+      <message>Substantivet "\2" är utrum (en-ord) och styr då "sin" istället för "sitt". Menade du: <suggestion>sin \2</suggestion>?</message>
+      <example correction="sin bil">Han sålde <marker>sitt bil</marker>.</example>
+      <example>Kommissionen kommer att göra sitt för att föra arbetet framåt.</example>
+    </rule>
+    <rule id="MIN.NEUTRAL_n-ord.NN" name="Rätt genus på possessivpronomen (min/mitt)">
+      <pattern>
+        <token>min</token>
+        <token postag="NN:OF:S.*:NEU" postag_regexp="yes">
+          <exception postag="NN:.*:UTR" postag_regexp="yes"/>
+          <!-- "grund": same ambiguity as SIN.NEUTRAL_n-ord.NN above. "var"
+               is overwhelmingly the past tense of "vara" (was), but has a
+               real, rare neuter noun reading ("var" = pus, medical), which
+               matched "min var" where "min" is itself being used as a noun
+               ("en min" = a facial expression/countenance) rather than a
+               possessive, e.g. "hennes min var inte bara kosmetisk" (her
+               expression was not just cosmetic), verified against real
+               corpus text before excluding. -->
+          <exception regexp="yes">grund|var</exception>
+        </token>
+      </pattern>
+      <message>Substantivet "\2" är neutrum (ett-ord) och styr då "mitt" istället för "min". Menade du: <suggestion>mitt \2</suggestion>?</message>
+      <example correction="mitt hus">Jag sålde <marker>min hus</marker>.</example>
+      <example>Det är fantastiskt hur min grund höll under stormen.</example>
+      <example>Moderns omedgörliga min var inte bara kosmetisk.</example>
+    </rule>
+    <rule id="MITT.UTRUM_t-ord.NN" name="Rätt genus på possessivpronomen (min/mitt)">
+      <pattern>
+        <token>mitt</token>
+        <token postag="NN:OF:S.*:UTR" postag_regexp="yes">
+          <exception postag="NN:.*:NEU" postag_regexp="yes"/>
+          <!-- same "för" ambiguity as SITT.UTRUM_t-ord.NN above -->
+          <exception>för</exception>
+        </token>
+      </pattern>
+      <message>Substantivet "\2" är utrum (en-ord) och styr då "min" istället för "mitt". Menade du: <suggestion>min \2</suggestion>?</message>
+      <example correction="min bil">Jag sålde <marker>mitt bil</marker>.</example>
+      <example>Det som påverkar mitt val av kläder är priset.</example>
+    </rule>
+    <rule id="DIN.NEUTRAL_n-ord.NN" name="Rätt genus på possessivpronomen (din/ditt)">
+      <pattern>
+        <token>din</token>
+        <token postag="NN:OF:S.*:NEU" postag_regexp="yes">
+          <exception postag="NN:.*:UTR" postag_regexp="yes"/>
+          <exception regexp="yes">grund|var</exception>
+        </token>
+      </pattern>
+      <message>Substantivet "\2" är neutrum (ett-ord) och styr då "ditt" istället för "din". Menade du: <suggestion>ditt \2</suggestion>?</message>
+      <example correction="ditt hus">Du sålde <marker>din hus</marker>.</example>
+    </rule>
+    <rule id="DITT.UTRUM_t-ord.NN" name="Rätt genus på possessivpronomen (din/ditt)">
+      <pattern>
+        <token>ditt</token>
+        <token postag="NN:OF:S.*:UTR" postag_regexp="yes">
+          <exception postag="NN:.*:NEU" postag_regexp="yes"/>
+          <exception>för</exception>
+        </token>
+      </pattern>
+      <message>Substantivet "\2" är utrum (en-ord) och styr då "din" istället för "ditt". Menade du: <suggestion>din \2</suggestion>?</message>
+      <example correction="din bil">Du sålde <marker>ditt bil</marker>.</example>
+      <example>Om ditt val av kläder är annorlunda än normen.</example>
+    </rule>
+    <rule id="VAR.NEUTRAL_n-ord.NN" name="Rätt genus på possessivpronomen (vår/vårt)">
+      <pattern>
+        <token>vår</token>
+        <token postag="NN:OF:S.*:NEU" postag_regexp="yes">
+          <exception postag="NN:.*:UTR" postag_regexp="yes"/>
+          <!-- same "grund"/"var" ambiguities as the other NEU-matching
+               possessive rules above -->
+          <exception regexp="yes">grund|var</exception>
+        </token>
+      </pattern>
+      <message>Substantivet "\2" är neutrum (ett-ord) och styr då "vårt" istället för "vår". Menade du: <suggestion>vårt \2</suggestion>?</message>
+      <example correction="vårt hus">Vi sålde <marker>vår hus</marker>.</example>
+    </rule>
+    <rule id="VART.UTRUM_t-ord.NN" name="Rätt genus på possessivpronomen (vår/vårt)">
+      <pattern>
+        <token>vårt</token>
+        <token postag="NN:OF:S.*:UTR" postag_regexp="yes">
+          <exception postag="NN:.*:NEU" postag_regexp="yes"/>
+          <exception>för</exception>
+        </token>
+      </pattern>
+      <message>Substantivet "\2" är utrum (en-ord) och styr då "vår" istället för "vårt". Menade du: <suggestion>vår \2</suggestion>?</message>
+      <example correction="vår bil">Vi sålde <marker>vårt bil</marker>.</example>
+    </rule>
+    <rule id="ER.NEUTRAL_n-ord.NN" name="Rätt genus på possessivpronomen (er/ert)">
+      <pattern>
+        <token>er</token>
+        <token postag="NN:OF:S.*:NEU" postag_regexp="yes">
+          <exception postag="NN:.*:UTR" postag_regexp="yes"/>
+          <!-- "er" is riskier than the other possessives: it doubles as the
+               object-pronoun form of "ni" (you), so "vi bryr er om ...",
+               "jag ger er ..." etc. are extremely common and put all sorts
+               of unrelated nouns right after "er". Confirmed 3 real cases
+               against corpus text before excluding: "men" (but) also means
+               "harm/injury" (archaic legal, neuter); "väl" (well/probably)
+               also means "weal/welfare" (neuter); "dussintals" (dozens of,
+               a quantifier) is also the genitive of "dussintal" (a
+               dozen-count, neuter). Same "grund"/"var" ambiguities as the
+               other NEU-matching possessive rules apply here too. -->
+          <exception regexp="yes">grund|var|men|väl|dussintals</exception>
+        </token>
+      </pattern>
+      <message>Substantivet "\2" är neutrum (ett-ord) och styr då "ert" istället för "er". Menade du: <suggestion>ert \2</suggestion>?</message>
+      <example correction="ert hus">Ni sålde <marker>er hus</marker>.</example>
+      <example>Det brydde ni er väl inte om?</example>
+      <example>Jag förklarade varför samtalet gick till er men inte varför.</example>
+      <example>Jag skulle kunna ge er dussintals exempel.</example>
+    </rule>
+    <rule id="ERT.UTRUM_t-ord.NN" name="Rätt genus på possessivpronomen (er/ert)">
+      <pattern>
+        <token>ert</token>
+        <token postag="NN:OF:S.*:UTR" postag_regexp="yes">
+          <exception postag="NN:.*:NEU" postag_regexp="yes"/>
+          <exception>för</exception>
+        </token>
+      </pattern>
+      <message>Substantivet "\2" är utrum (en-ord) och styr då "er" istället för "ert". Menade du: <suggestion>er \2</suggestion>?</message>
+      <example correction="er bil">Ni sålde <marker>ert bil</marker>.</example>
+    </rule>
   </category>
   <!-- ====================================================================== -->
   <!-- Felaktiga sammansättningar som Hunspell godkänner... -->
