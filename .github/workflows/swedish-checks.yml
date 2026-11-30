@@ -1,0 +1,69 @@
+name: Swedish checks
+
+# Swedish unit tests, then every watched grammar rule against the full
+# Talbanken and LinES treebanks (17,760 sentences of edited Swedish).
+# Any hit there is a false alarm and fails the job.
+
+on:
+  push:
+    branches: [ "sv-improvements", "sv-pr-**" ]
+    paths:
+      - "languagetool-language-modules/sv/**"
+      - "languagetool-core/src/main/resources/org/languagetool/resource/segment.srx"
+      - ".github/workflows/swedish-checks.yml"
+  pull_request:
+    paths:
+      - "languagetool-language-modules/sv/**"
+      - ".github/workflows/swedish-checks.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # Pinned so a treebank update cannot change the result unnoticed.
+  TALBANKEN_SHA: c434778d9511be5c35a6a11531f0107a960fb5d6
+  LINES_SHA: fe5e7ba547845039df096aaa4a33db2da67f5a36
+  MVN: mvn -B -ntp -Dmaven.gitcommitid.skip=true
+
+jobs:
+  swedish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+
+      - name: Build core and the Swedish module
+        run: $MVN -pl languagetool-language-modules/sv -am install -DskipTests
+
+      - name: Swedish unit tests
+        run: $MVN -pl languagetool-language-modules/sv test
+
+      - name: Fetch treebanks
+        run: |
+          fetch() {
+            mkdir -p "treebanks/$1" && cd "treebanks/$1"
+            git init -q
+            git remote add origin "https://github.com/UniversalDependencies/$2.git"
+            git fetch -q --depth 1 origin "$3"
+            git checkout -q FETCH_HEAD
+            cd - > /dev/null
+          }
+          fetch talbanken UD_Swedish-Talbanken "$TALBANKEN_SHA"
+          fetch lines UD_Swedish-LinES "$LINES_SHA"
+          ls treebanks/*/*.conllu
+
+      - name: Treebank regression check
+        run: |
+          $MVN -q -pl languagetool-language-modules/sv dependency:build-classpath \
+            -Dmdep.includeScope=test -Dmdep.outputFile=cp.txt
+          SV=languagetool-language-modules/sv
+          java -Xmx4g -Dtreebank.dir=treebanks \
+            -cp "$SV/target/test-classes:$SV/target/classes:$(cat $SV/cp.txt)" \
+            org.languagetool.rules.sv.TreebankRuleRegressionCheck
