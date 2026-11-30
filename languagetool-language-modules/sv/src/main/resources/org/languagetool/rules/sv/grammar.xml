@@ -50,6 +50,300 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
       <message>Enligt tt-språket och Svenska språknämnden bör ordet <suggestion>alltmer</suggestion> ej särskrivas.</message>
       <example correction="alltmer">Det blir <marker>allt mer</marker> vanligt att folk särskriver.</example>
     </rule>
+    <rule id="I_FRAN" name="Felaktig särskrivning av 'ifrån' efter ursprungsverb">
+      <!-- "ifrån" is always one word per SAOL/Språkrådet ("i från" is
+           listed as simply wrong in written standard Swedish, dialect
+           pronunciation notwithstanding); "från" and "ifrån" themselves
+           are free variants with no rule distinguishing them. Anchored
+           to a small set of verbs that commonly take "ifrån"/"från" as
+           an origin complement (komma, vara, härstamma) rather than a
+           bare token-adjacency match on "i från", since "i" and "från"
+           also legitimately end up adjacent as two unrelated words
+           belonging to different phrases ("en aktivitet man kan delta i
+           från det år...", "CD-i från Philips" - a product name).
+           Checked all 85 real occurrences of these verbs immediately
+           followed by "i från" in a 2.84GB web+Wikipedia corpus: no
+           false positives, including the semantically ambiguous "var"
+           (can be "was" or the question word "where", both want ifrån
+           fused either way). -->
+      <pattern case_sensitive="no">
+        <token regexp="yes">kommer|kom|kommit|är|var|varit|härstammar|härstammade|härstammat</token>
+        <token>i</token>
+        <token>från</token>
+      </pattern>
+      <message>Felaktig särskrivning. Enligt Språkrådet och SAOL skrivs "ifrån" alltid ihop. Menade du <suggestion>\1 ifrån</suggestion>?</message>
+      <example correction="kommer ifrån">Han <marker>kommer i från</marker> Stockholm.</example>
+      <example>en aktivitet man kan delta i från det år man fyller 27 år</example>
+    </rule>
+    <rule id="FORUTOM" name="Felaktig särskrivning av 'förutom'">
+      <!-- 28 real occurrences of "för utom" in the corpus, all meaning
+           "except/besides", none a genuine unrelated adjacency of "för"
+           + a word starting with "utom-" (checked with word boundaries
+           after an initial naive substring match falsely inflated the
+           count via "för utomstående", "för utomhusscener" etc.). -->
+      <pattern case_sensitive="no">
+        <token>för</token>
+        <token>utom</token>
+      </pattern>
+      <message>Felaktig särskrivning. Enligt Språkrådet och SAOL skrivs "förutom" alltid ihop. Menade du <suggestion>förutom</suggestion>?</message>
+      <example correction="förutom">Alla var där <marker>för utom</marker> Anna.</example>
+    </rule>
+    <rule id="GENTEMOT" name="Felaktig särskrivning av 'gentemot'">
+      <!-- 33 real occurrences of "gent emot", all meaning "towards/vis-à-vis",
+           skewed towards older/formal/legal register text but
+           semantically consistent throughout. -->
+      <pattern case_sensitive="no">
+        <token>gent</token>
+        <token>emot</token>
+      </pattern>
+      <message>Felaktig särskrivning. Enligt Språkrådet och SAOL skrivs "gentemot" alltid ihop. Menade du <suggestion>gentemot</suggestion>?</message>
+      <example correction="gentemot">Han kände ansvar <marker>gent emot</marker> sina barn.</example>
+    </rule>
+    <rule id="INGENSTANS" name="Felaktig särskrivning av 'ingenstans'">
+      <!-- 27 real occurrences of "ingen stans", all meaning "nowhere",
+           checked for collision with "stans" (stanza; also a punch/die
+           tool) since both are real Swedish nouns: none found, every
+           sample used the "nowhere" sense. -->
+      <pattern case_sensitive="no">
+        <token>ingen</token>
+        <token>stans</token>
+      </pattern>
+      <message>Felaktig särskrivning. Enligt Språkrådet och SAOL skrivs "ingenstans" alltid ihop. Menade du <suggestion>ingenstans</suggestion>?</message>
+      <example correction="ingenstans">Jag kunde hitta den <marker>ingen stans</marker>.</example>
+    </rule>
+    <rule id="NAGONSTANS" name="Felaktig särskrivning av 'någonstans'">
+      <!-- Mirror of INGENSTANS above; 117 real occurrences of "någon
+           stans", all meaning "somewhere", same "stans" homograph check
+           performed, none found. -->
+      <pattern case_sensitive="no">
+        <token>någon</token>
+        <token>stans</token>
+      </pattern>
+      <message>Felaktig särskrivning. Enligt Språkrådet och SAOL skrivs "någonstans" alltid ihop. Menade du <suggestion>någonstans</suggestion>?</message>
+      <example correction="någonstans">Jag läste det <marker>någon stans</marker>.</example>
+    </rule>
+    <rule id="ATERIGEN" name="Felaktig särskrivning av 'återigen'">
+      <!-- 1430 real occurrences of "åter igen", all meaning "again",
+           checked a broad sample given the high count: no case found
+           where "åter" and "igen" functioned as two independently
+           meaningful words in the same clause. -->
+      <pattern case_sensitive="no">
+        <token>åter</token>
+        <token>igen</token>
+      </pattern>
+      <message>Felaktig särskrivning. Enligt Språkrådet och SAOL skrivs "återigen" alltid ihop. Menade du <suggestion>återigen</suggestion>?</message>
+      <example correction="återigen">Det blev <marker>åter igen</marker> populärt.</example>
+    </rule>
+    <rule id="IHOP" name="Felaktig särskrivning av 'ihop'">
+      <!-- 453 real occurrences of "i hop", all meaning "together"
+           (kopplas i hop, mosade man i hop, hänger i hop), none a
+           genuine "i" + the noun "hop" (a heap/crowd) reading. -->
+      <pattern case_sensitive="no">
+        <token>i</token>
+        <token>hop</token>
+      </pattern>
+      <message>Felaktig särskrivning. Enligt Språkrådet och SAOL skrivs "ihop" alltid ihop. Menade du <suggestion>ihop</suggestion>?</message>
+      <example correction="ihop">De två delarna sattes <marker>i hop</marker>.</example>
+    </rule>
+    <rule id="DIGIT_ARING" name="Bindestreck saknas i 'X-åring'">
+      <!-- roadmap.md's digit/abbreviation/name-anchored särskrivning
+           class, sourced from Vasari (2012, Jyväskylä master's thesis
+           on särskrivning in Swedish discussion forums), whose corpus
+           study found ~40% of all real särskrivning errors were
+           actually missing-hyphen errors after a digit/abbreviation/
+           name, not full word-splitting with a space, a structurally
+           narrower and more anchorable problem than the open
+           noun+noun compound case rejected earlier this project (see
+           implementation-plan.md). Directly comparable to German's
+           own numeral-anchored PotentialCompoundFilter rules in
+           upstream grammar.xml: anchoring to a rare, structurally
+           distinctive context (immediately after a bare digit) rather
+           than trying to catch the general case everywhere.
+
+           "åring"/"åringar" (a/several N-year-old(s)) has no other
+           standalone meaning in Swedish, so unlike "talet" (also
+           checked and rejected for this pattern, since "tal" also
+           means "number" and collides directly: "exponenten 4 talet
+           15" is a genuine, unrelated construction, confirmed via a
+           real corpus sample, not an error), this pair carries no
+           homograph risk.
+
+           Corpus evidence (2.84GB web+Wikipedia corpus): 2,529 real
+           occurrences of "<digit> åring" against 7,324 of the correct
+           "<digit>-åring" (roughly 1 in 4 wrong), and 1,026 of
+           "<digit> åringar" against 2,032 of "<digit>-åringar" (about
+           1 in 3 wrong); sampled directly, every occurrence checked
+           meant "an N-year-old", no false-positive class found.
+
+           Verified against the full 17,760-sentence Talbanken+LinES
+           corpus via TreebankRuleRegressionCheck: 0 false positives,
+           same bar as every other rule in this file. -->
+      <pattern>
+        <token regexp="yes">\d+</token>
+        <token regexp="yes">åring|åringar</token>
+      </pattern>
+      <message>Efter en siffra skrivs "\2" med bindestreck. Menade du <suggestion>\1-\2</suggestion>?</message>
+      <example correction="17-åring">Han var en <marker>17 åring</marker> när det hände.</example>
+      <example>Han var en 17-åring när det hände.</example>
+    </rule>
+    <rule id="ELLIPS_HALSO_SJUKVARD" name="Bindestreck saknas i 'hälso- och sjukvård'">
+      <!-- 58 vs 8,211 in the corpus (0.7% wrong). -->
+      <pattern case_sensitive="no">
+        <token>hälso</token>
+        <token>och</token>
+        <token>sjukvård</token>
+      </pattern>
+      <message>Efter "\1" skrivs bindestreck framför "och". Menade du <suggestion>\1- \2 \3</suggestion>?</message>
+      <example correction="hälso- och sjukvård">Han arbetar inom <marker>hälso och sjukvård</marker>.</example>
+      <example>Han arbetar inom hälso- och sjukvård.</example>
+    </rule>
+    <rule id="ELLIPS_FOR_NACKDELAR" name="Bindestreck saknas i 'för- och nackdelar'">
+      <!-- 510 vs 1,216 in the corpus (30% wrong), the highest error rate
+           of any pair in this group; "för" has no other legitimate
+           standalone reading immediately before "och nackdelar", every
+           sampled occurrence meant the elided "fördelar". -->
+      <pattern case_sensitive="no">
+        <token>för</token>
+        <token>och</token>
+        <token>nackdelar</token>
+      </pattern>
+      <message>Efter "\1" skrivs bindestreck framför "och". Menade du <suggestion>\1- \2 \3</suggestion>?</message>
+      <example correction="för- och nackdelar">Vi vägde <marker>för och nackdelar</marker>.</example>
+      <example>Vi vägde för- och nackdelar.</example>
+    </rule>
+    <rule id="ELLIPS_IN_UTCHECKNING" name="Bindestreck saknas i 'in- och utcheckning'">
+      <!-- 14 vs 1,614 in the corpus (0.9% wrong). -->
+      <pattern case_sensitive="no">
+        <token>in</token>
+        <token>och</token>
+        <token>utcheckning</token>
+      </pattern>
+      <message>Efter "\1" skrivs bindestreck framför "och". Menade du <suggestion>\1- \2 \3</suggestion>?</message>
+      <example correction="in- och utcheckning">Hotellet har smidig <marker>in och utcheckning</marker>.</example>
+      <example>Hotellet har smidig in- och utcheckning.</example>
+    </rule>
+    <rule id="ELLIPS_JORD_SKOGSBRUK" name="Bindestreck saknas i 'jord- och skogsbruk'">
+      <!-- 18 vs 1,079 in the corpus (1.7% wrong). -->
+      <pattern case_sensitive="no">
+        <token>jord</token>
+        <token>och</token>
+        <token>skogsbruk</token>
+      </pattern>
+      <message>Efter "\1" skrivs bindestreck framför "och". Menade du <suggestion>\1- \2 \3</suggestion>?</message>
+      <example correction="jord- och skogsbruk">Byn har dominerats av <marker>jord och skogsbruk</marker>.</example>
+      <example>Byn har dominerats av jord- och skogsbruk.</example>
+    </rule>
+    <rule id="ELLIPS_LAS_SKRIVSVARIGHETER" name="Bindestreck saknas i 'läs- och skrivsvårigheter'">
+      <!-- 22 vs 377 in the corpus (5.5% wrong). -->
+      <pattern case_sensitive="no">
+        <token>läs</token>
+        <token>och</token>
+        <token>skrivsvårigheter</token>
+      </pattern>
+      <message>Efter "\1" skrivs bindestreck framför "och". Menade du <suggestion>\1- \2 \3</suggestion>?</message>
+      <example correction="läs- och skrivsvårigheter">Eleven har <marker>läs och skrivsvårigheter</marker>.</example>
+      <example>Eleven har läs- och skrivsvårigheter.</example>
+    </rule>
+    <rule id="ELLIPS_PLAN_BYGGLAGEN" name="Bindestreck saknas i 'plan- och bygglagen'">
+      <!-- 34 vs 1,030 in the corpus (3.2% wrong). -->
+      <pattern case_sensitive="no">
+        <token>plan</token>
+        <token>och</token>
+        <token>bygglagen</token>
+      </pattern>
+      <message>Efter "\1" skrivs bindestreck framför "och". Menade du <suggestion>\1- \2 \3</suggestion>?</message>
+      <example correction="plan- och bygglagen">Ärendet prövas enligt <marker>plan och bygglagen</marker>.</example>
+      <example>Ärendet prövas enligt plan- och bygglagen.</example>
+    </rule>
+    <rule id="ELLIPS_HJART_KARLSJUKDOMAR" name="Bindestreck saknas i 'hjärt- och kärlsjukdomar'">
+      <!-- 35 vs 588 in the corpus (5.6% wrong). -->
+      <pattern case_sensitive="no">
+        <token>hjärt</token>
+        <token>och</token>
+        <token>kärlsjukdomar</token>
+      </pattern>
+      <message>Efter "\1" skrivs bindestreck framför "och". Menade du <suggestion>\1- \2 \3</suggestion>?</message>
+      <example correction="hjärt- och kärlsjukdomar">Studien handlar om <marker>hjärt och kärlsjukdomar</marker>.</example>
+      <example>Studien handlar om hjärt- och kärlsjukdomar.</example>
+    </rule>
+    <rule id="ELLIPS_FRI_RATTIGHETER" name="Bindestreck saknas i 'fri- och rättigheter'">
+      <!-- 18 vs 634 in the corpus (2.8% wrong). -->
+      <pattern case_sensitive="no">
+        <token>fri</token>
+        <token>och</token>
+        <token>rättigheter</token>
+      </pattern>
+      <message>Efter "\1" skrivs bindestreck framför "och". Menade du <suggestion>\1- \2 \3</suggestion>?</message>
+      <example correction="fri- och rättigheter">Grundlagen skyddar medborgarnas <marker>fri och rättigheter</marker>.</example>
+      <example>Grundlagen skyddar medborgarnas fri- och rättigheter.</example>
+    </rule>
+    <rule id="ELLIPS_STUDIE_YRKESVAGLEDARE" name="Bindestreck saknas i 'studie- och yrkesvägledare'">
+      <!-- 20 vs 570 in the corpus (3.4% wrong). -->
+      <pattern case_sensitive="no">
+        <token>studie</token>
+        <token>och</token>
+        <token>yrkesvägledare</token>
+      </pattern>
+      <message>Efter "\1" skrivs bindestreck framför "och". Menade du <suggestion>\1- \2 \3</suggestion>?</message>
+      <example correction="studie- och yrkesvägledare">Skolan har en <marker>studie och yrkesvägledare</marker>.</example>
+      <example>Skolan har en studie- och yrkesvägledare.</example>
+    </rule>
+    <rule id="ELLIPS_MARK_MILJODOMSTOLEN" name="Bindestreck saknas i 'mark- och miljödomstolen'">
+      <!-- 22 vs 735 in the corpus (2.9% wrong). -->
+      <pattern case_sensitive="no">
+        <token>mark</token>
+        <token>och</token>
+        <token>miljödomstolen</token>
+      </pattern>
+      <message>Efter "\1" skrivs bindestreck framför "och". Menade du <suggestion>\1- \2 \3</suggestion>?</message>
+      <example correction="mark- och miljödomstolen">Ärendet prövades i <marker>mark och miljödomstolen</marker>.</example>
+      <example>Ärendet prövades i mark- och miljödomstolen.</example>
+    </rule>
+    <rule id="ELLIPS_KULTUR_FRITIDSNAMNDEN" name="Bindestreck saknas i 'kultur- och fritidsnämnden'">
+      <!-- 34 vs 731 in the corpus (4.4% wrong). -->
+      <pattern case_sensitive="no">
+        <token>kultur</token>
+        <token>och</token>
+        <token>fritidsnämnden</token>
+      </pattern>
+      <message>Efter "\1" skrivs bindestreck framför "och". Menade du <suggestion>\1- \2 \3</suggestion>?</message>
+      <example correction="kultur- och fritidsnämnden">Mötet hölls med <marker>kultur och fritidsnämnden</marker>.</example>
+      <example>Mötet hölls med kultur- och fritidsnämnden.</example>
+    </rule>
+    <rule id="ELLIPS_BERG_DALBANA" name="Bindestreck saknas i 'berg- och dalbana'">
+      <!-- 125 vs 405 in the corpus (24% wrong), the second-highest
+           error rate in this group. -->
+      <pattern case_sensitive="no">
+        <token>berg</token>
+        <token>och</token>
+        <token>dalbana</token>
+      </pattern>
+      <message>Efter "\1" skrivs bindestreck framför "och". Menade du <suggestion>\1- \2 \3</suggestion>?</message>
+      <example correction="berg- och dalbana">Vi åkte en <marker>berg och dalbana</marker> på nöjesfältet.</example>
+      <example>Vi åkte en berg- och dalbana på nöjesfältet.</example>
+    </rule>
+    <rule id="ELLIPS_VARD_OMSORGSBOENDE" name="Bindestreck saknas i 'vård- och omsorgsboende'">
+      <!-- 34 vs 430 in the corpus (7.3% wrong). -->
+      <pattern case_sensitive="no">
+        <token>vård</token>
+        <token>och</token>
+        <token>omsorgsboende</token>
+      </pattern>
+      <message>Efter "\1" skrivs bindestreck framför "och". Menade du <suggestion>\1- \2 \3</suggestion>?</message>
+      <example correction="vård- och omsorgsboende">Hon flyttade till ett <marker>vård och omsorgsboende</marker>.</example>
+      <example>Hon flyttade till ett vård- och omsorgsboende.</example>
+    </rule>
+    <rule id="ELLIPS_BARN_UTBILDNINGSNAMNDEN" name="Bindestreck saknas i 'barn- och utbildningsnämnden'">
+      <!-- 53 vs 894 in the corpus (5.6% wrong). -->
+      <pattern case_sensitive="no">
+        <token>barn</token>
+        <token>och</token>
+        <token>utbildningsnämnden</token>
+      </pattern>
+      <message>Efter "\1" skrivs bindestreck framför "och". Menade du <suggestion>\1- \2 \3</suggestion>?</message>
+      <example correction="barn- och utbildningsnämnden">Beslutet fattades av <marker>barn och utbildningsnämnden</marker>.</example>
+      <example>Beslutet fattades av barn- och utbildningsnämnden.</example>
+    </rule>
   </category>
   <!-- ====================================================================== -->
   <!-- Punkter efter förkortningar -->
@@ -234,6 +528,112 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
       </pattern>
       <message>Denna ordföljd är ofta otydlig, försök med att flytta "till" efter substantivet eller byt ut det mot ytterligare. Dvs. prova att skriva <suggestion>\1 \3 \2</suggestion>.</message>
       <example correction="en klubba till">Det är nog bäst att du får <marker>en till klubba</marker>.</example>
+    </rule>
+    <rule id="UNDERFUND.med" name="Rätt preposition i fast uttryck (komma underfund med)">
+      <!-- roadmap.md's "wrong preposition in fixed expressions" item
+           (kth-granska-error-taxonomy.md §4), sourced from Svensk
+           handordbok (Johannisson & Ljunggren, 1966/1980), which
+           explicitly marks this exact correction: "komma underfund
+           med (ej: om) ngt". Checked against the modern merged
+           Wikipedia+c4 corpus before shipping rather than trusting a
+           60-year-old prescription blindly: "komma underfund med" at
+           161 occurrences vs. "komma underfund om" at 4, a real,
+           still-current error, unlike this same dictionary's "en bild
+           av"/"en bild på" entry (also marked ej: på in 1966, but "på"
+           is now the more common form in the corpus, 4473 vs 3659 —
+           usage has shifted since, not shipped) or "utgångspunkt i"/
+           "från" (from the same entry KTH's own example cites, but
+           "från" occurs in 30% of real corpus hits in exactly this
+           construction, sampled and confirmed genuine, not shipped
+           either — too common to safely flag as an error today). -->
+      <pattern>
+        <token>underfund</token>
+        <token>om</token>
+      </pattern>
+      <message>Det heter "komma underfund med", inte "komma underfund om". Menade du: <suggestion>underfund med</suggestion>?</message>
+      <example correction="underfund med">Jag kom <marker>underfund om</marker> att det inte skulle fungera.</example>
+      <example>Jag kom underfund med att det inte skulle fungera.</example>
+    </rule>
+    <rulegroup id="APOSTROF_GENITIV" name="Genitiv-s skrivs utan apostrof">
+      <!-- Svenska skrivregler (Språkrådet) 7.2.8: "Att allmänt sätta ut
+           apostrof före genitiv-s, vilket man ibland ser (Anna’s salong,
+           Johansson’s livs), är fel. Detta skrivsätt, som används i bl.a.
+           engelskan, hör inte hemma i svenskan." An apostrophe is allowed
+           only after a base form ending in -s, -x or -z (Schweiz’,
+           Sibelius’), which never matches here since the apostrophe is
+           followed by "s". Initialisms take a colon instead (10.6.1:
+           EU:s, SVT:s), handled by the second rule.
+
+           The next word must be a Swedish noun or adjective, which keeps
+           English passages ("it's gone", "the project's aim") out. Brand
+           names that keep the English form are excepted, and the
+           possessor must be capitalised: lowercase hits on web text were
+           nearly all English (week's, aunt's, other's). -->
+      <rule>
+        <pattern>
+          <marker>
+            <token regexp="yes" case_sensitive="yes">[A-ZÅÄÖÉ][a-zåäöéü]*[a-rt-wyåäöéü]
+              <exception regexp="yes">(?i)McDonald|Domino|Kellogg|Levi|Wendy|Macy|Lloyd|Moody|Sotheby|Christie|Denny|Harrod|Sainsbury|Dunkin|Applebee|Chili|Hardee|Reese|Hershey|Wrigley|Toys|Children|Women|Men|Lay|Valentine|it|that|let|she|he|what|there|here|who|where|how|one|life|today|world|man|woman|people|nature|mama|mom|dad|do|everyone|nobody|somebody|everybody|god|year|week|day|night</exception>
+            </token>
+            <token spacebefore="no" regexp="yes">['’]</token>
+            <token spacebefore="no">s</token>
+          </marker>
+          <token postag="(NN|JJ).*" postag_regexp="yes" regexp="yes" case_sensitive="yes">[a-zåäö].*</token>
+        </pattern>
+        <message>Genitiv-s skrivs utan apostrof på svenska. Menade du: <suggestion>\1s</suggestion>?</message>
+        <example correction="Annas">Hon driver <marker>Anna's</marker> salong.</example>
+        <example correction="Johanssons">Vi gick förbi <marker>Johansson’s</marker> affär.</example>
+        <example>Hon driver Annas salong.</example>
+        <example>Vi åt på McDonald's i går.</example>
+        <example>Hon lyssnar hellre på Brahms symfonier än Sibelius’.</example>
+      </rule>
+      <rule>
+        <pattern>
+          <marker>
+            <token regexp="yes" case_sensitive="yes">[A-ZÅÄÖ]{2,5}</token>
+            <token spacebefore="no" regexp="yes">['’]</token>
+            <token spacebefore="no">s</token>
+          </marker>
+          <token postag="(NN|JJ).*" postag_regexp="yes" regexp="yes" case_sensitive="yes">[a-zåäö].*</token>
+        </pattern>
+        <message>Genitiv av en initialförkortning skrivs med kolon, inte apostrof. Menade du: <suggestion>\1:s</suggestion>?</message>
+        <example correction="SVT:s">Jag tittar på <marker>SVT's</marker> program.</example>
+        <example>Jag tittar på SVT:s program.</example>
+      </rule>
+    </rulegroup>
+    <rule id="RIKTNING_DAR_DIT" name="'dit' efter rörelseverb med riktning, inte 'där'">
+      <!-- "Vi flyttade dit förra året", not "flyttade där": a verb of
+           directed motion takes the directional adverb "dit" (to there),
+           not the locative "där" (at there). Sourced from SweLL-gold:
+           där->dit is 32 + 5 (FR) learner corrections, the top
+           substitution the n-gram evaluator could not handle (där/dit,
+           best p=0.943), because the deciding verb is often outside a
+           3-gram window and "där" is far more frequent overall.
+
+           Only verbs whose movement always has a destination are
+           triggers (flytta, resa, åka, komma, flyga, köra in the sense
+           of driving somewhere, ta sig, återvända, skicka). Verbs of
+           manner of motion (gå, springa, promenera, cykla) are left out:
+           "vi promenerade där" (walked around there) is correct. The
+           following token must end the phrase (punctuation, a
+           conjunction or a time expression), which keeps out split
+           particle forms like "där ifrån", "där förbi". -->
+      <pattern>
+        <token inflected="yes" regexp="yes">flytta|resa|åka|komma|flyga|återvända|skicka|ta|köra</token>
+        <token min="0" regexp="yes">sig|också|inte|aldrig|ofta|sedan|sen|direkt|genast|tillbaka</token>
+        <marker>
+          <token>där</token>
+        </marker>
+        <token regexp="yes">\.|,|!|\?|;|och|men|eftersom|för|när|igen|tillsammans|också|med|nästa|idag|igår|imorgon|förra|varje|efter|i|på|som</token>
+      </pattern>
+      <message>Efter ett verb som anger riktning används "dit", inte "där". Menade du: <suggestion>dit</suggestion>?</message>
+      <example correction="dit">Vi flyttade <marker>där</marker> förra året.</example>
+      <example correction="dit">Jag åkte <marker>där</marker> med tåget.</example>
+      <example correction="dit">Hon kom <marker>där</marker> igen.</example>
+      <example>Vi flyttade dit förra året.</example>
+      <example>Vi promenerade där i parken.</example>
+      <example>Vi bodde där i fem år.</example>
+      <example>Han kom där ifrån.</example>
     </rule>
   </category>
   <!-- ====================================================================== -->
