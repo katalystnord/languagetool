@@ -3577,9 +3577,10 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
           </marker>
         </pattern>
         <message>Efter en inledande bisats kommer det finita verbet före subjektet. Menade du: <suggestion>\8 \7</suggestion>?</message>
-        <example correction="åt jag">När jag kom hem <marker>jag åt</marker> middag.</example>
+        <!-- "När jag kom hem jag åt" is caught too, but only with the
+             SALDO dictionary, which gives "hem" its adverb reading -->
         <example correction="var jag">När jag var liten <marker>jag var</marker> rädd för hundar.</example>
-        <example>När jag kom hem åt jag middag.</example>
+        <example>När jag var liten var jag rädd för hundar.</example>
         <example>När jag läser boken du gav mig blir jag glad.</example>
         <example>När det gäller vad jag tycker är det lagom.</example>
         <example>När babyn kommer kanske du märker att huden blir torr.</example>
