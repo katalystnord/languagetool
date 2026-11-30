@@ -111,7 +111,10 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
     <!-- Unification rules retrieved from galician grammar.xml - END  -->
 
 
+
     <category id="EUROPEAN_PORTUGUESE_PT_PT" name="🇵🇹 Português de Portugal">
+
+
         <rule id='A_APRENDIZ' name="🇵🇹 Concordância: Variação (p.ex. juiz/juíza)">
         <!--      Created by Marco A.G.Pinto, Portuguese rule      -->
             <pattern>
@@ -127,21 +130,6 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <suggestion>ao \4</suggestion>
             <example correction="a aprendiza|o aprendiz|ao aprendiz">Vamos ver <marker>a aprendiz</marker>.</example>
             <example>manifesta apoio a aprendiz</example>
-        </rule>
-
-
-        <!-- DAR NA VISTA das nas vistas -->
-        <!--      Created by Marco A.G.Pinto, Portuguese rule 2020-10-26 (21-OCT-2020+)     -->
-        <rule id='DAR_NA_VISTA' name="🇵🇹 Dar nas vistas">
-            <pattern>
-                <token inflected='yes'>dar</token>
-                <marker>
-                    <token>na</token>
-                    <token>vista</token>
-                </marker>
-            </pattern>
-            <message>Esta expressão é utilizada no plural: <suggestion>nas vistas</suggestion>.</message>
-            <example correction="nas vistas">Procura não dar <marker>na vista</marker>.</example>
         </rule>
 
 
@@ -952,6 +940,16 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
 
       <!-- Whole antipatterns must be rewritten: 2024+ -->
       <!-- 31-DEC-2025: entity pronomes_possessivos_pt_pt had "minhas?" missing, this may affect several APs here and in other parts -->
+
+      <antipattern>
+          <token postag='V.+' postag_regexp='yes'/>
+          <token regexp='yes'>te|tas?|lh[ae]s?|me|vos</token>
+          <token regexp='yes'>&pronomes_possessivos_pt_pt;</token>
+          <token postag='N.+|AQ.+' postag_regexp='yes'/>
+          <example>Eu amo te minha flor.</example>
+          <example>Eu amo vos minha flor.</example>
+          <example>Eu amo me meu irmão.</example>
+      </antipattern>
 
       <antipattern>
           <token>em</token>
@@ -3393,6 +3391,40 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
 
 
   <category id='REGIONALISMS_PT_PT' name='🇵🇹 Regionalismos'>
+
+
+      <rule id='BRASILEIRISMO_TER_EXISTENCIAL_AQUI' name="🇵🇹🇧🇷 'ter' com valor existencial" tags='picky'>
+          <!-- ChatGPT 6 and new disambiguator for 2026+ -->
+
+          <!-- Ter existencial: português brasileiro -> português europeu -->
+
+          <pattern>
+              <token postag='SENT_START'/>
+              <token regexp='yes' min='0'>oi|olá|ei|então</token>
+              <token postag='_PUNCT_COMMA' min='0'/>
+              <marker>
+                  <token>tem</token>
+              </marker>
+              <token postag='NC.+|AQ.+' postag_regexp='yes'/>
+              <token min='0'>por</token>
+              <token>aqui</token>
+              <token postag='_PUNCT_INTERROGATION'/>
+          </pattern>
+          <message>Em português europeu, quando &quot;ter&quot; exprime existência, prefira <suggestion>há</suggestion>.</message>
+          <example correction="Há"><marker>Tem</marker> mulher por aqui?</example>
+          <example correction="Há"><marker>Tem</marker> mulher aqui?</example>
+          <example correction="Há"><marker>Tem</marker> pessoas por aqui?</example>
+          <example correction="Há"><marker>Tem</marker> problemas aqui?</example>
+          <example correction="há">Oi, <marker>tem</marker> mulher por aqui?</example>
+          <example correction="há">Olá, <marker>tem</marker> mulher aqui?</example>
+          <example correction="há">Então, <marker>tem</marker> pessoas por aqui?</example>
+          <example type="correct">Há alguma mulher por aqui?</example>
+          <example type="correct">Há pessoas aqui?</example>
+          <example type="correct">O João tem família aqui?</example>
+          <example type="correct">Senhor, tem carro aqui?</example>
+          <example type="correct">Professor, tem livros aqui?</example>
+          <example type="correct">Maria, tem família aqui?</example>
+      </rule>
 
 
       <rulegroup id='BRASILEIRISMO_GALERA' name='🇵🇹🇧🇷 galera → pessoal'>

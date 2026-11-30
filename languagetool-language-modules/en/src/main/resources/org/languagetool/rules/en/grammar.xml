@@ -56334,6 +56334,13 @@ USA
         </rule>
 
         <rule id="COLLECTIVE_NOUN_VERB_AGREEMENT_VBP" name="a fleet of ships are (is)">
+            <antipattern><!-- "summary of findings table" -->
+                <token>summary</token>
+                <token>of</token>
+                <token>findings</token>
+                <token>table</token>
+                <example>We will prepare a summary of findings table for each comparison.</example>
+            </antipattern>
             <antipattern>
                 <token>have</token>
                 <token min="1" max="4" chunk_re=".-NP-plural" />
@@ -72084,7 +72091,7 @@ USA
                 <token chunk_re="I-NP.*" min="0" />
                 <token postag="NNP?S" postag_regexp="yes" chunk_re="[EI]-NP.*" />
                 <token regexp="yes" min="0">that|which|who</token>
-                <token postag="NN.*|UNKNOWN " postag_regexp="yes" chunk_re="E-NP.*" />
+                <token postag="NN.*|UNKNOWN" postag_regexp="yes" chunk_re="E-NP.*" />
                 <token postag="RB" min="0" />
                 <token postag="MD" />
                 <token postag="RB" min="0" />
@@ -89980,6 +89987,18 @@ USA
                     <token postag="NNP?S" postag_regexp="yes" />
                     <example>There are no vendor, regulatory, or otherwise, specifications for vibrations in this range.</example>
                 </antipattern>
+                <!-- majority/minority of + noun/pronoun -->
+                <antipattern>
+                    <token regexp="yes">the|a</token>
+                    <token postag="JJ.*" postag_regexp="yes" min="0"/>
+                    <token regexp="yes">majority|minority</token>
+                    <token>of</token>
+                    <token postag="DT|PRP\$" postag_regexp="yes" min="0"/>
+                    <token postag="JJ.*" postag_regexp="yes" min="0"/>
+                    <token postag="NNS|NNPS" postag_regexp="yes"/>
+                    <example>There are the majority of people who face difficulties when searching for their first job.</example>
+                    <example>There are the vast majority of followers who never change the default settings.</example>
+                </antipattern>
                 <pattern>
                     <token>there</token>
                     <token regexp="yes">are|were</token>
@@ -91323,6 +91342,14 @@ USA
             <example correction="o'clock">Let's meet at 7 <marker>clock</marker>.</example>
         </rule>
         <rule id="CD_NN" name="Possible agreement error: numeral + singular countable noun">
+            <antipattern>
+                <token>Risk</token>
+                <token>of</token>
+                <token>bias</token>
+                <token postag="CD"/>
+                <token>tool</token>
+                <example>The risk of bias for randomized controlled trials was assessed independently by two reviewers using the Risk of bias 2 tool (RoB 2).</example>
+            </antipattern>
             <antipattern case_sensitive="yes">
                 <token>Six</token>
                 <token>Flags</token>
@@ -95861,6 +95888,14 @@ USA
         </rule>
         <rulegroup id="MISSING_ARTICLE" name="missing article">
             <rule>
+                <antipattern><!-- you're + adjective + noun + finite verb: likely possessive "your" -->
+                    <token>you</token>
+                    <token>'re</token>
+                    <token postag="JJ"/>
+                    <token postag="NN.*" postag_regexp="yes"/>
+                    <token postag="VBZ|VBP|VBD|MD" postag_regexp="yes"/>
+                    <example>You're new password is listed below.</example>
+                </antipattern>
                 <antipattern><!-- confusion of its -->
                     <token>it</token>
                     <token>'s</token>
@@ -96328,7 +96363,14 @@ USA
             <example correction="it|the IT">Please send it to <marker>the it</marker>.</example>
         </rule>
         <rule id="DT_PRP" name="The you (you)">
-             <antipattern>
+            <antipattern><!-- the I² statistic-->
+                <token regexp="yes">an?|the</token>
+                <token>I</token>
+                <token spacebefore="no" regexp="yes">[¹²³⁰ⁱ⁴⁵⁶⁷⁸⁹]</token>
+                <token regexp="yes">statistics?</token>
+                <example>We assessed it using the I² statistic.</example>
+            </antipattern>
+            <antipattern>
                 <token regexp="yes">an?|the</token>
                 <token regexp="yes" case_sensitive="yes">[A-Z].*</token>
                 <token min="0" regexp="yes">'.+</token>
@@ -103956,7 +103998,19 @@ The accident victim died from her injuries.
       <antipattern>
         <token postag="SENT_START" />
         <token>no</token>
-        <token regexp="yes">your|his|her|my</token>
+        <token regexp="yes">your|his|her|my|its|their|our</token>
+      </antipattern>
+      <antipattern>
+        <token regexp="yes">oh|ah|well</token>
+        <token>,</token>
+        <token>no</token>
+        <token regexp="yes">your|his|her|my|its|their|our</token>
+      </antipattern>
+      <antipattern>
+        <token postag="SENT_START"/>
+        <token regexp="yes">"|“|‘|'</token>
+        <token>no</token>
+        <token regexp="yes">your|his|her|my|its|their|our</token>
       </antipattern>
       <antipattern><!-- https://en.wikipedia.org/wiki/The_My_Hero_Project -->
         <token>my</token>
@@ -110385,6 +110439,37 @@ The accident victim died from her injuries.
                     <token postag="NNS" />
                     <token>were</token>
                 </antipattern>
+                <antipattern><!-- Short compound sentence: no comma suggestion -->
+                    <token postag="DT"/>
+                    <token postag="NN.*" postag_regexp="yes"/>
+                    <token postag="VBD|VBZ|VBP" postag_regexp="yes"/>
+                    <token>and</token>
+                    <token postag="DT|CD|PRP\$" postag_regexp="yes"/>
+                    <token postag="JJ.*" postag_regexp="yes" min="0"/>
+                    <token postag="NN.*" postag_regexp="yes"/>
+                    <token postag="VBD|VBZ|VBP" postag_regexp="yes"/>
+                    <example>The door opened and a tall man walked in.</example>
+                </antipattern>
+                <antipattern><!-- Short compound clauses without preceding coordination -->
+                    <token postag="SENT_START"/>
+                    <token min="1" max="3"/>
+                    <token postag="VB.*" postag_regexp="yes"/>
+                    <token>and</token>
+                    <token postag="DT"/>
+                    <token postag="JJ.*" postag_regexp="yes" min="0"/>
+                    <token postag="NN.*" postag_regexp="yes"/>
+                    <token postag="VB.*" postag_regexp="yes"/>
+                    <example>The machine stopped working and the alarm sounded.</example>
+                </antipattern>
+                <antipattern><!-- Auxiliary + verb + and + the + noun + verb -->
+                    <token postag="VB.*" postag_regexp="yes"/>
+                    <token postag="VB.*" postag_regexp="yes"/>
+                    <token>and</token>
+                    <token postag="DT">the</token>
+                    <token postag="NN.*" postag_regexp="yes"/>
+                    <token postag="VB.*" postag_regexp="yes"/>
+                    <example>It was raining and the game was called off.</example>
+                </antipattern>
                 <pattern>
                     <token />
                     <token>
@@ -110410,10 +110495,8 @@ The accident victim died from her injuries.
                 </pattern>
                 <message>Use a comma before "\5" if it connects two independent clauses (unless they are closely connected and short).</message>
                 <suggestion>, \5</suggestion>
-                <example correction=", and">It was raining<marker> and</marker> the game was called off.</example>
                 <example correction=", and">Gómez was defeated and captured<marker> and</marker> the rebellion was snuffed out.</example>
                 <example correction=", and">That is exactly what it was<marker> and</marker> your response was both thoughtful and informative.</example>
-                <example correction=", and">I looked back<marker> and</marker> the truck was ordering.</example>
                 <example correction=", or">The motor is shot<marker> or</marker> the regulator is dry and binding.</example>
                 <example>That's the same voltage that's measured when the switch is off and the wire is connected.</example>
                 <example>I can confirm the light goes on when a code is entered or the door is unlocked manually.</example>
@@ -133641,235 +133724,262 @@ The accident victim died from her injuries.
             <short>Possible typo</short>
             <example correction="yet">That is not <marker>jet</marker> decided.</example>
         </rule>
-        <rule id="YOUR_NN" name="your (you're)">
-            <antipattern>
-                <token>you</token>
-                <token>'re</token>
-                <token postag="JJ"/>
-                <token postag="VBG"/>
-            </antipattern>
-            <antipattern>
-                <token>you</token>
-                <token>'re</token>
-                <token regexp="yes">something|nuts|fools|wimps|nothing|geniuses|on|under|already|just|now|welcome</token>
-            </antipattern>
-            <antipattern><!-- Maybe you're available next week -->
-                <token>you</token>
-                <token>'re</token>
-                <token postag="JJ.*" postag_regexp="yes" />
-                <token regexp="yes">next|upcoming</token>
-                <token regexp="yes">hour|day|week|month|year|&weekdays;|&months;|easter|christmas|weekend</token>
-            </antipattern>
-            <antipattern><!-- Let me know when you're unavailable tomorrow. -->
-                <token>you</token>
-                <token regexp="yes">&apostrophe;</token>
-                <token>re</token>
-                <token postag="JJ.*" postag_regexp="yes" />
-                <token regexp="yes">tomorrow|yesterday|today</token>
-            </antipattern>
-            <antipattern>
-                <token>you</token>
-                <token>'re</token>
-                <token>sort</token>
-                <token>of</token>
-            </antipattern>
-            <antipattern>
-                <token>you</token>
-                <token>'re</token>
-                <token>way</token>
-                <token regexp="yes">off|behind|too|ahead|out|before|after</token>
-            </antipattern>
-            <antipattern>
-                <token>you</token>
-                <token>'re</token>
-                <token regexp="yes">way|far</token>
-                <token postag="JJR"/>
-            </antipattern>
-            <antipattern>
-                <token>you</token>
-                <token>'re</token>
-                <token>home</token>
-                <token regexp="yes">early|late|soon</token>
-            </antipattern>
-            <antipattern>
-                <token>you</token>
-                <token>'re</token>
-                <token/>
-                <token regexp="yes">seconds|minutes|hours|days|years|decades|centuries</token>
-                <token regexp="yes">early|late</token>
-            </antipattern>
-            <antipattern>
-                <token>you</token>
-                <token>'re</token>
-                <token>most</token>
-                <token postag="RB" />
-            </antipattern>
-            <antipattern>
-                <token>you</token>
-                <token>'re</token>
-                <token regexp="yes">(second|minute|hour|week|day|month|year|moment|decade)s?</token>
-                <token min="0">away</token>
-                <token>from</token>
-            </antipattern>
-            <antipattern>
-                <token>you</token>
-                <token>'re</token>
-                <token>most</token>
-                <token>welcome</token>
-            </antipattern>
-            <antipattern>
-                <token>you</token>
-                <token>'re</token>
-                <token regexp="yes">(every|any)thing</token>
-                <token regexp="yes">to|for|I|s?he|you|we|they|it|that|what|which</token>
-            </antipattern>
-            <antipattern>
-                <token>you</token>
-                <token>'re</token>
-                <token>anything</token>
-                <token>like</token>
-                <token postag="PRP\$?|NN.*|DT" postag_regexp="yes" />
-            </antipattern>
-            <antipattern>
-                <token>you</token>
-                <token>'re</token>
-                <token>friends</token>
-                <token>with</token>
-            </antipattern>
-            <antipattern>
-                <token>super</token>
-                <token>duper</token>
-            </antipattern>
-            <antipattern>
-                <token regexp="yes">if|once|when</token>
-                <token>you</token>
-                <token>'re</token>
-                <token postag="JJ" />
-                <token>wait</token>
-                <token postag="IN" />
-            </antipattern>
-            <antipattern>
-                <token>you</token>
-                <token>'re</token>
-                <token postag="NN.*" postag_regexp="yes" />
-                <token regexp="yes" min="0">number|no|nr|#</token>
-                <token regexp="yes">\d+</token>
-            </antipattern>
-            <antipattern>
-                <token>you</token>
-                <token>'re</token>
-                <token>drop</token>
-                <token>dead</token>
-            </antipattern>
-            <antipattern>
-                <token>you</token>
-                <token>'re</token>
-                <token postag="CD" />
-                <token postag="NNS" />
-            </antipattern>
-            <antipattern>
-                <token>you</token>
-                <token>'re</token>
-                <token regexp="yes">ways?</token>
-                <token>too</token>
-            </antipattern>
-            <antipattern>
-                <token>you</token>
-                <token>'re</token>
-                <token regexp="yes">only|just</token>
-            </antipattern>
-            <antipattern>
-                <token>you</token>
-                <token>'re</token>
-                <token postag="NN:UN?|NN" postag_regexp="yes" />
-                <token>'s</token>
-            </antipattern>
-            <antipattern>
-                <token>'re</token>
-                <token postag="NN(:UN?)?|NNP" postag_regexp="yes" chunk_re="B-NP-plural" />
-                <token postag="NNP?S" postag_regexp="yes" chunk_re="E-NP-plural" />
-            </antipattern>
-            <pattern>
-                <marker>
-                    <token inflected="no">you</token>
-                    <token>'re</token>
-                </marker>
-                <token postag="JJ" min="0" max="2">
-                    <exception postag="IN" /><!-- you're big on TV -->
-                </token>
-                <token postag="NN(:UN?)?|NN" postag_regexp="yes" chunk_re=".-NP.*">
-                    <exception postag="JJ.*|CC|RB|PRP.*|MD|VBG" postag_regexp="yes" />
-                    <exception regexp="yes">one|(some|every|any|no)(body|one|thing)|still|right|in|kind|well|given|known|his|then|out|get|(in|out)doors|re|auto|today|yesterday|tomorrow|no|cause</exception>
-                    <exception case_sensitive="yes">german</exception><!-- different error -->
-                </token>
-                <token>
-                    <exception regexp="yes">enough|\p{P}</exception>
-                </token>
-            </pattern>
-            <message>Did you mean <suggestion>your</suggestion>?</message>
+        <rulegroup id="YOUR_NN" name="your (you're)">
             <url>https://languagetool.org/insights/post/your-vs-youre/</url>
-            <short>Possible typo</short>
-            <example><marker>You're</marker> still working on it?</example>
-            <example><marker>You're</marker> right!</example>
-            <example>Let me know what you're up to.</example>
-            <example>If you're drunk don't take the wheel of a car.</example>
-            <example>You're old enough to know better.</example>
-            <example>You're lucky nobody saw you do that, aren't you?</example>
-            <example>You're kinda late getting home.</example>
-            <example>You're drug dealers?</example>
-            <example>You're worth nothing dead.</example>
-            <example>You're Machete's girl.</example>
-            <example>You're forever making mistakes.</example>
-            <example>If you play a tier 2 opponent when you’re tier 1, you’ll probably lose.</example>
-            <example>You're in perky form, aren't you?</example>
-            <example>You're man enough to let her play, she's experimental and confident enough to do it.</example>
-            <example correction="Your"><marker>You're</marker> optimization is a good example.</example>
-            <example correction="Your"><marker>You're</marker> new optimization is a good example.</example>
-            <example correction="Your"><marker>You're</marker> clever new optimization is a good example.</example>
-            <example correction="your">The online group will be sending out a packet that includes this list and all the information <marker>you're</marker> group will need to get started.</example>
-            <example>You're Arthur Willis.</example>
-            <example>You're kind of amazed.</example>
-            <example>You're in better shape than I am.</example>
-            <example>Hope you're well.</example>
-            <example>You're just making noise.</example>
-            <example>When you're ready get in the car.</example>
-            <example>Maybe you're someone I know.</example>
-            <example>Make sure you're comfy while I light up the candles.</example>
-            <example>The people you're friends with.</example>
-            <example>If you're cheeky once more, I won't read you a story tonight.</example>
-            <example>It depends whether you're known as ...</example>
-            <example>Also, if you're sick then please stay at home.</example>
-            <example>You're home early.</example>
-            <example>If you're queasy wait for the answer.</example>
-            <example>You're geniuses.</example>
-            <example>Because you're closer to him.</example>
-            <example>You’re already hurt.</example>
-            <example>You're on schedule.</example>
-            <example>You're just idiots.</example>
-            <example>Hope you're well out there.</example>
-            <example>You're ten minutes late.</example>
-            <example>You're way younger than me.</example>
-            <example>You're way out of my league.</example>
-            <example>You're way too pessimistic.</example>
-            <example>No, you're on time.</example>
-            <example>You're now part of my life.</example>
-            <example>You're sort of rude.</example>
-            <example>You're most welcome to do it.</example>
-            <example>If you're super duper excited...</example>
-            <example>Just let me know when you're available next week.</example>
-            <example>Unless you're outdoors in the midst of a cold snap, chances are you can't see your breath.</example>
-            <example>Let me know when you're unavailable tomorrow.</example>
-            <example>You're big on TV!</example>
-            <example>... when you're most likely going to do it.</example>
-            <example>Incorrect grammar: You're far better then that.</example>
-            <example>Because you're german and that matters.</example>
-            <example>You're everything to me.</example>
-            <example>You're everything I need.</example>
-            <example>If you're anything like me, You bite your nails, And laugh when you're nervous.</example>
-            <example>And if you're anything to judge by, they're going to get mighty dirty indeed on this investigation.</example>
-            <example>You're ten times heavier than I am.</example><!-- #3119 -->
-            <example>Please let me know when you're free tomorrow AM, so we can discuss this with her.</example>
-        </rule>
+            <rule>
+                <antipattern>
+                    <token>you</token>
+                    <token>'re</token>
+                    <token regexp="yes">student|teacher|employee|manager|parent|customer|member|staff</token>
+                    <token>or</token>
+                    <token regexp="yes">student|teacher|employee|manager|parent|customer|member|staff</token>
+                    <token regexp="yes">student|teacher|employee|manager|parent|customer|member|staff
+                        <exception scope="next" postag="VBZ|VBP|VBD|MD" postag_regexp="yes"/>
+                    </token>
+                </antipattern>
+                <antipattern>
+                    <token>you</token>
+                    <token>'re</token>
+                    <token postag="JJ"/>
+                    <token postag="VBG"/>
+                </antipattern>
+                <antipattern>
+                    <token>you</token>
+                    <token>'re</token>
+                    <token regexp="yes">something|nuts|fools|wimps|nothing|geniuses|on|under|already|just|now|welcome</token>
+                </antipattern>
+                <antipattern><!-- Maybe you're available next week -->
+                    <token>you</token>
+                    <token>'re</token>
+                    <token postag="JJ.*" postag_regexp="yes" />
+                    <token regexp="yes">next|upcoming</token>
+                    <token regexp="yes">hour|day|week|month|year|&weekdays;|&months;|easter|christmas|weekend</token>
+                </antipattern>
+                <antipattern><!-- Let me know when you're unavailable tomorrow. -->
+                    <token>you</token>
+                    <token regexp="yes">&apostrophe;</token>
+                    <token>re</token>
+                    <token postag="JJ.*" postag_regexp="yes" />
+                    <token regexp="yes">tomorrow|yesterday|today</token>
+                </antipattern>
+                <antipattern>
+                    <token>you</token>
+                    <token>'re</token>
+                    <token>sort</token>
+                    <token>of</token>
+                </antipattern>
+                <antipattern>
+                    <token>you</token>
+                    <token>'re</token>
+                    <token>way</token>
+                    <token regexp="yes">off|behind|too|ahead|out|before|after</token>
+                </antipattern>
+                <antipattern>
+                    <token>you</token>
+                    <token>'re</token>
+                    <token regexp="yes">way|far</token>
+                    <token postag="JJR"/>
+                </antipattern>
+                <antipattern>
+                    <token>you</token>
+                    <token>'re</token>
+                    <token>home</token>
+                    <token regexp="yes">early|late|soon</token>
+                </antipattern>
+                <antipattern>
+                    <token>you</token>
+                    <token>'re</token>
+                    <token/>
+                    <token regexp="yes">seconds|minutes|hours|days|years|decades|centuries</token>
+                    <token regexp="yes">early|late</token>
+                </antipattern>
+                <antipattern>
+                    <token>you</token>
+                    <token>'re</token>
+                    <token>most</token>
+                    <token postag="RB" />
+                </antipattern>
+                <antipattern>
+                    <token>you</token>
+                    <token>'re</token>
+                    <token regexp="yes">(second|minute|hour|week|day|month|year|moment|decade)s?</token>
+                    <token min="0">away</token>
+                    <token>from</token>
+                </antipattern>
+                <antipattern>
+                    <token>you</token>
+                    <token>'re</token>
+                    <token>most</token>
+                    <token>welcome</token>
+                </antipattern>
+                <antipattern>
+                    <token>you</token>
+                    <token>'re</token>
+                    <token regexp="yes">(every|any)thing</token>
+                    <token regexp="yes">to|for|I|s?he|you|we|they|it|that|what|which</token>
+                </antipattern>
+                <antipattern>
+                    <token>you</token>
+                    <token>'re</token>
+                    <token>anything</token>
+                    <token>like</token>
+                    <token postag="PRP\$?|NN.*|DT" postag_regexp="yes" />
+                </antipattern>
+                <antipattern>
+                    <token>you</token>
+                    <token>'re</token>
+                    <token>friends</token>
+                    <token>with</token>
+                </antipattern>
+                <antipattern>
+                    <token>super</token>
+                    <token>duper</token>
+                </antipattern>
+                <antipattern>
+                    <token regexp="yes">if|once|when</token>
+                    <token>you</token>
+                    <token>'re</token>
+                    <token postag="JJ" />
+                    <token>wait</token>
+                    <token postag="IN" />
+                </antipattern>
+                <antipattern>
+                    <token>you</token>
+                    <token>'re</token>
+                    <token postag="NN.*" postag_regexp="yes" />
+                    <token regexp="yes" min="0">number|no|nr|#</token>
+                    <token regexp="yes">\d+</token>
+                </antipattern>
+                <antipattern>
+                    <token>you</token>
+                    <token>'re</token>
+                    <token>drop</token>
+                    <token>dead</token>
+                </antipattern>
+                <antipattern>
+                    <token>you</token>
+                    <token>'re</token>
+                    <token postag="CD" />
+                    <token postag="NNS" />
+                </antipattern>
+                <antipattern>
+                    <token>you</token>
+                    <token>'re</token>
+                    <token regexp="yes">ways?</token>
+                    <token>too</token>
+                </antipattern>
+                <antipattern>
+                    <token>you</token>
+                    <token>'re</token>
+                    <token regexp="yes">only|just</token>
+                </antipattern>
+                <antipattern>
+                    <token>you</token>
+                    <token>'re</token>
+                    <token postag="NN:UN?|NN" postag_regexp="yes" />
+                    <token>'s</token>
+                </antipattern>
+                <antipattern>
+                    <token>'re</token>
+                    <token postag="NN(:UN?)?|NNP" postag_regexp="yes" chunk_re="B-NP-plural" />
+                    <token postag="NNP?S" postag_regexp="yes" chunk_re="E-NP-plural" />
+                </antipattern>
+                <pattern>
+                    <marker>
+                        <token inflected="no">you</token>
+                        <token>'re</token>
+                    </marker>
+                    <token postag="JJ" min="0" max="2">
+                        <exception postag="IN" /><!-- you're big on TV -->
+                    </token>
+                    <token postag="NN(:UN?)?|NN" postag_regexp="yes" chunk_re=".-NP.*">
+                        <exception postag="JJ.*|CC|RB|PRP.*|MD|VBG" postag_regexp="yes" />
+                        <exception regexp="yes">one|(some|every|any|no)(body|one|thing)|still|right|in|kind|well|given|known|his|then|out|get|(in|out)doors|re|auto|today|yesterday|tomorrow|no|cause</exception>
+                        <exception case_sensitive="yes">german</exception><!-- different error -->
+                    </token>
+                    <token>
+                        <exception regexp="yes">enough|\p{P}</exception>
+                    </token>
+                </pattern>
+                <message>Did you mean <suggestion>your</suggestion>?</message>
+                <short>Possible typo</short>
+                <example><marker>You're</marker> still working on it?</example>
+                <example><marker>You're</marker> right!</example>
+                <example>Let me know what you're up to.</example>
+                <example>If you're drunk don't take the wheel of a car.</example>
+                <example>You're old enough to know better.</example>
+                <example>You're lucky nobody saw you do that, aren't you?</example>
+                <example>You're kinda late getting home.</example>
+                <example>You're drug dealers?</example>
+                <example>You're worth nothing dead.</example>
+                <example>You're Machete's girl.</example>
+                <example>You're forever making mistakes.</example>
+                <example>If you play a tier 2 opponent when you’re tier 1, you’ll probably lose.</example>
+                <example>You're in perky form, aren't you?</example>
+                <example>You're man enough to let her play, she's experimental and confident enough to do it.</example>
+                <example correction="Your"><marker>You're</marker> optimization is a good example.</example>
+                <example correction="Your"><marker>You're</marker> new optimization is a good example.</example>
+                <example correction="Your"><marker>You're</marker> clever new optimization is a good example.</example>
+                <example correction="your">The online group will be sending out a packet that includes this list and all the information <marker>you're</marker> group will need to get started.</example>
+                <example>You're Arthur Willis.</example>
+                <example>You're kind of amazed.</example>
+                <example>You're in better shape than I am.</example>
+                <example>Hope you're well.</example>
+                <example>You're just making noise.</example>
+                <example>When you're ready get in the car.</example>
+                <example>Maybe you're someone I know.</example>
+                <example>Make sure you're comfy while I light up the candles.</example>
+                <example>The people you're friends with.</example>
+                <example>If you're cheeky once more, I won't read you a story tonight.</example>
+                <example>It depends whether you're known as ...</example>
+                <example>Also, if you're sick then please stay at home.</example>
+                <example>You're home early.</example>
+                <example>If you're queasy wait for the answer.</example>
+                <example>You're geniuses.</example>
+                <example>Because you're closer to him.</example>
+                <example>You’re already hurt.</example>
+                <example>You're on schedule.</example>
+                <example>You're just idiots.</example>
+                <example>Hope you're well out there.</example>
+                <example>You're ten minutes late.</example>
+                <example>You're way younger than me.</example>
+                <example>You're way out of my league.</example>
+                <example>You're way too pessimistic.</example>
+                <example>No, you're on time.</example>
+                <example>You're now part of my life.</example>
+                <example>You're sort of rude.</example>
+                <example>You're most welcome to do it.</example>
+                <example>If you're super duper excited...</example>
+                <example>Just let me know when you're available next week.</example>
+                <example>Unless you're outdoors in the midst of a cold snap, chances are you can't see your breath.</example>
+                <example>Let me know when you're unavailable tomorrow.</example>
+                <example>You're big on TV!</example>
+                <example>... when you're most likely going to do it.</example>
+                <example>Incorrect grammar: You're far better then that.</example>
+                <example>Because you're german and that matters.</example>
+                <example>You're everything to me.</example>
+                <example>You're everything I need.</example>
+                <example>If you're anything like me, You bite your nails, And laugh when you're nervous.</example>
+                <example>And if you're anything to judge by, they're going to get mighty dirty indeed on this investigation.</example>
+                <example>You're ten times heavier than I am.</example><!-- #3119 -->
+                <example>Please let me know when you're free tomorrow AM, so we can discuss this with her.</example>
+            </rule>
+            <rule>
+                <pattern>
+                    <marker>
+                        <token>you</token>
+                        <token>'re</token>
+                    </marker>
+                    <token postag="NN.*" postag_regexp="yes"/>
+                    <token postag="VBZ|VBP|VBD|MD" postag_regexp="yes"/>
+                </pattern>
+                <message>Did you mean <suggestion>your</suggestion>?</message>
+                <example correction="your">The tracking information will be sent to you once <marker>you're</marker> order ships out.</example>
+                <example correction="your">Let me know when <marker>you're</marker> package arrives.</example>
+                <example>You're home.</example>
+                <example>You're trouble.</example>
+            </rule>
+        </rulegroup>
         <rule id="IN_YOU_RE_NN" name="you're (your)">
             <pattern>
                 <token postag="IN">
@@ -139627,6 +139737,159 @@ The accident victim died from her injuries.
                 <example>Alexander von Bach.</example>
                 <example>RMN-GP Foto</example>
                 <example>General Admin Tickets fo New Year's Eve.</example>
+            </rule>
+        </rulegroup>
+        <rulegroup id="GENUS_SPECIES_SPELLING" name="Abbreviated genus without period">
+            <rule><!-- A. : Acinetobacter, Arabidopsis, Aspergillus -->
+                <pattern case_sensitive="yes">
+                    <token>A</token>
+                    <token regexp="yes">baumannii|thaliana|fumigatus|flavus</token>
+                </pattern>
+                <message>An abbreviated genus name is followed by a period.</message>
+                <suggestion>\1. \2</suggestion>
+                <example correction="A. baumannii">The culture grew <marker>A baumannii</marker> after 24 hours.</example>
+                <example>The culture grew A. baumannii after 24 hours.</example>
+            </rule>
+            <rule><!-- B. : Bacillus, Bacteroides, Bordetella, Borrelia -->
+                <pattern case_sensitive="yes">
+                    <token>B</token>
+                    <token regexp="yes">subtilis|anthracis|cereus|fragilis|pertussis|burgdorferi</token>
+                </pattern>
+                <message>An abbreviated genus name is followed by a period.</message>
+                <suggestion>\1. \2</suggestion>
+                <example correction="B. subtilis">The culture grew <marker>B subtilis</marker> after 24 hours.</example>
+                <example>The culture grew B. subtilis after 24 hours.</example>
+            </rule>
+            <rule><!-- C. : Caenorhabditis, Campylobacter, Candida, Chlamydia, Clostridioides, Clostridium, Corynebacterium, Cryptococcus -->
+                <pattern case_sensitive="yes">
+                    <token>C</token>
+                    <token regexp="yes">elegans|jejuni|albicans|auris|glabrata|trachomatis|difficile|perfringens|botulinum|tetani|diphtheriae|neoformans</token>
+                </pattern>
+                <message>An abbreviated genus name is followed by a period.</message>
+                <suggestion>\1. \2</suggestion>
+                <example correction="C. elegans">The culture grew <marker>C elegans</marker> after 24 hours.</example>
+                <example>The culture grew C. elegans after 24 hours.</example>
+            </rule>
+            <rule><!-- D. : Drosophila -->
+                <pattern case_sensitive="yes">
+                    <token>D</token>
+                    <token>melanogaster</token>
+                </pattern>
+                <message>An abbreviated genus name is followed by a period.</message>
+                <suggestion>\1. \2</suggestion>
+                <example correction="D. melanogaster">The culture grew <marker>D melanogaster</marker> after 24 hours.</example>
+                <example>The culture grew D. melanogaster after 24 hours.</example>
+            </rule>
+            <rule><!-- E. : Enterobacter, Enterococcus, Escherichia -->
+                <pattern case_sensitive="yes">
+                    <token>E</token>
+                    <token regexp="yes">cloacae|faecalis|faecium|coli</token>
+                </pattern>
+                <message>An abbreviated genus name is followed by a period.</message>
+                <suggestion>\1. \2</suggestion>
+                <example correction="E. coli">The culture grew <marker>E coli</marker> after 24 hours.</example>
+                <example>The culture grew E. coli after 24 hours.</example>
+            </rule>
+            <rule><!-- H. : Haemophilus, Helicobacter -->
+                <pattern case_sensitive="yes">
+                    <token>H</token>
+                    <token regexp="yes">influenzae|pylori</token>
+                </pattern>
+                <message>An abbreviated genus name is followed by a period.</message>
+                <suggestion>\1. \2</suggestion>
+                <example correction="H. influenzae">The culture grew <marker>H influenzae</marker> after 24 hours.</example>
+                <example>The culture grew H. influenzae after 24 hours.</example>
+            </rule>
+            <rule><!-- K. : Klebsiella -->
+                <pattern case_sensitive="yes">
+                    <token>K</token>
+                    <token regexp="yes">pneumoniae|oxytoca</token>
+                </pattern>
+                <message>An abbreviated genus name is followed by a period.</message>
+                <suggestion>\1. \2</suggestion>
+                <example correction="K. pneumoniae">The culture grew <marker>K pneumoniae</marker> after 24 hours.</example>
+                <example>The culture grew K. pneumoniae after 24 hours.</example>
+            </rule>
+            <rule><!-- L. : Legionella, Listeria -->
+                <pattern case_sensitive="yes">
+                    <token>L</token>
+                    <token regexp="yes">pneumophila|monocytogenes</token>
+                </pattern>
+                <message>An abbreviated genus name is followed by a period.</message>
+                <suggestion>\1. \2</suggestion>
+                <example correction="L. pneumophila">The culture grew <marker>L pneumophila</marker> after 24 hours.</example>
+                <example>The culture grew L. pneumophila after 24 hours.</example>
+            </rule>
+            <rule><!-- M. : Moraxella, Mycobacterium, Mycoplasma -->
+                <pattern case_sensitive="yes">
+                    <token>M</token>
+                    <token regexp="yes">catarrhalis|tuberculosis|leprae|avium|pneumoniae|genitalium</token>
+                </pattern>
+                <message>An abbreviated genus name is followed by a period.</message>
+                <suggestion>\1. \2</suggestion>
+                <example correction="M. catarrhalis">The culture grew <marker>M catarrhalis</marker> after 24 hours.</example>
+                <example>The culture grew M. catarrhalis after 24 hours.</example>
+            </rule>
+            <rule><!-- N. : Neisseria -->
+                <pattern case_sensitive="yes">
+                    <token>N</token>
+                    <token regexp="yes">gonorrhoeae|meningitidis</token>
+                </pattern>
+                <message>An abbreviated genus name is followed by a period.</message>
+                <suggestion>\1. \2</suggestion>
+                <example correction="N. gonorrhoeae">The culture grew <marker>N gonorrhoeae</marker> after 24 hours.</example>
+                <example>The culture grew N. gonorrhoeae after 24 hours.</example>
+            </rule>
+            <rule><!-- P. : Plasmodium, Porphyromonas, Proteus, Pseudomonas -->
+                <pattern case_sensitive="yes">
+                    <token>P</token>
+                    <token regexp="yes">falciparum|vivax|gingivalis|mirabilis|aeruginosa|putida|fluorescens</token>
+                </pattern>
+                <message>An abbreviated genus name is followed by a period.</message>
+                <suggestion>\1. \2</suggestion>
+                <example correction="P. falciparum">The culture grew <marker>P falciparum</marker> after 24 hours.</example>
+                <example>The culture grew P. falciparum after 24 hours.</example>
+            </rule>
+            <rule><!-- S. : Saccharomyces, Salmonella, Serratia, Shigella, Staphylococcus, Streptococcus -->
+                <pattern case_sensitive="yes">
+                    <token>S</token>
+                    <token regexp="yes">cerevisiae|enterica|marcescens|flexneri|sonnei|dysenteriae|aureus|epidermidis|saprophyticus|haemolyticus|lugdunensis|pneumoniae|pyogenes|agalactiae|mutans|sanguinis</token>
+                </pattern>
+                <message>An abbreviated genus name is followed by a period.</message>
+                <suggestion>\1. \2</suggestion>
+                <example correction="S. aureus">The culture grew <marker>S aureus</marker> after 24 hours.</example>
+                <example correction="S. epidermidis">The culture grew <marker>S epidermidis</marker> after 24 hours.</example>
+                <example>The culture grew S. aureus after 24 hours.</example>
+            </rule>
+            <rule><!-- T. : Toxoplasma, Treponema -->
+                <pattern case_sensitive="yes">
+                    <token>T</token>
+                    <token regexp="yes">gondii|pallidum</token>
+                </pattern>
+                <message>An abbreviated genus name is followed by a period.</message>
+                <suggestion>\1. \2</suggestion>
+                <example correction="T. gondii">The culture grew <marker>T gondii</marker> after 24 hours.</example>
+                <example>The culture grew T. gondii after 24 hours.</example>
+            </rule>
+            <rule><!-- V. : Vibrio -->
+                <pattern case_sensitive="yes">
+                    <token>V</token>
+                    <token regexp="yes">cholerae|parahaemolyticus|vulnificus</token>
+                </pattern>
+                <message>An abbreviated genus name is followed by a period.</message>
+                <suggestion>\1. \2</suggestion>
+                <example correction="V. cholerae">The culture grew <marker>V cholerae</marker> after 24 hours.</example>
+                <example>The culture grew V. cholerae after 24 hours.</example>
+            </rule>
+            <rule><!-- Y. : Yersinia -->
+                <pattern case_sensitive="yes">
+                    <token>Y</token>
+                    <token regexp="yes">pestis|enterocolitica</token>
+                </pattern>
+                <message>An abbreviated genus name is followed by a period.</message>
+                <suggestion>\1. \2</suggestion>
+                <example correction="Y. pestis">The culture grew <marker>Y pestis</marker> after 24 hours.</example>
+                <example>The culture grew Y. pestis after 24 hours.</example>
             </rule>
         </rulegroup>
     </category>

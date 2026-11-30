@@ -692,6 +692,8 @@ revetlla de Sant Joan
 revetla de Sant Joan
 Estats Units d'Amèrica
 Estats Units
+Amèrica del Nord
+Amèrica del Sud
 Lady Di
 urbi et orbi
 Mies van der Rohe
@@ -821,7 +823,11 @@ la Play Store
 la Play
 una Play
 App Store
+Parlament de Catalunya
 Parlament de les Illes Balears
+Parlament Centreamericà
+mesa d'edat del Parlament
+Diputació Permanent del Parlament
 presidenta de les Illes Balears
 president de les Illes Balears
 Govern de les Illes Balears
@@ -1159,6 +1165,7 @@ el Misteri d'Elx
 Najat El Hachmi
 Nova Caledònia
 Àsia Menor
+Organització del Tractat de l'Atlàntic Nord
 Atlàntic Nord
 Atlàntic Sud
 Camp de Tarragona
@@ -2638,3 +2645,16 @@ sala d'apel·lacions
 alt tribunal
 ministeri fiscal
 administració de justícia
+Black Friday
+el Niño
+la Niña
+teorema del sinus
+llei dels sinus
+teorema del cosinus
+llei dels cosinus
+La La Land
+Santa Cristina d'Aro
+Gobierno de España
+Diari de Balears
+Dicasteri per als Bisbes
+Congregació per als Bisbes

@@ -2102,6 +2102,7 @@ Jean-Paul Sartre
 Bertrand Russell
 Gottlob Frege
 Gottfried Wilhelm Leibniz
+Gottfried Leibniz
 Michel Foucault
 John Rawls
 Saul Kripke
@@ -5024,6 +5025,7 @@ DreamWorks Animation
 DreamWorks Pictures
 Académie des sciences
 Charles Schwab
+Charles Schwab Corporation
 Redwood City
 Vinícius Júnior
 Vinícius Jr
@@ -9467,6 +9469,7 @@ Levenshtein
 Hyundai i30
 Louise Glück
 Clay Mathematics Institute
+Clay Institute
 Arthur Koestler
 Andreas Lubitz
 Google One
@@ -10206,6 +10209,7 @@ Ben Kingsley
 Jon Voight
 Donald Glover
 Decca Records
+Decca Classics
 Ramón de la Cruz
 Toulouse-Lautrec
 Henri de Toulouse-Lautrec
@@ -11344,7 +11348,7 @@ Carl Larsson
 Carl Michael Bellman
 Carl Peter Thunberg
 Ellen Key
-Emmanuel Swedenborg
+Emanuel Swedenborg
 Erik Gustaf Geijer
 Esaias Tegnér
 Evert Taube
@@ -15699,6 +15703,7 @@ Wolfsburg
 Jesús Huerta de Soto
 Talking Heads
 Augustin-Louis Cauchy
+Augustin Louis Cauchy
 Cauchy
 Guido Fubini
 Fubini
@@ -15753,7 +15758,7 @@ Joan Roca
 Jordi Roca
 El Celler de Can Roca
 El Bulli
-Juan Mari Arzak
+Juan María Arzak
 Santi Santamaria
 Carme Ruscalleda
 Via Veneto
@@ -16033,6 +16038,7 @@ Petr Pavel
 Jennifer Hermoso
 Jenni Hermoso
 # START SCIENTIFIC NAMES
+Stevia rebaudiana
 Delonix regia
 Melanerpes formicivorus
 Camellia sinensis
@@ -21827,6 +21833,7 @@ Jaime Gil de Biedma
 Gil de Biedma
 La Fenice
 La Scala
+Teatro alla Scala
 Teatro Comunale
 André Comte-Sponville
 Comte-Sponville
@@ -28391,7 +28398,7 @@ Rich Sutton
 Zoltán Kocsis
 Peter Norris
 Byron Janis
-Joaquin Achúcarro
+Joaquín Achúcarro
 D'Artagnan
 D’Artagnan
 Earl Wild
@@ -31409,3 +31416,100 @@ Avazbek Ulmasaliyev
 Jakhongir Urozov
 #END FIFA WORLD CUP 2026
 Clayton-le-Woods
+Francis Halzen
+Henri B. Kagan
+Henri Kagan
+Kenso Soai
+Thélyson Orélien
+Jared Kaplan
+Sam McCandlish
+Tom Brown
+Daniela Amodei
+Christopher Olah
+Girton College
+Frédéric Auguste Bartholdi
+Auguste Bartholdi
+C. Auguste Dupin
+Auguste Dupin
+Puerta de Atocha
+Charles Lutwidge Dodgson
+Charles Dodgson
+Iván Zamorano
+Barry Moore
+Juliana Stratton
+Josh Turek
+Adam Hamilton
+Andy Barr
+Julia Letlow
+Troy Jackson
+Abdul El-Sayed
+Peggy Flanagan
+Kurt Alme
+Chris Pappas
+Sherrod Brown
+Kevin Hern
+Annie Andrews
+Harriet Hageman
+Tommy Tuberville
+Jonathan Kreiss-Tomkins
+Xavier Becerra
+Phil Weiser
+Keisha Lance Bottoms
+Rob Sand
+Hannah Pingree
+Jocelyn Benson
+Aaron Ford
+Deb Haaland
+Amy Acton
+Mike Mazzei
+Helena Foulkes
+Alan Wilson
+Marsha Blackburn
+Gina Hinojosa
+David Crowley
+Eric Barlow
+Melat Kiros
+Claire Valdez
+Darializa Avila Chevalier
+Pia Dandiya
+Denise Powell
+Dan Koh
+Adam Hamawy
+J. D. Ford
+Sean McCann
+Jeremy Moss
+Michael Alfonso
+Victoria Broderick
+Chuck Hubbard
+Cyril Jefferson
+LaKesha Womack
+Paul Barringer
+Randy Villegas
+Angela Gonzales-Torres
+Andrea Kimi Antonelli
+Kimi Antonelli
+Andrey Gurov
+Alice Huang
+Megaspeed
+Tim Teter
+Colette Kress
+Stephen Neal
+Harvey Jones
+Bill Dally
+Alison Wagenfeld
+Scott Gawel
+Kristin Major
+Debora Shoquist
+Nick Parker
+Nicholas Parker
+Chris Malachowsky
+Curtis Priem
+Mary Peltola
+Elite Model Management
+Elite Model
+Hunter Schafer
+Oxford Brookes University
+Oxford Brookes
+Levent Alpöge
+Tristan Buckmaster
+Mirosław Hermaszewski

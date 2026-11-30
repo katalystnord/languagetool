@@ -12,14 +12,17 @@ Artemis	Artemi	NPMPSP0
 Asmodeus	Asmodeus	NPCN000
 Asmonea	Asmonea	NPFSSP0
 Asmonees	Asmonea	NPFPSP0
+Autómata	Autómata	NPCN000
 Barrio	Barrio	NPCN000
 Buca	Buca	NPCN000
 Calcutta	Calcutta	NPCN000
+Castilla	Castilla	NPCN000
 Catalan	Catalan	NPCN000
 Catalán	Catalán	NPCN000
 Catarina	Catarina	NPCN000
 Centenario	Centenario	NPCN000
 Chocolate	Chocolate	NPCN000
+Comfort	Comfort	NPCN000
 Constanţa	Constanţa	NPCSG00
 Cuadros	Cuadros	NPCN000
 Cuando	Cuando	NPCSG00
@@ -34,15 +37,20 @@ Esprit	Esprit	NPCN000
 Feruk	Feruk	NPCN000
 Fundamental	Fundamental	NPCN000
 Gené	Gené	NPCN000
+Glamour	Glamour	NPCN000
 Gnossiennes	Gnossiennes	NPCN000
+Gènesi	Gènesi	NPMS000
 H1N	H1N1	NCCN000
 Haria	Haria	NPCN000
 Haría	Haría	NPCN000
+Helloween	Helloween	NPCN000
+Henderson-Hasselbach	Henderson-Hasselbach	NPCNSP0
 ICAN	ICAN	NPCN000
 Iang-Tsé	Iang-Tsé	NPCSG00
 Iangtsé	Iangtsé	NPCSG00
 Ifigeni	Ifigeni	NPMSSP0
 Kharq	Kharq	NPCSG00
+Libre	Libre	NPCN000
 Libros	Libros	NPCN000
 Létra	Létra	NPCN000
 Nakhitxevan	Nakhitxevan	NPCSG00
@@ -60,6 +68,8 @@ Salambô	Salambô	NPCN000
 Salammbô	Salammbô	NPCN000
 Salon	Salon	NPCN000
 Sangre	Sangre	NPCN000
+Svalbard	Svalbard	NPCSG00
+Terapia	Terapia	NPCNSP0
 UTC+07:30	UTC+07:30	NPCN000
 UTC+08:45	UTC+08:45	NPCN000
 UTC+10:30	UTC+10:30	NPCN000
@@ -68,6 +78,7 @@ UTC+12:45	UTC+12:45	NPCN000
 UTC+13:45	UTC+13:45	NPCN000
 Uno	Uno	NPCN000
 Urriés	Urriés	NPCN000
+Vale	Vale	NPCN000
 Vieja	Vieja	NPCN000
 Zombie	Zombie	NPCN000
 Zombies	Zombies	NPCN000
@@ -75,6 +86,7 @@ acomplert	acomplir	VMP00SM0
 acomplerta	acomplir	VMP00SF0
 acomplertes	acomplir	VMP00PF0
 acomplerts	acomplir	VMP00PM0
+aiguagims	aiguagim	NCMP000
 albor	albor1	NCFS000
 albor	albor2	NCMS000
 albors	albor1	NCFP000
@@ -85,6 +97,7 @@ alfabeta	alfabet2	NCFS000
 alfabetes	alfabet2	NCFP000
 alfabets	alfabet1	NCMP000
 alfabets	alfabet2	NCMP000
+amitrazs	amitraz	NCMP000
 angla	angle2	AQ0FS0
 angla	angle2	NCFS000
 angle	angle1	NCMS000
@@ -93,6 +106,7 @@ angle	angle2	NCMS000
 angles	angle1	NCMP000
 angles	angle2	AQ0CP0
 angles	angle2	NCCP000
+antiacademicismes	antiacademicisme	NCMP000
 aquos	aquo	NCMP000
 atrontoll	atrontollar	VMIP1S0B
 atrontolla	atrontollar	VMIP3S00
@@ -268,6 +282,8 @@ complert	complir	VMP00SM0
 complerta	complir	VMP00SF0
 complertes	complir	VMP00PF0
 complerts	complir	VMP00PM0
+contraelit	contraelit	NCMS000
+contraelits	contraelit	NCMP000
 corder	corder1	NCMS000
 corder	corder2	NCMS000
 cordera	corder2	NCFS000
@@ -299,6 +315,7 @@ cullerotes	cullerot2	NCFP000
 cullerots	cullerot	AQ0MP0
 cullerots	cullerot1	NCMP000
 cullerots	cullerot2	NCMP000
+curtterminismes	curtterminisme	NCMP000
 cèntupla	cèntuple2	AQ0FS0
 cèntuple	cèntuple1	AQ0CS0
 cèntuple	cèntuple2	AQ0MS0
@@ -344,6 +361,10 @@ dos	dos1	NCMS000
 dosos	dos1	NCMP000
 dotze	dotze1	NCMS000
 dotzes	dotze1	NCMP000
+duodècupla	duodècuple	AQ0FS0
+duodècuple	duodècuple	AQ0MS0
+dupla	duple	AQ0FS0
+duple	duple	AQ0MS0
 dècupla	dècuple2	AQ0FS0
 dècuple	dècuple1	AQ0CS0
 dècuple	dècuple2	AQ0MS0
@@ -361,6 +382,8 @@ emprovadora	emprovador2	NCFS000
 emprovadores	emprovador2	NCFP000
 emprovadors	emprovador1	NCMP000
 emprovadors	emprovador2	NCMP000
+equimúltipla	equimúltiple	AQ0FS0
+equimúltiple	equimúltiple	AQ0MS0
 escolta	escolta1	NCFS000
 escolta	escolta2	NCCS000
 escoltes	escolta1	NCFP000
@@ -375,6 +398,9 @@ establert	establir	VMP00SM0
 establerta	establir	VMP00SF0
 establertes	establir	VMP00PF0
 establerts	establir	VMP00PM0
+estilobat	estilobat	NCMS000
+estilobats	estilobat	NCMP000
+fengshuis	fengshui	NCMP000
 fi	fi1	NCCS000
 fi	fi2	NCFS000
 fiador	fiador1	NCMS000
@@ -389,6 +415,8 @@ figaflors	figaflor1	NCCP000
 figaflors	figaflor2	NCFP000
 fins	fi1	NCCP000
 fis	fi2	NCFP000
+floridofícia	floridofícia	NCFS000
+floridofícies	floridofícia	NCFP000
 frau	frau1	NCMS000
 frau	frau2	NCCS000
 fraus	frau1	NCMP000
@@ -407,8 +435,11 @@ habilitat	habilitat1	NCMS000
 habilitat	habilitat2	NCFS000
 habilitats	habilitat1	NCMP000
 habilitats	habilitat2	NCFP000
+heroïtzacions	heroïtzació	NCMP000
+heroïtzació	heroïtzació	NCMS000
 huit	huit1	NCMS000
 huits	huit1	NCMP000
+impasos	impàs	NCMP000
 impossibilitada	impossibilitat1	NCFS000
 impossibilitades	impossibilitat1	NCFP000
 impossibilitat	impossibilitat1	NCMS000
@@ -425,6 +456,10 @@ incomplert	incomplir	VMP00SM0
 incomplerta	incomplir	VMP00SF0
 incomplertes	incomplir	VMP00PF0
 incomplerts	incomplir	VMP00PM0
+jacobea	jacobeu	NCFS000
+jacobees	jacobeu	NCFP000
+jacobeu	jacobeu	NCMS000
+jacobeus	jacobeu	NCMP000
 juny	júnyer	VMIP1S0Z
 juny	júnyer	VMIP3S00
 juny	júnyer	VMM02S00
@@ -495,6 +530,8 @@ junyí	júnyer	VMIS1S00
 junyíem	júnyer	VMII1P00
 junyíeu	júnyer	VMII2P00
 júnyer	júnyer	VMN00000
+lactam	lactam	NCMS000
+lactams	lactam	NCMP000
 lactuca	lactuca	NCMS000
 lactuques	lactuca	NCMP000
 lent	lent1	NCFS000
@@ -529,6 +566,8 @@ matx	matx1	NCMS000
 matx	matx2	NCMS000
 matxos	matx2	NCMP000
 matxs	matx2	NCMP000
+mesociclons	mesocicló	NCFP000
+mesocicló	mesocicló	NCFS000
 mi	mi1	NCMS000
 mi	mi2	NCFS000
 microcasset	microcasset	NCMS000
@@ -578,6 +617,8 @@ múltiple	múltiple1	AQ0CS0
 múltiple	múltiple2	AQ0MS0
 múltiples	múltiple1	AQ0CP0
 múltiples	múltiple2	AQ0CP0
+neuroanatomista	neuroanatomista	NCMS000
+neuroanatomistes	neuroanatomista	NCMP000
 nit	nit1	NCFS000
 nit	nit2	NCMS000
 nits	nit1	NCFP000
@@ -586,6 +627,10 @@ nou	nou1	NCFS000
 nou	nou2	NCMS000
 nous	nou1	NCFP000
 nous	nou2	NCMP000
+nutreòleg	nutreòleg	NCMS000
+nutreòlegs	nutreòleg	NCMP000
+nutreòloga	nutreòleg	NCFS000
+nutreòlogues	nutreòleg	NCFP000
 nònupla	nònuple2	AQ0FS0
 nònuple	nònuple1	AQ0CS0
 nònuple	nònuple2	AQ0MS0
@@ -736,6 +781,7 @@ sema	sema1	NCFS000
 sema	sema2	NCMS000
 semes	sema1	NCFP000
 semes	sema2	NCMP000
+sensellarismes	sensellarisme	NCMP000
 set	set1	NCFS000
 set	set2	NCMS000
 sets	set1	NCFP000
@@ -778,6 +824,10 @@ sota	sota1	NCFS000
 sota	sota2	NCMS000
 sotes	sota1	NCFP000
 sotes	sota2	NCMP000
+subdècupla	subdècuple	AQ0FS0
+subdècuple	subdècuple	AQ0MS0
+submúltipla	submúltiple	AQ0FS0
+submúltiple	submúltiple	AQ0MS0
 supervenient	supervenient	AQ0CS0
 supervenients	supervenient	AQ0CP0
 suplert	suplir	VMP00SM0
@@ -794,6 +844,8 @@ sèxtuple	sèxtuple1	AQ0CS0
 sèxtuple	sèxtuple2	AQ0MS0
 sèxtuples	sèxtuple1	AQ0CP0
 sèxtuples	sèxtuple2	AQ0CP0
+súbdupla	súbduple	AQ0FS0
+súbduple	súbduple	AQ0MS0
 súper	súper1	AQ0CN0
 súper	súper2	AQ0MS0
 súper	súper3	NCMS000
@@ -868,6 +920,8 @@ velers	veler1	NCMP000
 velers	veler2	NCMP000
 videocasset	videocasset	NCFS000
 videocassets	videocasset	NCFP000
+virgo	virgo	NCMS000
+virgos	virgo	NCMP000
 vis	vis1	NCMS000
 vis	vis2	NCFN000
 visos	vis1	NCMP000

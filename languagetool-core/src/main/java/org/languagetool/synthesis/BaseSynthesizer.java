@@ -356,4 +356,11 @@ public class BaseSynthesizer implements Synthesizer {
     return posTags.get(posTags.size() - 1);
   }
 
+  public List<String> getPossibleTagsForSynthesis() throws IOException {
+    initPossibleTags();
+    // return a copy: callers may modify it (e.g. Catalan.getAllPossibleTags), and the
+    // shared possibleTags list must not be mutated while other threads iterate it
+    return new ArrayList<>(possibleTags);
+  }
+
 }

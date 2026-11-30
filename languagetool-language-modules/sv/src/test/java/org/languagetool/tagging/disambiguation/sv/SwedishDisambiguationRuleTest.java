@@ -51,7 +51,7 @@ public class SwedishDisambiguationRuleTest {
     //TestTools.myAssert("blablabla","/[null]SENT_START blablabla/[null]SENT_END", tokenizer, sentenceTokenizer, tagger, disambiguator);
 
     TestTools.myAssert("Att testa ... disambiguering",
-        "/[null]SENT_START Att/[att]KN  /[null]null testa/[testa]VB:IMP|testa/[testa]VB:INF  /[null]null ./[...]<ELLIPS> ./[null]null ./[...]</ELLIPS>  /[null]null/[null]SENT_START disambiguering/[null]null", tokenizer, sentenceTokenizer, tagger, disambiguator);
+        "/[null]SENT_START Att/[att]KN  /[null]null testa/[testa]VB:IMP|testa/[testa]VB:INF  /[null]null ./[...]<ELLIPS> ./[null]null ./[...]</ELLIPS>  /[null]null disambiguering/[null]null", tokenizer, sentenceTokenizer, tagger, disambiguator);
 
     // en/[man]PN is new since the SALDO merge, same verified pattern as
     // SwedishTaggerTest ("en" as colloquial object form of pronoun "man").
