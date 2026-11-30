@@ -235,6 +235,320 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
       <message>Denna ordföljd är ofta otydlig, försök med att flytta "till" efter substantivet eller byt ut det mot ytterligare. Dvs. prova att skriva <suggestion>\1 \3 \2</suggestion>.</message>
       <example correction="en klubba till">Det är nog bäst att du får <marker>en till klubba</marker>.</example>
     </rule>
+    <rulegroup id="POSSESSIV_NUMERUS" name="Possessivpronomen ska ha samma numerus som substantivet">
+      <!-- "min bil" / "mina bilar", not "mina bil" / "min böcker".
+           Sourced from SweLL-gold and SweLL-FR: min->mina (18 + 30 FR),
+           sina->sin (16 + 10 FR), mina->min (11), våra->vår (10) among
+           the frequent single-word corrections (aggregate counts in the
+           notes repo, 2026-11-27). Possessive GENDER was already covered
+           (MIN.NEUTRAL_n-ord.NN etc.); number was not.
+
+           Only nouns whose tag is unambiguous for number take part: most
+           neuter nouns (barn, håll) and some utrum ones (lärare) are both
+           singular and plural, and are excluded by the exception. The
+           possessive's form is changed by adding or removing the final
+           "a" (min/mina, din/dina, sin/sina, vår/våra).
+
+           The noun must not also have a definite/plural adjective reading
+           (the form an adjective takes after a possessive), nor an adverb,
+           preposition or conjunction reading: the first treebank run had 5 false
+           positives, four of them an attributive adjective that is also a
+           noun in the dictionary ("sina vita vågor", "sina tunga plagg",
+           "sina libanesiska vänner") or "för" as a noun, and one an
+           -ande noun ("våra föredragande"), which is the same in singular
+           and plural but tagged singular only.
+
+           "er" is left out of the singular-to-plural direction: it is
+           also the object form of "ni", and "jag ger er böcker" (I give
+           you books) is correct. -->
+      <rule>
+        <pattern>
+          <marker>
+            <token postag="PN" regexp="yes">min|din|sin|vår</token>
+          </marker>
+          <token postag="NN:OF:PLU:NOM:.*" postag_regexp="yes">
+            <exception postag="NN:.*:SIN.*" postag_regexp="yes"/>
+            <exception postag="(JJ:BF|JJ:P|AB|PP|KN).*" postag_regexp="yes"/>
+            <exception regexp="yes">.*(ande|ende)</exception>
+          </token>
+        </pattern>
+        <message>Substantivet "\2" står i plural, så possessivet ska också göra det. Menade du: <suggestion><match no="1" regexp_match="$" regexp_replace="a"/></suggestion>?</message>
+        <example correction="mina">Jag ringde <marker>min</marker> föräldrar i går.</example>
+        <example correction="sina">Hon tog <marker>sin</marker> böcker med sig.</example>
+        <example>Jag ringde mina föräldrar i går.</example>
+        <example>Jag tog med min syster.</example>
+        <example>Hon pratade med sina barn.</example>
+        <example>Jag ger er böcker i morgon.</example>
+      </rule>
+      <rule>
+        <pattern>
+          <marker>
+            <token postag="PN" regexp="yes">mina|dina|sina|våra|era</token>
+          </marker>
+          <token postag="NN:OF:SIN:NOM:UTR">
+            <exception postag="NN:.*:PLU.*" postag_regexp="yes"/>
+            <exception postag="(JJ:BF|JJ:P|AB|PP|KN).*" postag_regexp="yes"/>
+            <exception regexp="yes">.*(ande|ende)</exception>
+          </token>
+        </pattern>
+        <message>Substantivet "\2" står i singular, så possessivet ska också göra det. Menade du: <suggestion><match no="1" regexp_match="a$" regexp_replace=""/></suggestion>?</message>
+        <example correction="min">Jag har <marker>mina</marker> bil här.</example>
+        <example correction="vår">Vi träffade <marker>våra</marker> granne.</example>
+        <example>Jag har min bil här.</example>
+        <example>Hon träffade sina lärare.</example>
+        <example>Havet med sina vita vågor.</example>
+        <example>Hon kurade ihop sig i sina tunga plagg.</example>
+        <example>Vi stöder våra föredragande.</example>
+      </rule>
+    </rulegroup>
+    <rulegroup id="BESTAMNING_GENUS" name="Bestämningsordet ska ha samma genus som substantivet">
+      <!-- Gender agreement for determiners the article and possessive
+           rules do not cover: den/det (+ här/där) before a definite noun,
+           vilken/vilket, ingen/inget, annan/annat and egen/eget.
+           någon/något were tried and left out: on web text they were
+           mostly pronouns ("Har någon tips", "något pappa har tvättat"). Only nouns with a single gender and no other part of
+           speech take part. SweLL M-Gend. -->
+      <antipattern>
+        <!-- "Jag gav den barnet": "den" is the direct object. -->
+        <token inflected="yes" regexp="yes">ge|ges|skänka|visa|lära|erbjuda|låna|sälja|betala|skicka|ta|lämna|räcka</token>
+        <token regexp="yes">den|det</token>
+      </antipattern>
+      <antipattern>
+        <!-- "Det hunden inte får göra", "det kvinnan just sagt", "den där
+             huvudkontoret är": den/det is a pronoun (what, the one) and the
+             definite noun starts a clause. The determiner reading needs the
+             noun phrase to end there, so any following verb, adverb,
+             pronoun, noun, adjective or unknown word blocks the rule. -->
+        <token regexp="yes">den|det</token>
+        <token min="0" regexp="yes">här|där</token>
+        <token postag="NN:BF.*" postag_regexp="yes"/>
+        <token postag="(VB|AB|PN|NN|JJ|IE).*|UNKNOWN" postag_regexp="yes"/>
+      </antipattern>
+      <antipattern>
+        <!-- "är det fadern som", "Var det kometen?", "blev det etiketten":
+             "det" is the subject after the verb (cleft or inversion). -->
+        <token regexp="yes">är|var|blir|blev|vore|fick|får|gör|gjorde|har|hade|kan|kunde|ska|skulle|måste|vill|ville|bör|borde|lär|torde</token>
+        <token>det</token>
+      </antipattern>
+      <antipattern>
+        <token>bland</token>
+        <token>annat</token>
+      </antipattern>
+      <rule>
+        <pattern>
+          <marker>
+            <token>den</token>
+          </marker>
+          <token min="0" regexp="yes">här|där</token>
+          <token postag="NN:BF:SIN:NOM:NEU" regexp="yes" case_sensitive="yes">[a-zåäöéü]{2,60}
+              <exception postag="(NN:.*:UTR|NN:OF|VB|JJ|AB|PP|KN|SN|PN|PM|NL|IE).*" postag_regexp="yes"/>
+          </token>
+        </pattern>
+        <message>Substantivet "\3" är ett ett-ord. Menade du: <suggestion><match no="1" regexp_match="(?iu)den" regexp_replace="det" case_conversion="preserve"/></suggestion>?</message>
+        <example correction="det">Jag bor i <marker>den</marker> huset.</example>
+        <example correction="Det">Vi köpte <marker>Den</marker> här huset.</example>
+        <example>Det hunden inte får göra är att skälla.</example>
+        <example>Jag bor i det huset.</example>
+      </rule>
+      <rule>
+        <pattern>
+          <marker>
+            <token>det</token>
+          </marker>
+          <token min="0" regexp="yes">här|där</token>
+          <token postag="NN:BF:SIN:NOM:UTR" regexp="yes" case_sensitive="yes">[a-zåäöéü]{2,60}
+              <exception postag="(NN:.*:NEU|NN:OF|VB|JJ|AB|PP|KN|SN|PN|PM|NL|IE).*" postag_regexp="yes"/>
+          </token>
+        </pattern>
+        <message>Substantivet "\3" är ett en-ord. Menade du: <suggestion><match no="1" regexp_match="(?iu)det" regexp_replace="den" case_conversion="preserve"/></suggestion>?</message>
+        <example correction="den">Jag gillar <marker>det</marker> bilen.</example>
+        <example>Jag gillar den bilen.</example>
+        <example>Enligt honom är det fadern som bestämmer.</example>
+        <example>Vi åt bland annat strömming.</example>
+      </rule>
+      <rule>
+        <pattern>
+          <marker>
+            <token>vilken<exception scope="previous" postag="PP.*" postag_regexp="yes"/></token>
+          </marker>
+          <token postag="NN:OF:SIN:NOM:NEU" regexp="yes" case_sensitive="yes">[a-zåäöéü]{2,60}
+              <exception postag="(NN:.*:UTR|NN:BF|VB|JJ|AB|PP|KN|SN|PN|PM|NL|IE).*" postag_regexp="yes"/>
+          </token>
+        </pattern>
+        <message>Substantivet "\2" är ett ett-ord. Menade du: <suggestion><match no="1" regexp_match="(?iu)vilken" regexp_replace="vilket" case_conversion="preserve"/></suggestion>?</message>
+        <example correction="Vilket"><marker>Vilken</marker> hus bor du i?</example>
+        <example>Vilket hus bor du i?</example>
+      </rule>
+      <rule>
+        <pattern>
+          <marker>
+            <token>vilket<exception scope="previous" postag="PP.*" postag_regexp="yes"/></token>
+          </marker>
+          <token postag="NN:OF:SIN:NOM:UTR" regexp="yes" case_sensitive="yes">[a-zåäöéü]{2,60}
+              <exception postag="(NN:.*:NEU|NN:BF|VB|JJ|AB|PP|KN|SN|PN|PM|NL|IE).*" postag_regexp="yes"/>
+              <exception regexp="yes">fotografi|ting</exception>
+          </token>
+        </pattern>
+        <message>Substantivet "\2" är ett en-ord. Menade du: <suggestion><match no="1" regexp_match="(?iu)vilket" regexp_replace="vilken" case_conversion="preserve"/></suggestion>?</message>
+        <example correction="vilken">Jag vet inte <marker>vilket</marker> bil hon har.</example>
+        <example>Jag vet inte vilken bil hon har.</example>
+      </rule>
+      <rule>
+        <pattern>
+          <marker>
+            <token>ingen</token>
+          </marker>
+          <token postag="NN:OF:SIN:NOM:NEU" regexp="yes" case_sensitive="yes">[a-zåäöéü]{2,60}
+              <exception postag="(NN:.*:UTR|NN:BF|VB|JJ|AB|PP|KN|SN|PN|PM|NL|IE).*" postag_regexp="yes"/>
+          </token>
+        </pattern>
+        <message>Substantivet "\2" är ett ett-ord. Menade du: <suggestion><match no="1" regexp_match="(?iu)ingen" regexp_replace="inget" case_conversion="preserve"/></suggestion>?</message>
+        <example correction="inget">Det finns <marker>ingen</marker> hus här.</example>
+        <example>Det finns inget hus här.</example>
+      </rule>
+      <rule>
+        <pattern>
+          <marker>
+            <token>inget</token>
+          </marker>
+          <token postag="NN:OF:SIN:NOM:UTR" regexp="yes" case_sensitive="yes">[a-zåäöéü]{2,60}
+              <exception postag="(NN:.*:NEU|NN:BF|VB|JJ|AB|PP|KN|SN|PN|PM|NL|IE).*" postag_regexp="yes"/>
+              <exception regexp="yes">fotografi|ting</exception>
+          </token>
+        </pattern>
+        <message>Substantivet "\2" är ett en-ord. Menade du: <suggestion><match no="1" regexp_match="(?iu)inget" regexp_replace="ingen" case_conversion="preserve"/></suggestion>?</message>
+        <example correction="ingen">Det finns <marker>inget</marker> bil här.</example>
+        <example>Det finns ingen bil här.</example>
+      </rule>
+      <rule>
+        <pattern>
+          <marker>
+            <token>annan</token>
+          </marker>
+          <token postag="NN:OF:SIN:NOM:NEU" regexp="yes" case_sensitive="yes">[a-zåäöéü]{2,60}
+              <exception postag="(NN:.*:UTR|NN:BF|VB|JJ|AB|PP|KN|SN|PN|PM|NL|IE).*" postag_regexp="yes"/>
+          </token>
+        </pattern>
+        <message>Substantivet "\2" är ett ett-ord. Menade du: <suggestion><match no="1" regexp_match="(?iu)annan" regexp_replace="annat" case_conversion="preserve"/></suggestion>?</message>
+        <example correction="annat">Det är en <marker>annan</marker> problem.</example>
+        <example>Det är ett annat problem.</example>
+      </rule>
+      <rule>
+        <pattern>
+          <marker>
+            <token>annat</token>
+          </marker>
+          <token postag="NN:OF:SIN:NOM:UTR" regexp="yes" case_sensitive="yes">[a-zåäöéü]{2,60}
+              <exception postag="(NN:.*:NEU|NN:BF|VB|JJ|AB|PP|KN|SN|PN|PM|NL|IE).*" postag_regexp="yes"/>
+              <exception regexp="yes">fotografi|ting</exception>
+          </token>
+        </pattern>
+        <message>Substantivet "\2" är ett en-ord. Menade du: <suggestion><match no="1" regexp_match="(?iu)annat" regexp_replace="annan" case_conversion="preserve"/></suggestion>?</message>
+        <example correction="annan">Vi ses en <marker>annat</marker> dag.</example>
+        <example>Vi ses en annan dag.</example>
+      </rule>
+      <rule>
+        <pattern>
+          <marker>
+            <token>egen</token>
+          </marker>
+          <token postag="NN:OF:SIN:NOM:NEU" regexp="yes" case_sensitive="yes">[a-zåäöéü]{2,60}
+              <exception postag="(NN:.*:UTR|NN:BF|VB|JJ|AB|PP|KN|SN|PN|PM|NL|IE).*" postag_regexp="yes"/>
+          </token>
+        </pattern>
+        <message>Substantivet "\2" är ett ett-ord. Menade du: <suggestion><match no="1" regexp_match="(?iu)egen" regexp_replace="eget" case_conversion="preserve"/></suggestion>?</message>
+        <example correction="eget">Alla har sitt <marker>egen</marker> kök.</example>
+        <example>Alla har sitt eget kök.</example>
+      </rule>
+      <rule>
+        <!-- A neuter determiner settles the gender, so nouns with a stray
+             adjective reading ("rum", also "rum sjö") are fine here. -->
+        <pattern>
+          <token regexp="yes">sitt|mitt|ditt|vårt|ert|ett</token>
+          <marker>
+            <token>egen</token>
+          </marker>
+          <token postag="NN:OF:SIN:NOM:NEU" regexp="yes" case_sensitive="yes">[a-zåäöéü]{2,60}
+              <exception postag="(NN:.*:UTR|NN:BF|VB|AB|PP|KN|SN|PN|PM|NL|IE).*" postag_regexp="yes"/>
+          </token>
+        </pattern>
+        <message>Substantivet "\3" är ett ett-ord. Menade du: <suggestion><match no="2" regexp_match="(?iu)egen" regexp_replace="eget" case_conversion="preserve"/></suggestion>?</message>
+        <example correction="eget">Alla har sitt <marker>egen</marker> rum.</example>
+        <example>Alla har sitt eget rum.</example>
+        <example>Barnen har sina egna rum.</example>
+      </rule>
+      <rule>
+        <pattern>
+          <marker>
+            <token>eget</token>
+          </marker>
+          <token postag="NN:OF:SIN:NOM:UTR" regexp="yes" case_sensitive="yes">[a-zåäöéü]{2,60}
+              <exception postag="(NN:.*:NEU|NN:BF|VB|JJ|AB|PP|KN|SN|PN|PM|NL|IE).*" postag_regexp="yes"/>
+              <exception regexp="yes">fotografi|ting</exception>
+          </token>
+        </pattern>
+        <message>Substantivet "\2" är ett en-ord. Menade du: <suggestion><match no="1" regexp_match="(?iu)eget" regexp_replace="egen" case_conversion="preserve"/></suggestion>?</message>
+        <example correction="egen">De har en <marker>eget</marker> bil.</example>
+        <example>De har en egen bil.</example>
+      </rule>
+    </rulegroup>
+    <rulegroup id="RAKNEORD_PLURAL" name="Substantivet står i plural efter räkneord">
+      <!-- "två timmar", "många månader", not "två timme". Only nouns whose
+           dictionary entry has no plural reading take part. Web text showed
+           that many zero-plural nouns lack that reading in the dictionary
+           (poäng, nagellack, hekto, millimeter), so the rule is limited to
+           utrum nouns not ending in -are/-er/-ande/-ende/-s and to neuter
+           nouns ending in -e (äpple, ställe), whose plural always adds -n.
+           A following noun means a split compound ("några bas linnen"),
+           and "båda mamma och pappa" coordinates two singulars. "båda" and
+           "bägge" are left out: they float after the subject ("vi har båda
+           erfarenhet"). A preceding label word ("klass två varning") means
+           the number is a name, not a count. -->
+      <rule>
+        <pattern>
+          <token regexp="yes">två|tre|fyra|fem|sju|åtta|nio|tio|elva|tolv|tjugo|hundra|tusen|många|flera|några<exception scope="previous" regexp="yes">klass|nummer|kapitel|sida|grupp|division|steg|nivå|avsnitt|del|säsong|typ|topp|tabell|figur|bilaga</exception></token>
+          <marker>
+            <token postag="NN:OF:SIN:NOM:UTR" regexp="yes" case_sensitive="yes">[a-zåäö]{3,60}
+              <exception postag="(NN:OF:PLU|NN:BF|VB|JJ|AB|PP|KN|SN|PN|PM|NL).*" postag_regexp="yes"/>
+              <exception regexp="yes">.*(are|er|ande|ende|s|x|z)|poäng|balsam|snurr|bacon|service|standard|typ|topp|åring|heltid|deltid|kvadrat|måndag|tisdag|onsdag|torsdag|fredag|lördag|söndag|kvart|januari|februari|mars|april|maj|juni|juli|augusti|september|oktober|november|december|noll|sex</exception>
+              <exception scope="next" regexp="yes">och|eller|samt|,|/|-|–|\d.*</exception>
+              <exception scope="next" postag="NN.*|JJ.*|VB:PPC.*|UNKNOWN" postag_regexp="yes"/>
+              <exception scope="next" regexp="yes" case_sensitive="yes">[A-ZÅÄÖ].*</exception>
+            </token>
+          </marker>
+        </pattern>
+        <filter class="org.languagetool.rules.sv.SynthesizableFilter" args="no:2 postag:NN:OF:PLU:NOM:.*"/>
+        <message>Efter "\1" står substantivet i plural. Menade du: <suggestion><match no="2" postag="NN:OF:PLU:NOM:.*" postag_regexp="yes"/></suggestion>?</message>
+        <example correction="timmar">Vi väntade i två <marker>timme</marker>.</example>
+        <example correction="månader">Jag har bott här i fem <marker>månad</marker>.</example>
+        <example>Vi väntade i två timmar.</example>
+        <example>Det tog tre år.</example>
+        <example>Barn ärver egenskaper från båda mamma och pappa.</example>
+        <example>Vi har båda erfarenhet av det.</example>
+        <example>Det är en klass två varning.</example>
+        <example>Klockan är tre kvart över.</example>
+        <example>Vi ses den tre juni.</example>
+        <example>Laget tog tre poäng.</example>
+        <example>Jag köpte några bas linnen.</example>
+      </rule>
+      <rule>
+        <pattern>
+          <token regexp="yes">två|tre|fyra|fem|sju|åtta|nio|tio|elva|tolv|tjugo|hundra|tusen|många|flera|några<exception scope="previous" regexp="yes">klass|nummer|kapitel|sida|grupp|division|steg|nivå|avsnitt|del|säsong|typ|topp|tabell|figur|bilaga</exception></token>
+          <marker>
+            <token postag="NN:OF:SIN:NOM:NEU" regexp="yes" case_sensitive="yes">[a-zåäö]{2,60}e
+              <exception postag="(NN:OF:PLU|NN:BF|VB|JJ|AB|PP|KN|SN|PN|PM|NL).*" postag_regexp="yes"/>
+              <exception scope="next" regexp="yes">och|eller|samt|,|/|-|–|\d.*</exception>
+              <exception scope="next" postag="NN.*|JJ.*|VB:PPC.*|UNKNOWN" postag_regexp="yes"/>
+              <exception scope="next" regexp="yes" case_sensitive="yes">[A-ZÅÄÖ].*</exception>
+            </token>
+          </marker>
+        </pattern>
+        <filter class="org.languagetool.rules.sv.SynthesizableFilter" args="no:2 postag:NN:OF:PLU:NOM:.*"/>
+        <message>Efter "\1" står substantivet i plural. Menade du: <suggestion><match no="2" postag="NN:OF:PLU:NOM:.*" postag_regexp="yes"/></suggestion>?</message>
+        <example correction="äpplen">Jag åt två <marker>äpple</marker>.</example>
+        <example>Jag åt två äpplen.</example>
+      </rule>
+    </rulegroup>
   </category>
   <!-- ====================================================================== -->
   <!-- Felaktiga sammansättningar som Hunspell godkänner... -->
