@@ -1,7 +1,11 @@
-The Swedish POS data are based on DSSO. The Initial Developer of the Original Code is Göran Andersson. Contributor(s):
+Swedish tagger and synthesizer dictionaries
+==========================================
 
-* Tom Westerberg <tweg@welho.com>
-* Niklas Johansson <sleeping.pillow@gmail.com>
+swedish.dict and swedish_synth.dict combine the earlier LanguageTool
+Swedish dictionary with word forms from SALDO (Svenskt associationslexikon)
+and its morphology SALDOM, Språkbanken Text, University of Gothenburg,
+https://spraakbanken.gu.se/en/resources/saldo, licensed under Creative
+Commons Attribution 4.0 (CC BY 4.0).
 
-The Swedish Dictionary may be used under the terms of the GNU Lesser General Public License
-Version 2.1 or later (the "LGPL"). http://dsso.se
+The conversion and merge scripts are at
+https://github.com/katalystnord/swedish-pos-dict (sv_dict/merge_sources.py).
