@@ -20,6 +20,8 @@ Every new grammar rule has zero hits on the 17,760 sentences of the UD Talbanken
 [sv-ngram-corpus](https://huggingface.co/datasets/katalystnord/sv-ngram-corpus) (n-gram data for the confusion pairs),
 [swedish-pos-dict](https://github.com/katalystnord/swedish-pos-dict) (dictionary build scripts).
 
+What we are working on next, and what is open upstream: [ROADMAP-sv.md](ROADMAP-sv.md).
+
 ---
 
 ## LanguageTool
