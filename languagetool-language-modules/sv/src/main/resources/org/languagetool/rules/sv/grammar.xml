@@ -348,6 +348,25 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <example>Bilder som du inte har sparade på din dator.</example>
       </rule>
       <rule>
+        <!-- the same at the end of a sentence without punctuation: "Vi har pratade" -->
+        <pattern>
+          <token regexp="yes">har|hade</token>
+          <token min="0" regexp="yes">inte|aldrig|också|alltid|bara|redan|nog|ju|säkert|verkligen|faktiskt|även|just|precis</token>
+          <marker>
+            <and>
+              <token postag="VB:PRT(:PF)?" postag_regexp="yes" regexp="yes" case_sensitive="yes">[a-zåäö]+ade
+                <exception>hade</exception>
+                <exception postag="(VB:SUP|VB:INF|VB:PRS|NN|AB|KN|PP|SN|PN|PM|NL).*" postag_regexp="yes"/>
+              </token>
+              <token postag="SENT_END"/>
+            </and>
+          </marker>
+        </pattern>
+        <message>Efter "\1" används supinum. Menade du: <suggestion><match no="3" postag="VB:PRT(:PF)?" postag_regexp="yes" postag_replace="VB:SUP$1"/></suggestion>?</message>
+        <example correction="pratat">Vi har <marker>pratade</marker></example>
+        <example>Vi har pratat</example>
+      </rule>
+      <rule>
         <pattern>
           <token regexp="yes">har|hade</token>
           <token min="0" regexp="yes">inte|aldrig|också|alltid|bara|redan|nog|ju|säkert|verkligen|faktiskt|även|just|precis</token>
@@ -370,7 +389,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
           <token min="0" regexp="yes">inte|aldrig|också|alltid|bara|redan|nog|ju|säkert|verkligen|faktiskt|även|just|precis</token>
           <marker>
             <token case_sensitive="yes">var
-              <exception scope="next" regexp="yes">och|för|sin|sitt|sina|annan|annat|andra|tredje|fjärde|femte|eller|[,.]|jag|du|han|hon|vi|ni|man|de|dom</exception>
+              <exception scope="next" regexp="yes">och|för|sin|sitt|sina|annan|annat|andra|tredje|fjärde|femte|sjätte|sjunde|åttonde|nionde|tionde|elfte|tolfte|hundrade|tusende|eller|[,.]|jag|du|han|hon|vi|ni|man|de|dom</exception>
               <exception scope="next" postag="RG.*" postag_regexp="yes"/>
             </token>
           </marker>
@@ -379,6 +398,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <example correction="varit">Det har <marker>var</marker> ett stort plus.</example>
         <example>Ytterst har var och en ansvar för sin säkerhet.</example>
         <example>De har var för sig ställt sig bakom förslaget.</example>
+        <example>Vi har var sjätte vecka ledigt.</example>
         <example>Den enda plan jag hade var att vila.</example>
       </rule>
       <rule>
@@ -387,8 +407,10 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
           <token min="0" regexp="yes">inte|aldrig|också|alltid|bara|redan|nog|ju|säkert|verkligen|faktiskt|även|just|precis</token>
           <marker>
             <token regexp="yes" case_sensitive="yes">såg|stod|skrev|drog|steg
-              <exception scope="next" regexp="yes">och|för|sin|sitt|sina|annan|annat|andra|tredje|fjärde|femte|eller|[,.]|jag|du|han|hon|vi|ni|man|de|dom</exception>
+              <exception scope="next" regexp="yes">och|för|sin|sitt|sina|annan|annat|andra|tredje|fjärde|femte|sjätte|sjunde|åttonde|nionde|tionde|elfte|tolfte|hundrade|tusende|eller|[,.]|jag|du|han|hon|vi|ni|man|de|dom</exception>
               <exception scope="next" postag="RG.*" postag_regexp="yes"/>
+              <!-- the noun: "Vi har steg kvar att ta" -->
+              <exception scope="next">kvar</exception>
             </token>
           </marker>
         </pattern>
@@ -396,6 +418,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <example correction="sett">Jag har <marker>såg</marker> filmen.</example>
         <example correction="stått">Han har <marker>stod</marker> där länge.</example>
         <example>Huset vi hade stod tomt.</example>
+        <example>Vi har steg kvar att ta.</example>
       </rule>
     </rulegroup>
   </category>
