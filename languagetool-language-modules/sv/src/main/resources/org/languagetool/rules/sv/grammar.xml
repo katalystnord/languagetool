@@ -50,6 +50,27 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
       <message>Enligt tt-språket och Svenska språknämnden bör ordet <suggestion>alltmer</suggestion> ej särskrivas.</message>
       <example correction="alltmer">Det blir <marker>allt mer</marker> vanligt att folk särskriver.</example>
     </rule>
+    <rule id="I_FRAN" name="Särskrivning av 'ifrån'">
+      <!-- SAOL has "ifrån" as one word. Only after komma, vara and
+           härstamma (with an optional subject pronoun in a question:
+           "Var kommer du i från?"), where "ifrån" is an origin. "i" and
+           "från" also meet across two phrases ("en aktivitet man kan
+           delta i från 27 års ålder"). -->
+      <pattern case_sensitive="no">
+        <token regexp="yes">kommer|kom|kommit|är|var|varit|härstammar|härstammade|härstammat</token>
+        <token min="0" regexp="yes">jag|du|han|hon|vi|ni|de|dom|man|den|det</token>
+        <marker>
+          <token>i</token>
+          <token>från</token>
+        </marker>
+      </pattern>
+      <message>SAOL skriver "ifrån" i ett ord. Menade du <suggestion>ifrån</suggestion>?</message>
+      <example correction="ifrån">Han kommer <marker>i från</marker> Stockholm.</example>
+      <example correction="ifrån">Var kommer du <marker>i från</marker>?</example>
+      <example correction="ifrån">Släkten härstammar <marker>i från</marker> Skåne.</example>
+      <example>Han kommer ifrån Stockholm.</example>
+      <example>En aktivitet man kan delta i från 27 års ålder.</example>
+    </rule>
   </category>
   <!-- ====================================================================== -->
   <!-- Punkter efter förkortningar -->
