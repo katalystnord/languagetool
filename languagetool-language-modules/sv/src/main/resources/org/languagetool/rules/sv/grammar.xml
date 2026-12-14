@@ -336,17 +336,17 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
       <example correction="kultur- och fritidsnämnden">Mötet hölls med <marker>kultur och fritidsnämnden</marker>.</example>
       <example>Mötet hölls med kultur- och fritidsnämnden.</example>
     </rule>
-    <rule id="ELLIPS_BERG_DALBANA" name="Bindestreck saknas i 'berg- och dalbana'">
-      <!-- 125 vs 405 in the corpus (24% wrong), the second-highest
-           error rate in this group. -->
+    <rule id="ELLIPS_BERG_DALBANA" name="Särskrivning av 'bergochdalbana'">
+      <!-- A word of its own in SAOL: "bergochdalbana" or
+           "berg-och-dalbana", not "berg- och dalbana". -->
       <pattern case_sensitive="no">
         <token>berg</token>
         <token>och</token>
         <token>dalbana</token>
       </pattern>
-      <message>Efter "\1" skrivs bindestreck framför "och". Menade du <suggestion>\1- \2 \3</suggestion>?</message>
-      <example correction="berg- och dalbana">Vi åkte en <marker>berg och dalbana</marker> på nöjesfältet.</example>
-      <example>Vi åkte en berg- och dalbana på nöjesfältet.</example>
+      <message>SAOL skriver ordet i ett: <suggestion>bergochdalbana</suggestion> eller <suggestion>berg-och-dalbana</suggestion>.</message>
+      <example correction="bergochdalbana|berg-och-dalbana">Vi åkte en <marker>berg och dalbana</marker> på nöjesfältet.</example>
+      <example>Vi åkte en bergochdalbana på nöjesfältet.</example>
     </rule>
     <rule id="ELLIPS_VARD_OMSORGSBOENDE" name="Bindestreck saknas i 'vård- och omsorgsboende'">
       <!-- 34 vs 430 in the corpus (7.3% wrong). -->
@@ -1423,8 +1423,8 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <token>de</token>
         <token regexp="yes">[.,;:!?]</token>
       </pattern>
-      <message>Efter en preposition krävs objektsform: "dem" istället för "de". Menade du: <suggestion>\1 dem\3</suggestion>?</message>
-      <example correction="till dem.">Han skickade brevet <marker>till de.</marker></example>
+      <message>Efter en preposition krävs objektsform. Menade du <suggestion>\1 dem\3</suggestion> eller <suggestion>\1 det\3</suggestion>?</message>
+      <example correction="till dem.|till det.">Han skickade brevet <marker>till de.</marker></example>
       <example>Han skickade brevet till de arbetslösa.</example>
       <example>Efter de hade ätit gick de hem.</example>
       <example>Om de kommer imorgon blir det roligt.</example>
@@ -3978,7 +3978,10 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
              igår" -> "med dem igår". Not before "som": "till de som" is
              common in informal writing and SAG (Pron. § 54 not 2) records
              it without calling it wrong; the choice was declared free in
-             1980. PREP_DE.dem covers
+             1980. The same note covers "de" with a prepositional phrase
+             ("med de i Växjö", "de med behov"), and an article can start
+             a long participle phrase ("de sedan länge kända"), so no
+             preposition or "sedan" may follow either. PREP_DE.dem covers
              "de" before punctuation. "för" (also because), "om" (also if), "än",
              "som", "efter" and "sedan" can start a clause, so they are
              left out. -->
@@ -3987,13 +3990,14 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
           <marker>
             <token case_sensitive="yes">de</token>
           </marker>
-          <token regexp="yes">och|eller|också|själva|alla|med|på|till|från|igen|igår|idag|imorgon|länge|förut|sedan|sen|om|men|innan|när|att</token>
+          <token regexp="yes">och|eller|också|själva|alla|igen|igår|idag|imorgon|länge|förut|om|men|innan|när|att</token>
         </pattern>
-        <message>Efter en preposition används objektsformen. Menade du: <suggestion>dem</suggestion>?</message>
-        <example correction="dem">Jag pratade med <marker>de</marker> igår.</example>
+        <message>Efter en preposition används objektsformen. Menade du <suggestion>dem</suggestion> eller <suggestion>det</suggestion>?</message>
+        <example correction="dem|det">Jag pratade med <marker>de</marker> igår.</example>
         <example>Jag pratade med de.</example>
-        <example correction="dem">Det här är till <marker>de</marker> och deras barn.</example>
+        <example correction="dem|det">Det här är till <marker>de</marker> och deras barn.</example>
         <example>Det här är till de som kom först.</example>
+        <example>Minskat stöd till de med behov.</example>
         <example>Jag pratade med de andra igår.</example>
         <example>Jag pratade med dem igår.</example>
         <example>Hon kom hem för de var trötta.</example>
@@ -4018,9 +4022,9 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
           </marker>
           <token regexp="yes">[.!?,;:]|igen|också|idag|igår|ofta|aldrig|alltid|varje|jättemycket|alla</token>
         </pattern>
-        <message>"de" är objekt här, då används objektsformen. Menade du: <suggestion>dem</suggestion>?</message>
-        <example correction="dem">Jag såg <marker>de</marker> igår.</example>
-        <example correction="dem">Vi träffar <marker>de</marker> varje vecka.</example>
+        <message>"de" är objekt här, då används objektsformen. Menade du <suggestion>dem</suggestion> eller <suggestion>det</suggestion>?</message>
+        <example correction="dem|det">Jag såg <marker>de</marker> igår.</example>
+        <example correction="dem|det">Vi träffar <marker>de</marker> varje vecka.</example>
         <example>Nu kommer de.</example>
         <example>Jag såg dem igår.</example>
         <example>Jag tror de kommer.</example>
