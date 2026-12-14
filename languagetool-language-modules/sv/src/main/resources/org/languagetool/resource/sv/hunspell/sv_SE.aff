@@ -3,7 +3,7 @@ TRY aerndtislogmkpbhfjuväcöåyqxzvwéâàáèóćńłšőř:-.
 
 # note: colon removed for LanguageTool, to avoid errors for words ending in ":"
 # (carried forward from the previous sv_SE.aff when upgrading to hunspell-sv)
-WORDCHARS -0123456789.
+WORDCHARS -0123456789.₀₁₂₃₄₅₆₇₈₉
 
 BREAK 3
 BREAK -
