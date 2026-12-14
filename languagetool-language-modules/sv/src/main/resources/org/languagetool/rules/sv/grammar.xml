@@ -3974,8 +3974,11 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
            part of this on the server; these rules take only the contexts
            where the grammar decides it. -->
       <rule>
-        <!-- After a preposition, with no noun phrase following: "till de
-             som" -> "till dem som", "med de igår". PREP_DE.dem covers
+        <!-- After a preposition, with no noun phrase following: "med de
+             igår" -> "med dem igår". Not before "som": "till de som" is
+             common in informal writing and SAG (Pron. § 54 not 2) records
+             it without calling it wrong; the choice was declared free in
+             1980. PREP_DE.dem covers
              "de" before punctuation. "för" (also because), "om" (also if), "än",
              "som", "efter" and "sedan" can start a clause, so they are
              left out. -->
@@ -3984,12 +3987,13 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
           <marker>
             <token case_sensitive="yes">de</token>
           </marker>
-          <token regexp="yes">och|eller|som|också|själva|alla|med|på|till|från|igen|igår|idag|imorgon|länge|förut|sedan|sen|om|men|innan|när|att</token>
+          <token regexp="yes">och|eller|också|själva|alla|med|på|till|från|igen|igår|idag|imorgon|länge|förut|sedan|sen|om|men|innan|när|att</token>
         </pattern>
         <message>Efter en preposition används objektsformen. Menade du: <suggestion>dem</suggestion>?</message>
         <example correction="dem">Jag pratade med <marker>de</marker> igår.</example>
         <example>Jag pratade med de.</example>
-        <example correction="dem">Det här är till <marker>de</marker> som kom först.</example>
+        <example correction="dem">Det här är till <marker>de</marker> och deras barn.</example>
+        <example>Det här är till de som kom först.</example>
         <example>Jag pratade med de andra igår.</example>
         <example>Jag pratade med dem igår.</example>
         <example>Hon kom hem för de var trötta.</example>
