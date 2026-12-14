@@ -50,6 +50,153 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
       <message>Enligt tt-språket och Svenska språknämnden bör ordet <suggestion>alltmer</suggestion> ej särskrivas.</message>
       <example correction="alltmer">Det blir <marker>allt mer</marker> vanligt att folk särskriver.</example>
     </rule>
+    <!-- Hyphen missing where a compound shares its last part with the
+         next word: "hälso och sjukvård" -> "hälso- och sjukvård"
+         (Svenska skrivregler § 12.17.6, with "fri- och rättigheter" as
+         its own example). A closed list of fixed pairs: the open case
+         collides with ordinary words ("för och emot"). -->
+    <rule id="ELLIPS_HALSO_SJUKVARD" name="Bindestreck saknas i 'hälso- och sjukvård'">
+      <pattern case_sensitive="no">
+        <token>hälso</token>
+        <token>och</token>
+        <token>sjukvård</token>
+      </pattern>
+      <message>Efter "\1" skrivs bindestreck framför "och". Menade du <suggestion>\1- \2 \3</suggestion>?</message>
+      <example correction="hälso- och sjukvård">Han arbetar inom <marker>hälso och sjukvård</marker>.</example>
+      <example>Han arbetar inom hälso- och sjukvård.</example>
+    </rule>
+    <rule id="ELLIPS_FOR_NACKDELAR" name="Bindestreck saknas i 'för- och nackdelar'">
+      <pattern case_sensitive="no">
+        <token>för</token>
+        <token>och</token>
+        <token>nackdelar</token>
+      </pattern>
+      <message>Efter "\1" skrivs bindestreck framför "och". Menade du <suggestion>\1- \2 \3</suggestion>?</message>
+      <example correction="för- och nackdelar">Vi vägde <marker>för och nackdelar</marker>.</example>
+      <example>Vi vägde för- och nackdelar.</example>
+    </rule>
+    <rule id="ELLIPS_IN_UTCHECKNING" name="Bindestreck saknas i 'in- och utcheckning'">
+      <pattern case_sensitive="no">
+        <token>in</token>
+        <token>och</token>
+        <token>utcheckning</token>
+      </pattern>
+      <message>Efter "\1" skrivs bindestreck framför "och". Menade du <suggestion>\1- \2 \3</suggestion>?</message>
+      <example correction="in- och utcheckning">Hotellet har smidig <marker>in och utcheckning</marker>.</example>
+      <example>Hotellet har smidig in- och utcheckning.</example>
+    </rule>
+    <rule id="ELLIPS_JORD_SKOGSBRUK" name="Bindestreck saknas i 'jord- och skogsbruk'">
+      <pattern case_sensitive="no">
+        <token>jord</token>
+        <token>och</token>
+        <token>skogsbruk</token>
+      </pattern>
+      <message>Efter "\1" skrivs bindestreck framför "och". Menade du <suggestion>\1- \2 \3</suggestion>?</message>
+      <example correction="jord- och skogsbruk">Byn har dominerats av <marker>jord och skogsbruk</marker>.</example>
+      <example>Byn har dominerats av jord- och skogsbruk.</example>
+    </rule>
+    <rule id="ELLIPS_LAS_SKRIVSVARIGHETER" name="Bindestreck saknas i 'läs- och skrivsvårigheter'">
+      <pattern case_sensitive="no">
+        <token>läs</token>
+        <token>och</token>
+        <token>skrivsvårigheter</token>
+      </pattern>
+      <message>Efter "\1" skrivs bindestreck framför "och". Menade du <suggestion>\1- \2 \3</suggestion>?</message>
+      <example correction="läs- och skrivsvårigheter">Eleven har <marker>läs och skrivsvårigheter</marker>.</example>
+      <example>Eleven har läs- och skrivsvårigheter.</example>
+    </rule>
+    <rule id="ELLIPS_PLAN_BYGGLAGEN" name="Bindestreck saknas i 'plan- och bygglagen'">
+      <pattern case_sensitive="no">
+        <token>plan</token>
+        <token>och</token>
+        <token>bygglagen</token>
+      </pattern>
+      <message>Efter "\1" skrivs bindestreck framför "och". Menade du <suggestion>\1- \2 \3</suggestion>?</message>
+      <example correction="plan- och bygglagen">Ärendet prövas enligt <marker>plan och bygglagen</marker>.</example>
+      <example>Ärendet prövas enligt plan- och bygglagen.</example>
+    </rule>
+    <rule id="ELLIPS_HJART_KARLSJUKDOMAR" name="Bindestreck saknas i 'hjärt- och kärlsjukdomar'">
+      <pattern case_sensitive="no">
+        <token>hjärt</token>
+        <token>och</token>
+        <token>kärlsjukdomar</token>
+      </pattern>
+      <message>Efter "\1" skrivs bindestreck framför "och". Menade du <suggestion>\1- \2 \3</suggestion>?</message>
+      <example correction="hjärt- och kärlsjukdomar">Studien handlar om <marker>hjärt och kärlsjukdomar</marker>.</example>
+      <example>Studien handlar om hjärt- och kärlsjukdomar.</example>
+    </rule>
+    <rule id="ELLIPS_FRI_RATTIGHETER" name="Bindestreck saknas i 'fri- och rättigheter'">
+      <pattern case_sensitive="no">
+        <token>fri</token>
+        <token>och</token>
+        <token>rättigheter</token>
+      </pattern>
+      <message>Efter "\1" skrivs bindestreck framför "och". Menade du <suggestion>\1- \2 \3</suggestion>?</message>
+      <example correction="fri- och rättigheter">Grundlagen skyddar medborgarnas <marker>fri och rättigheter</marker>.</example>
+      <example>Grundlagen skyddar medborgarnas fri- och rättigheter.</example>
+    </rule>
+    <rule id="ELLIPS_STUDIE_YRKESVAGLEDARE" name="Bindestreck saknas i 'studie- och yrkesvägledare'">
+      <pattern case_sensitive="no">
+        <token>studie</token>
+        <token>och</token>
+        <token>yrkesvägledare</token>
+      </pattern>
+      <message>Efter "\1" skrivs bindestreck framför "och". Menade du <suggestion>\1- \2 \3</suggestion>?</message>
+      <example correction="studie- och yrkesvägledare">Skolan har en <marker>studie och yrkesvägledare</marker>.</example>
+      <example>Skolan har en studie- och yrkesvägledare.</example>
+    </rule>
+    <rule id="ELLIPS_MARK_MILJODOMSTOLEN" name="Bindestreck saknas i 'mark- och miljödomstolen'">
+      <pattern case_sensitive="no">
+        <token>mark</token>
+        <token>och</token>
+        <token>miljödomstolen</token>
+      </pattern>
+      <message>Efter "\1" skrivs bindestreck framför "och". Menade du <suggestion>\1- \2 \3</suggestion>?</message>
+      <example correction="mark- och miljödomstolen">Ärendet prövades i <marker>mark och miljödomstolen</marker>.</example>
+      <example>Ärendet prövades i mark- och miljödomstolen.</example>
+    </rule>
+    <rule id="ELLIPS_KULTUR_FRITIDSNAMNDEN" name="Bindestreck saknas i 'kultur- och fritidsnämnden'">
+      <pattern case_sensitive="no">
+        <token>kultur</token>
+        <token>och</token>
+        <token>fritidsnämnden</token>
+      </pattern>
+      <message>Efter "\1" skrivs bindestreck framför "och". Menade du <suggestion>\1- \2 \3</suggestion>?</message>
+      <example correction="kultur- och fritidsnämnden">Mötet hölls med <marker>kultur och fritidsnämnden</marker>.</example>
+      <example>Mötet hölls med kultur- och fritidsnämnden.</example>
+    </rule>
+    <rule id="ELLIPS_BERG_DALBANA" name="Särskrivning av 'bergochdalbana'">
+      <!-- A word of its own in SAOL: "bergochdalbana" or
+           "berg-och-dalbana", not "berg- och dalbana". -->
+      <pattern case_sensitive="no">
+        <token>berg</token>
+        <token>och</token>
+        <token>dalbana</token>
+      </pattern>
+      <message>SAOL skriver ordet i ett: <suggestion>bergochdalbana</suggestion> eller <suggestion>berg-och-dalbana</suggestion>.</message>
+      <example correction="bergochdalbana|berg-och-dalbana">Vi åkte en <marker>berg och dalbana</marker> på nöjesfältet.</example>
+      <example>Vi åkte en bergochdalbana på nöjesfältet.</example>
+    </rule>
+    <rule id="ELLIPS_VARD_OMSORGSBOENDE" name="Bindestreck saknas i 'vård- och omsorgsboende'">
+      <pattern case_sensitive="no">
+        <token>vård</token>
+        <token>och</token>
+        <token>omsorgsboende</token>
+      </pattern>
+      <message>Efter "\1" skrivs bindestreck framför "och". Menade du <suggestion>\1- \2 \3</suggestion>?</message>
+      <example correction="vård- och omsorgsboende">Hon flyttade till ett <marker>vård och omsorgsboende</marker>.</example>
+      <example>Hon flyttade till ett vård- och omsorgsboende.</example>
+    </rule>
+    <rule id="ELLIPS_BARN_UTBILDNINGSNAMNDEN" name="Bindestreck saknas i 'barn- och utbildningsnämnden'">
+      <pattern case_sensitive="no">
+        <token>barn</token>
+        <token>och</token>
+        <token>utbildningsnämnden</token>
+      </pattern>
+      <message>Efter "\1" skrivs bindestreck framför "och". Menade du <suggestion>\1- \2 \3</suggestion>?</message>
+      <example correction="barn- och utbildningsnämnden">Beslutet fattades av <marker>barn och utbildningsnämnden</marker>.</example>
+      <example>Beslutet fattades av barn- och utbildningsnämnden.</example>
+    </rule>
   </category>
   <!-- ====================================================================== -->
   <!-- Punkter efter förkortningar -->
