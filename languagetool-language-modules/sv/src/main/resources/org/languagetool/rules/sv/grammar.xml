@@ -306,7 +306,9 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <!-- Object of a verb in a plain main clause: "Jag såg de." The
              subject is a pronoun at sentence start, so "de" cannot be an
              inverted subject ("Nu kommer de."). Copulas are left out:
-             "Det är de" is accepted. -->
+             "Det är de" is accepted. Not before a comma, which can open an
+             insertion before the noun: "Jag såg de, enligt henne, bästa
+             filmerna". -->
         <pattern>
           <token postag="SENT_START"/>
           <token regexp="yes" case_sensitive="yes">Jag|Du|Han|Hon|Vi|Ni|Man</token>
@@ -318,7 +320,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
           <marker>
             <token case_sensitive="yes">de</token>
           </marker>
-          <token regexp="yes">[.!?,;:]|igen|också|idag|igår|ofta|aldrig|alltid|varje|jättemycket|alla</token>
+          <token regexp="yes">[.!?;:]|igen|också|idag|igår|ofta|aldrig|alltid|varje|jättemycket|alla</token>
         </pattern>
         <message>"de" är objekt här, då används objektsformen. Menade du <suggestion>dem</suggestion> eller <suggestion>det</suggestion>?</message>
         <example correction="dem|det">Jag såg <marker>de</marker> igår.</example>
@@ -326,6 +328,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <example>Nu kommer de.</example>
         <example>Jag såg dem igår.</example>
         <example>Jag tror de kommer.</example>
+        <example>Jag såg de, enligt henne, bästa filmerna.</example>
       </rule>
       <rule>
         <!-- Subject of a finite verb at sentence start: "Dem är snälla".
