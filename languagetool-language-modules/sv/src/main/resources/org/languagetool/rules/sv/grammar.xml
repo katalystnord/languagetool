@@ -50,6 +50,19 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
       <message>Enligt tt-språket och Svenska språknämnden bör ordet <suggestion>alltmer</suggestion> ej särskrivas.</message>
       <example correction="alltmer">Det blir <marker>allt mer</marker> vanligt att folk särskriver.</example>
     </rule>
+    <rule id="DIGIT_ARING" name="Bindestreck saknas i 'X-åring'">
+      <!-- A compound with a number takes a hyphen between the digits
+           and the word: "17-åring" (Svenska skrivregler § 11.10).
+           "åring" has no other meaning, so a digit before it is always
+           this compound. -->
+      <pattern>
+        <token regexp="yes">\d+</token>
+        <token regexp="yes">åring|åringar</token>
+      </pattern>
+      <message>Efter en siffra skrivs "\2" med bindestreck. Menade du <suggestion>\1-\2</suggestion>?</message>
+      <example correction="17-åring">Han var en <marker>17 åring</marker> när det hände.</example>
+      <example>Han var en 17-åring när det hände.</example>
+    </rule>
   </category>
   <!-- ====================================================================== -->
   <!-- Punkter efter förkortningar -->
