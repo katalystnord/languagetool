@@ -281,7 +281,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <token min="0" regexp="yes">inte|aldrig|också|alltid|bara|redan|nog|ju</token>
         <token regexp="yes">har|hade</token>
         <token min="0" regexp="yes">inte|aldrig|också|alltid|bara|redan|nog|ju|säkert|verkligen|faktiskt|även|just|precis</token>
-        <token regexp="yes" case_sensitive="yes">[a-zåäö]+ade</token>
+        <token postag="VB:PPC.*" postag_regexp="yes" regexp="yes" case_sensitive="yes">[a-zåäö]+ade</token>
       </antipattern>
       <antipattern>
         <!-- same, after the noun: "de casinon vi har listade" -->
@@ -292,7 +292,14 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <token min="0" regexp="yes">inte|aldrig|också|alltid|bara|redan|nog|ju</token>
         <token regexp="yes">har|hade</token>
         <token min="0" regexp="yes">inte|aldrig|också|alltid|bara|redan|nog|ju|säkert|verkligen|faktiskt|även|just|precis</token>
-        <token regexp="yes" case_sensitive="yes">[a-zåäö]+ade</token>
+        <token postag="VB:PPC.*" postag_regexp="yes" regexp="yes" case_sensitive="yes">[a-zåäö]+ade</token>
+      </antipattern>
+      <antipattern>
+        <!-- the noun: "Vi har steg kvar att ta" -->
+        <token>har</token>
+        <token min="0" regexp="yes">inte|aldrig|också|alltid|bara|redan|nog|ju|säkert|verkligen|faktiskt|även|just|precis</token>
+        <token case_sensitive="yes">steg</token>
+        <token>kvar</token>
       </antipattern>
       <antipattern>
         <!-- "medan vi har sa bra tillgang" (så) -->
@@ -346,6 +353,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <example>Området har ökade koncentrationer av kväve.</example>
         <example>Vi har också uniformerade poliser.</example>
         <example>Bilder som du inte har sparade på din dator.</example>
+        <example correction="tittat">Filmerna som vi har <marker>tittade</marker> på är bra.</example>
       </rule>
       <rule>
         <!-- the same at the end of a sentence without punctuation: "Vi har pratade" -->
@@ -407,10 +415,8 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
           <token min="0" regexp="yes">inte|aldrig|också|alltid|bara|redan|nog|ju|säkert|verkligen|faktiskt|även|just|precis</token>
           <marker>
             <token regexp="yes" case_sensitive="yes">såg|stod|skrev|drog|steg
-              <exception scope="next" regexp="yes">och|för|sin|sitt|sina|annan|annat|andra|tredje|fjärde|femte|sjätte|sjunde|åttonde|nionde|tionde|elfte|tolfte|hundrade|tusende|eller|[,.]|jag|du|han|hon|vi|ni|man|de|dom</exception>
+              <exception scope="next" regexp="yes">och|för|sin|sitt|sina|annan|annat|andra|tredje|fjärde|femte|eller|[,.]|jag|du|han|hon|vi|ni|man|de|dom</exception>
               <exception scope="next" postag="RG.*" postag_regexp="yes"/>
-              <!-- the noun: "Vi har steg kvar att ta" -->
-              <exception scope="next">kvar</exception>
             </token>
           </marker>
         </pattern>
@@ -419,6 +425,8 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <example correction="stått">Han har <marker>stod</marker> där länge.</example>
         <example>Huset vi hade stod tomt.</example>
         <example>Vi har steg kvar att ta.</example>
+        <example correction="stått">Han har <marker>stod</marker> kvar.</example>
+        <example correction="sett">Jag har <marker>såg</marker> sjätte avsnittet.</example>
       </rule>
     </rulegroup>
   </category>
