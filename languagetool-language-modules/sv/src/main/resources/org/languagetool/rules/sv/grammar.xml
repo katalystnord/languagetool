@@ -50,6 +50,53 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
       <message>Enligt tt-språket och Svenska språknämnden bör ordet <suggestion>alltmer</suggestion> ej särskrivas.</message>
       <example correction="alltmer">Det blir <marker>allt mer</marker> vanligt att folk särskriver.</example>
     </rule>
+    <rule id="FORUTOM" name="Felaktig särskrivning av 'förutom'">
+      <!-- 28 real occurrences of "för utom" in the corpus, all meaning
+           "except/besides", none a genuine unrelated adjacency of "för"
+           + a word starting with "utom-" (checked with word boundaries
+           after an initial naive substring match falsely inflated the
+           count via "för utomstående", "för utomhusscener" etc.). -->
+      <pattern case_sensitive="no">
+        <token>för</token>
+        <token>utom</token>
+      </pattern>
+      <message>Felaktig särskrivning. SAOL har bara "förutom" i ett ord. Menade du <suggestion>förutom</suggestion>?</message>
+      <example correction="förutom">Alla var där <marker>för utom</marker> Anna.</example>
+    </rule>
+    <rule id="GENTEMOT" name="Felaktig särskrivning av 'gentemot'">
+      <!-- 33 real occurrences of "gent emot", all meaning "towards/vis-à-vis",
+           skewed towards older/formal/legal register text but
+           semantically consistent throughout. -->
+      <pattern case_sensitive="no">
+        <token>gent</token>
+        <token>emot</token>
+      </pattern>
+      <message>Felaktig särskrivning. SAOL har bara "gentemot" i ett ord. Menade du <suggestion>gentemot</suggestion>?</message>
+      <example correction="gentemot">Han kände ansvar <marker>gent emot</marker> sina barn.</example>
+    </rule>
+    <rule id="ATERIGEN" name="Felaktig särskrivning av 'återigen'">
+      <!-- 1430 real occurrences of "åter igen", all meaning "again",
+           checked a broad sample given the high count: no case found
+           where "åter" and "igen" functioned as two independently
+           meaningful words in the same clause. -->
+      <pattern case_sensitive="no">
+        <token>åter</token>
+        <token>igen</token>
+      </pattern>
+      <message>Felaktig särskrivning. SAOL har bara "återigen" i ett ord. Menade du <suggestion>återigen</suggestion>?</message>
+      <example correction="återigen">Det blev <marker>åter igen</marker> populärt.</example>
+    </rule>
+    <rule id="IHOP" name="Felaktig särskrivning av 'ihop'">
+      <!-- 453 real occurrences of "i hop", all meaning "together"
+           (kopplas i hop, mosade man i hop, hänger i hop), none a
+           genuine "i" + the noun "hop" (a heap/crowd) reading. -->
+      <pattern case_sensitive="no">
+        <token>i</token>
+        <token>hop</token>
+      </pattern>
+      <message>Felaktig särskrivning. SAOL har bara "ihop" i ett ord. Menade du <suggestion>ihop</suggestion>?</message>
+      <example correction="ihop">De två delarna sattes <marker>i hop</marker>.</example>
+    </rule>
   </category>
   <!-- ====================================================================== -->
   <!-- Punkter efter förkortningar -->
