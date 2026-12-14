@@ -240,6 +240,9 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
            allmänt § 16): after a present-tense modal the supine needs "ha".
            After a past-tense modal ("det kunde blivit") leaving out "ha" is
            normal, so only kan, bör, ska, skall, vill and behöver count.
+           Only the adjacent order is checked: with an adverb in between
+           ("bör inte kommit") it is rare (about 4 in 1.8 million web
+           sentences) and the adverb slot also holds "vill inte att".
            Skipped: words that also read as a noun or adverb
            ("bort" from "böra", "särskilt", "tillväxt"), names, and a
            participle used as an adverb before another verb ("kan förenklat
