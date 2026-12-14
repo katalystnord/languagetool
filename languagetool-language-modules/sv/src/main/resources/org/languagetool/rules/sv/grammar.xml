@@ -254,6 +254,19 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
     <rulegroup id="DE_DEM" name="de eller dem">
       <!-- "de" is the subject form, "dem" the object form (SAG,
            Pronomen § 54). Only contexts where the grammar decides it. -->
+      <antipattern>
+        <!-- the article before an adverb and an adjective: "av de idag
+             så vanliga elementen", "på de länge efterlängtade resultaten" -->
+        <token case_sensitive="yes">de</token>
+        <token postag="AB" min="1" max="2"/>
+        <token postag="JJ.*" postag_regexp="yes"/>
+      </antipattern>
+      <antipattern>
+        <!-- subject of a clause without "att": "Jag menar de alltid kommer" -->
+        <token case_sensitive="yes">de</token>
+        <token postag="AB" min="0" max="1"/>
+        <token postag="VB:(PRS|PRT).*" postag_regexp="yes"/>
+      </antipattern>
       <rule>
         <!-- After a preposition, with no noun phrase following: "med de
              igår" -> "med dem igår". Not before "som": "till de som" is
@@ -262,9 +275,10 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
              1980. The same note covers "de" with a prepositional phrase
              ("med de i Växjö", "de med behov"), and an article can start
              a long participle phrase ("de sedan länge kända"), so no
-             preposition or "sedan" may follow either. PREP_DE.dem covers "de" before punctuation. "för"
-             (also because), "om" (also if), "än", "som", "efter" and
-             "sedan" can start a clause, so they are left out. -->
+             preposition or "sedan" may follow either. PREP_DE.dem
+             covers "de" before punctuation. "för" (also because), "om"
+             (also if), "än", "som", "efter" and "sedan" can start a
+             clause, so they are left out. -->
         <pattern>
           <token regexp="yes">med|till|åt|hos|mot|bland|från|av|på|utan|bakom|framför|bredvid|kring|genom|mellan|enligt|inför|förutom|trots|emot|ovanför|under|vid|ur</token>
           <marker>
@@ -278,6 +292,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <example correction="dem|det">Det här är till <marker>de</marker> och deras barn.</example>
         <example>Det här är till de som kom först.</example>
         <example>Minskat stöd till de med behov.</example>
+        <example>Vi väntar på de länge efterlängtade resultaten.</example>
         <example>Jag pratade med de andra igår.</example>
         <example>Jag pratade med dem igår.</example>
         <example>Hon kom hem för de var trötta.</example>
@@ -324,11 +339,15 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
           </token>
           <token>
             <exception regexp="yes">jag|du|han|hon|vi|ni|man|den|det|de|dom|dem|hen|vem</exception>
+            <!-- a name as subject: "Dem bör Finland besluta om" -->
+            <exception postag="PM.*" postag_regexp="yes"/>
+            <exception regexp="yes" case_sensitive="yes">[A-ZÅÄÖ].*</exception>
           </token>
         </pattern>
         <message>"dem" är subjekt här, då används subjektsformen. Menade du: <suggestion>De</suggestion>?</message>
         <example correction="De">Jag har två katter. <marker>Dem</marker> är snälla.</example>
         <example correction="De">Jag har två katter. <marker>Dem</marker> sover mycket.</example>
+        <example>Dem bör Finland besluta om.</example>
         <example>Dem känner jag väl.</example>
         <example>De är snälla.</example>
       </rule>
