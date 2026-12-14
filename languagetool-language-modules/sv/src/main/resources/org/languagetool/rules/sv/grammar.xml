@@ -50,6 +50,43 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
       <message>Enligt tt-språket och Svenska språknämnden bör ordet <suggestion>alltmer</suggestion> ej särskrivas.</message>
       <example correction="alltmer">Det blir <marker>allt mer</marker> vanligt att folk särskriver.</example>
     </rule>
+    <rule id="I_FRAN" name="Särskrivning av 'ifrån'">
+      <!-- SAOL has "ifrån" as one word. Only after komma, vara and
+           härstamma (with an optional subject pronoun in a question:
+           "Var kommer du i från?"), where "ifrån" is an origin. "i" and
+           "från" also meet across two phrases ("en aktivitet man kan
+           delta i från 27 års ålder"). -->
+      <!-- "i" left at the end of a relative clause, then a time phrase:
+           "Laget jag var i från början", "Klubben som jag var i från 2010
+           till 2015". -->
+      <antipattern>
+        <token>i</token>
+        <token>från</token>
+        <token>början</token>
+      </antipattern>
+      <antipattern>
+        <token>i</token>
+        <token>från</token>
+        <token regexp="yes">\d+</token>
+        <token regexp="yes">till|tills</token>
+      </antipattern>
+      <pattern case_sensitive="no">
+        <token regexp="yes">kommer|kom|kommit|är|var|varit|härstammar|härstammade|härstammat</token>
+        <token min="0" regexp="yes">jag|du|han|hon|vi|ni|de|dom|man|den|det</token>
+        <marker>
+          <token>i</token>
+          <token>från</token>
+        </marker>
+      </pattern>
+      <message>SAOL skriver "ifrån" i ett ord. Menade du <suggestion>ifrån</suggestion>?</message>
+      <example correction="ifrån">Han kommer <marker>i från</marker> Stockholm.</example>
+      <example correction="ifrån">Var kommer du <marker>i från</marker>?</example>
+      <example correction="ifrån">Släkten härstammar <marker>i från</marker> Skåne.</example>
+      <example>Han kommer ifrån Stockholm.</example>
+      <example>En aktivitet man kan delta i från 27 års ålder.</example>
+      <example>Klubben som jag var i från 2010 till 2015 har lagts ned.</example>
+      <example>Laget jag var i från början finns kvar.</example>
+    </rule>
   </category>
   <!-- ====================================================================== -->
   <!-- Punkter efter förkortningar -->
