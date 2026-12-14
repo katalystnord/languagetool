@@ -102,7 +102,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <token>för</token>
         <token>utom</token>
       </pattern>
-      <message>Felaktig särskrivning. Enligt Språkrådet och SAOL skrivs "förutom" alltid ihop. Menade du <suggestion>förutom</suggestion>?</message>
+      <message>Felaktig särskrivning. SAOL har bara "förutom" i ett ord. Menade du <suggestion>förutom</suggestion>?</message>
       <example correction="förutom">Alla var där <marker>för utom</marker> Anna.</example>
     </rule>
     <rule id="GENTEMOT" name="Felaktig särskrivning av 'gentemot'">
@@ -113,31 +113,8 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <token>gent</token>
         <token>emot</token>
       </pattern>
-      <message>Felaktig särskrivning. Enligt Språkrådet och SAOL skrivs "gentemot" alltid ihop. Menade du <suggestion>gentemot</suggestion>?</message>
+      <message>Felaktig särskrivning. SAOL har bara "gentemot" i ett ord. Menade du <suggestion>gentemot</suggestion>?</message>
       <example correction="gentemot">Han kände ansvar <marker>gent emot</marker> sina barn.</example>
-    </rule>
-    <rule id="INGENSTANS" name="Felaktig särskrivning av 'ingenstans'">
-      <!-- 27 real occurrences of "ingen stans", all meaning "nowhere",
-           checked for collision with "stans" (stanza; also a punch/die
-           tool) since both are real Swedish nouns: none found, every
-           sample used the "nowhere" sense. -->
-      <pattern case_sensitive="no">
-        <token>ingen</token>
-        <token>stans</token>
-      </pattern>
-      <message>Felaktig särskrivning. Enligt Språkrådet och SAOL skrivs "ingenstans" alltid ihop. Menade du <suggestion>ingenstans</suggestion>?</message>
-      <example correction="ingenstans">Jag kunde hitta den <marker>ingen stans</marker>.</example>
-    </rule>
-    <rule id="NAGONSTANS" name="Felaktig särskrivning av 'någonstans'">
-      <!-- Mirror of INGENSTANS above; 117 real occurrences of "någon
-           stans", all meaning "somewhere", same "stans" homograph check
-           performed, none found. -->
-      <pattern case_sensitive="no">
-        <token>någon</token>
-        <token>stans</token>
-      </pattern>
-      <message>Felaktig särskrivning. Enligt Språkrådet och SAOL skrivs "någonstans" alltid ihop. Menade du <suggestion>någonstans</suggestion>?</message>
-      <example correction="någonstans">Jag läste det <marker>någon stans</marker>.</example>
     </rule>
     <rule id="ATERIGEN" name="Felaktig särskrivning av 'återigen'">
       <!-- 1430 real occurrences of "åter igen", all meaning "again",
@@ -148,7 +125,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <token>åter</token>
         <token>igen</token>
       </pattern>
-      <message>Felaktig särskrivning. Enligt Språkrådet och SAOL skrivs "återigen" alltid ihop. Menade du <suggestion>återigen</suggestion>?</message>
+      <message>Felaktig särskrivning. SAOL har bara "återigen" i ett ord. Menade du <suggestion>återigen</suggestion>?</message>
       <example correction="återigen">Det blev <marker>åter igen</marker> populärt.</example>
     </rule>
     <!-- "tvärt om" and "i sär" (-> tvärtom, isär) were also tried and
@@ -170,7 +147,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <token>i</token>
         <token>hop</token>
       </pattern>
-      <message>Felaktig särskrivning. Enligt Språkrådet och SAOL skrivs "ihop" alltid ihop. Menade du <suggestion>ihop</suggestion>?</message>
+      <message>Felaktig särskrivning. SAOL har bara "ihop" i ett ord. Menade du <suggestion>ihop</suggestion>?</message>
       <example correction="ihop">De två delarna sattes <marker>i hop</marker>.</example>
     </rule>
     <rule id="DIGIT_ARING" name="Bindestreck saknas i 'X-åring'">

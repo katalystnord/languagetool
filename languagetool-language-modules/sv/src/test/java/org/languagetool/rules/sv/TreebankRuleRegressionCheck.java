@@ -96,8 +96,6 @@ public final class TreebankRuleRegressionCheck {
       "SV_COMPOUND_COHERENCY",
       "FORUTOM",
       "GENTEMOT",
-      "INGENSTANS",
-      "NAGONSTANS",
       "ATERIGEN",
       "IHOP",
       "DIGIT_ARING",
