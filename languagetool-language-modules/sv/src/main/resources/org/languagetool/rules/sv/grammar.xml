@@ -249,6 +249,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
              bifogas", "behöver ökat bistånd" -->
         <token postag="VB:PRS" regexp="yes">kan|bör|ska|skall|vill|behöver</token>
         <token postag="VB:PPC.*" postag_regexp="yes"/>
+        <token postag="JJ.*" postag_regexp="yes" min="0" max="2"/>
         <token postag="NN:OF.*" postag_regexp="yes"/>
       </antipattern>
       <antipattern>
@@ -260,7 +261,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
           <exception postag="(VB|SENT_END).*" postag_regexp="yes"/>
           <exception regexp="yes">att|och|som|men|eller|[,;:.!?]</exception>
         </token>
-        <token postag="VB:INF"/>
+        <token postag="VB:INF.*" postag_regexp="yes"/>
       </antipattern>
       <pattern>
         <token postag="VB:PRS" regexp="yes">kan|bör|ska|skall|vill|behöver</token>
@@ -282,8 +283,10 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
       <example>Kombinationen kan fortsatt vara ett alternativ.</example>
       <example>Barn som behöver särskilt stöd.</example>
       <example>KPI kan förenklat beskrivas så här.</example>
-        <example>Alkohol kan kombinerat med medicinen ge svåra biverkningar.</example>
-        <example correction="kan ha gjort">Hon <marker>kan gjort</marker> det för att hjälpa oss.</example>
+      <example>Det kan förenklat med en liknelse beskrivas så här.</example>
+      <example>Afghanistan behöver ökat ekonomiskt bistånd.</example>
+      <example>Alkohol kan kombinerat med medicinen ge svåra biverkningar.</example>
+      <example correction="kan ha gjort">Hon <marker>kan gjort</marker> det för att hjälpa oss.</example>
     </rule>
   </category>
   <!-- ====================================================================== -->
