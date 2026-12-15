@@ -48,6 +48,10 @@ public class CompoundRuleTest extends AbstractCompoundRuleTest {
     check(1, "IP Adress", "IP-Adress");
     check(1, "moll tonart", "moll-tonart", "molltonart");
     check(1, "e mail", "e-mail");
+    // one-letter first part, joined form only (SAOL):
+    check(1, "i hop", "ihop");
+    check(1, "i bland", "ibland");
+    check(1, "å sido", "åsido");
   }
   
 }
