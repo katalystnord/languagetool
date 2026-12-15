@@ -52,6 +52,8 @@ public class CompoundRuleTest extends AbstractCompoundRuleTest {
     check(0, "säkerhetsuppdatering");
     check(0, "tvåfaktorsautentisering");
     check(0, "webbläsare");
+    check(0, "Den används i bland annat Sverige.");
+    check(0, "I bland annat Norge är det så.");
     // incorrect:
     check(1, "skit bra", "skitbra");
     check(1, "skit-bra", "skitbra");
