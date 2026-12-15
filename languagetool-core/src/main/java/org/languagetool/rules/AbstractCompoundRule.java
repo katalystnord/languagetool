@@ -301,8 +301,11 @@ public abstract class AbstractCompoundRule extends Rule {
 
   private boolean isNotAllUppercase(String str) {
     String[] parts = str.split(" ");
-    for (String part : parts) {
-      if (!"-".equals(part)) { // do not treat '-' as an upper-case word
+    for (int i = 0; i < parts.length; i++) {
+      String part = parts[i];
+      // do not treat '-' as an upper-case word, nor a one-letter first part
+      // ("I hop" at sentence start)
+      if (!"-".equals(part) && !(i == 0 && part.length() == 1)) {
         if (StringTools.isAllUppercase(part)) {
           return false;
         }
