@@ -124,13 +124,15 @@ public abstract class AbstractCompoundRule extends Rule {
       // we need to extend the token list so we find matches at the end of the original list:
       if (i >= tokens.length) {
         token = new AnalyzedTokenReadings(new AnalyzedToken("", "", null), prevTokens.peek().getStartPos());
+      } else if (tokens[i].isImmunized()) {
+        // keep the token's place, but with a text no compound contains, so the
+        // words on either side of it are never joined ("Data i bland annat system")
+        token = new AnalyzedTokenReadings(new AnalyzedToken(IMMUNIZED_GAP, null, null), tokens[i].getStartPos());
       } else {
         token = tokens[i];
       }
       if (i == 0) {
         addToQueue(token, prevTokens);
-        continue;
-      } else if (token.isImmunized()) {
         continue;
       }
 
@@ -298,6 +300,8 @@ public abstract class AbstractCompoundRule extends Rule {
     str = WHITESPACE.matcher(str).replaceAll(" ");
     return str;
   }
+
+  private static final String IMMUNIZED_GAP = "\uFFFF";  // a noncharacter, never in text
 
   private boolean isNotAllUppercase(String str) {
     String[] parts = str.split(" ");
