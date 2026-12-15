@@ -52,6 +52,7 @@ public class CompoundRuleTest extends AbstractCompoundRuleTest {
     check(1, "i hop", "ihop");
     check(1, "i bland", "ibland");
     check(1, "å sido", "åsido");
+    check(1, "I bland", "Ibland");
   }
   
 }
