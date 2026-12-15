@@ -3177,16 +3177,31 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
       </rule>
     </rulegroup>
     <rulegroup id="SIN_FORSTA_ANDRA_PERSON" name="sin/sitt/sina syftar bara på subjekt i tredje person">
-      <!-- SweLL M-Refl: "Jag tog sin bok" for "min bok". The reflexive
-           possessive refers back to a third-person subject only (SAG
-           pronomen); with jag/du/vi/ni the plain possessive is used.
-           Only verbs, adverbs and a preposition between the subject and
-           "sin": an object in between can be the logical subject of an
-           infinitive ("Jag bad honom ta sin bok" is correct). "var sin"
-           (one each) is idiomatic. -->
+      <!-- "sin/sitt/sina" refers back to a third-person subject. With
+           jag/du/vi/ni the plain possessive is used: "Jag har hämtat min
+           cykel" (SAG Pronomen § 82 not 1). Only verbs, adverbs and a
+           preposition between the subject and "sin": an object in between
+           can be the subject of an infinitive ("Jag bad honom ta sin
+           bok"). Fixed phrases keep "sin" with any subject (§ 85 not 3). -->
+      <!-- Distributive "var sin" (one each): "Vi fick var sin bok". Not
+           when "var" is the verb right after the subject: "Jag var sin
+           egen chef" is an error. -->
       <antipattern>
+        <token>
+          <exception regexp="yes" case_sensitive="yes">Jag|Du|Vi|Ni</exception>
+        </token>
         <token regexp="yes">var|vart</token>
         <token regexp="yes">sin|sitt|sina</token>
+      </antipattern>
+      <antipattern>
+        <token>på</token>
+        <token regexp="yes">sin|sina</token>
+        <token regexp="yes">höjd|tid|plats|ställen</token>
+      </antipattern>
+      <antipattern>
+        <token>i</token>
+        <token>sin</token>
+        <token>helhet</token>
       </antipattern>
       <rule>
         <pattern>
@@ -3202,6 +3217,8 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         </pattern>
         <message>"sin" syftar bara på ett subjekt i tredje person. Menade du <suggestion>min</suggestion>, eller <suggestion>hans</suggestion>, <suggestion>hennes</suggestion> eller <suggestion>deras</suggestion> om det är någon annans?</message>
         <example correction="min|hans|hennes|deras">Jag tog <marker>sin</marker> bok.</example>
+        <example>Jag är på sin höjd 160 cm lång.</example>
+        <example correction="min|hans|hennes|deras">Jag var <marker>sin</marker> egen chef.</example>
         <example>Jag tog min bok.</example>
         <example>Jag bad honom ta sin bok.</example>
         <example>Vi fick var sin bok.</example>
@@ -3326,6 +3343,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         </pattern>
         <message>"sina" syftar bara på ett subjekt i tredje person. Menade du <suggestion>våra</suggestion>, eller <suggestion>hans</suggestion>, <suggestion>hennes</suggestion> eller <suggestion>deras</suggestion> om det är någon annans?</message>
         <example correction="våra|hans|hennes|deras">Vi har glömt <marker>sina</marker> nycklar.</example>
+        <example>Vi har på sina ställen haft problem.</example>
       </rule>
       <rule>
         <pattern>
