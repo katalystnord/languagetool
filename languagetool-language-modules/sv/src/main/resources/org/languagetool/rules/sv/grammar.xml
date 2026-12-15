@@ -235,6 +235,221 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
       <message>Denna ordföljd är ofta otydlig, försök med att flytta "till" efter substantivet eller byt ut det mot ytterligare. Dvs. prova att skriva <suggestion>\1 \3 \2</suggestion>.</message>
       <example correction="en klubba till">Det är nog bäst att du får <marker>en till klubba</marker>.</example>
     </rule>
+    <rulegroup id="SIN_FORSTA_ANDRA_PERSON" name="sin/sitt/sina syftar bara på subjekt i tredje person">
+      <!-- "sin/sitt/sina" refers back to a third-person subject. With
+           jag/du/vi/ni the plain possessive is used: "Jag har hämtat min
+           cykel" (SAG Pronomen § 82 not 1). Only verbs, adverbs and a
+           preposition between the subject and "sin": an object in between
+           can be the subject of an infinitive ("Jag bad honom ta sin
+           bok"). Fixed phrases keep "sin" with any subject (§ 85 not 3). -->
+      <!-- Distributive "var sin" (one each): "Vi fick var sin bok". Not
+           when "var" is the verb right after the subject: "Jag var sin
+           egen chef" is an error. -->
+      <antipattern>
+        <token>
+          <exception regexp="yes" case_sensitive="yes">Jag|Du|Vi|Ni</exception>
+        </token>
+        <token regexp="yes">var|vart</token>
+        <token regexp="yes">sin|sitt|sina</token>
+      </antipattern>
+      <antipattern>
+        <token>på</token>
+        <token regexp="yes">sin|sina</token>
+        <token regexp="yes">höjd|tid|plats|ställen</token>
+      </antipattern>
+      <antipattern>
+        <token>i</token>
+        <token>sin</token>
+        <token>helhet</token>
+      </antipattern>
+      <rule>
+        <pattern>
+          <token postag="SENT_START"/>
+          <token case_sensitive="yes">Jag</token>
+          <token postag="VB:(PRS|PRT).*" postag_regexp="yes"/>
+          <token min="0" max="2" postag="AB"/>
+          <token min="0" postag="VB:(INF|SUP).*" postag_regexp="yes"/>
+          <token min="0" postag="PP"/>
+          <marker>
+            <token>sin</token>
+          </marker>
+        </pattern>
+        <message>"sin" syftar bara på ett subjekt i tredje person. Menade du <suggestion>min</suggestion>, eller <suggestion>hans</suggestion>, <suggestion>hennes</suggestion> eller <suggestion>deras</suggestion> om det är någon annans?</message>
+        <example correction="min|hans|hennes|deras">Jag tog <marker>sin</marker> bok.</example>
+        <example>Jag är på sin höjd 160 cm lång.</example>
+        <example correction="min|hans|hennes|deras">Jag var <marker>sin</marker> egen chef.</example>
+        <example>Jag tog min bok.</example>
+        <example>Jag bad honom ta sin bok.</example>
+        <example>Vi fick var sin bok.</example>
+        <example>Han tog sin bok.</example>
+      </rule>
+      <rule>
+        <pattern>
+          <token postag="SENT_START"/>
+          <token case_sensitive="yes">Jag</token>
+          <token postag="VB:(PRS|PRT).*" postag_regexp="yes"/>
+          <token min="0" max="2" postag="AB"/>
+          <token min="0" postag="VB:(INF|SUP).*" postag_regexp="yes"/>
+          <token min="0" postag="PP"/>
+          <marker>
+            <token>sitt</token>
+          </marker>
+        </pattern>
+        <message>"sitt" syftar bara på ett subjekt i tredje person. Menade du <suggestion>mitt</suggestion>, eller <suggestion>hans</suggestion>, <suggestion>hennes</suggestion> eller <suggestion>deras</suggestion> om det är någon annans?</message>
+        <example correction="mitt|hans|hennes|deras">Jag tog <marker>sitt</marker> glas.</example>
+      </rule>
+      <rule>
+        <pattern>
+          <token postag="SENT_START"/>
+          <token case_sensitive="yes">Jag</token>
+          <token postag="VB:(PRS|PRT).*" postag_regexp="yes"/>
+          <token min="0" max="2" postag="AB"/>
+          <token min="0" postag="VB:(INF|SUP).*" postag_regexp="yes"/>
+          <token min="0" postag="PP"/>
+          <marker>
+            <token>sina</token>
+          </marker>
+        </pattern>
+        <message>"sina" syftar bara på ett subjekt i tredje person. Menade du <suggestion>mina</suggestion>, eller <suggestion>hans</suggestion>, <suggestion>hennes</suggestion> eller <suggestion>deras</suggestion> om det är någon annans?</message>
+        <example correction="mina|hans|hennes|deras">Jag tog <marker>sina</marker> böcker.</example>
+      </rule>
+      <rule>
+        <pattern>
+          <token postag="SENT_START"/>
+          <token case_sensitive="yes">Du</token>
+          <token postag="VB:(PRS|PRT).*" postag_regexp="yes"/>
+          <token min="0" max="2" postag="AB"/>
+          <token min="0" postag="VB:(INF|SUP).*" postag_regexp="yes"/>
+          <token min="0" postag="PP"/>
+          <marker>
+            <token>sin</token>
+          </marker>
+        </pattern>
+        <message>"sin" syftar bara på ett subjekt i tredje person. Menade du <suggestion>din</suggestion>, eller <suggestion>hans</suggestion>, <suggestion>hennes</suggestion> eller <suggestion>deras</suggestion> om det är någon annans?</message>
+        <example correction="din|hans|hennes|deras">Du tog <marker>sin</marker> bok.</example>
+      </rule>
+      <rule>
+        <pattern>
+          <token postag="SENT_START"/>
+          <token case_sensitive="yes">Du</token>
+          <token postag="VB:(PRS|PRT).*" postag_regexp="yes"/>
+          <token min="0" max="2" postag="AB"/>
+          <token min="0" postag="VB:(INF|SUP).*" postag_regexp="yes"/>
+          <token min="0" postag="PP"/>
+          <marker>
+            <token>sitt</token>
+          </marker>
+        </pattern>
+        <message>"sitt" syftar bara på ett subjekt i tredje person. Menade du <suggestion>ditt</suggestion>, eller <suggestion>hans</suggestion>, <suggestion>hennes</suggestion> eller <suggestion>deras</suggestion> om det är någon annans?</message>
+        <example correction="ditt|hans|hennes|deras">Du pratar alltid om <marker>sitt</marker> jobb.</example>
+      </rule>
+      <rule>
+        <pattern>
+          <token postag="SENT_START"/>
+          <token case_sensitive="yes">Du</token>
+          <token postag="VB:(PRS|PRT).*" postag_regexp="yes"/>
+          <token min="0" max="2" postag="AB"/>
+          <token min="0" postag="VB:(INF|SUP).*" postag_regexp="yes"/>
+          <token min="0" postag="PP"/>
+          <marker>
+            <token>sina</token>
+          </marker>
+        </pattern>
+        <message>"sina" syftar bara på ett subjekt i tredje person. Menade du <suggestion>dina</suggestion>, eller <suggestion>hans</suggestion>, <suggestion>hennes</suggestion> eller <suggestion>deras</suggestion> om det är någon annans?</message>
+        <example correction="dina|hans|hennes|deras">Du tog <marker>sina</marker> böcker.</example>
+      </rule>
+      <rule>
+        <pattern>
+          <token postag="SENT_START"/>
+          <token case_sensitive="yes">Vi</token>
+          <token postag="VB:(PRS|PRT).*" postag_regexp="yes"/>
+          <token min="0" max="2" postag="AB"/>
+          <token min="0" postag="VB:(INF|SUP).*" postag_regexp="yes"/>
+          <token min="0" postag="PP"/>
+          <marker>
+            <token>sin</token>
+          </marker>
+        </pattern>
+        <message>"sin" syftar bara på ett subjekt i tredje person. Menade du <suggestion>vår</suggestion>, eller <suggestion>hans</suggestion>, <suggestion>hennes</suggestion> eller <suggestion>deras</suggestion> om det är någon annans?</message>
+        <example correction="vår|hans|hennes|deras">Vi tog <marker>sin</marker> bok.</example>
+      </rule>
+      <rule>
+        <pattern>
+          <token postag="SENT_START"/>
+          <token case_sensitive="yes">Vi</token>
+          <token postag="VB:(PRS|PRT).*" postag_regexp="yes"/>
+          <token min="0" max="2" postag="AB"/>
+          <token min="0" postag="VB:(INF|SUP).*" postag_regexp="yes"/>
+          <token min="0" postag="PP"/>
+          <marker>
+            <token>sitt</token>
+          </marker>
+        </pattern>
+        <message>"sitt" syftar bara på ett subjekt i tredje person. Menade du <suggestion>vårt</suggestion>, eller <suggestion>hans</suggestion>, <suggestion>hennes</suggestion> eller <suggestion>deras</suggestion> om det är någon annans?</message>
+        <example correction="vårt|hans|hennes|deras">Vi tog <marker>sitt</marker> glas.</example>
+      </rule>
+      <rule>
+        <pattern>
+          <token postag="SENT_START"/>
+          <token case_sensitive="yes">Vi</token>
+          <token postag="VB:(PRS|PRT).*" postag_regexp="yes"/>
+          <token min="0" max="2" postag="AB"/>
+          <token min="0" postag="VB:(INF|SUP).*" postag_regexp="yes"/>
+          <token min="0" postag="PP"/>
+          <marker>
+            <token>sina</token>
+          </marker>
+        </pattern>
+        <message>"sina" syftar bara på ett subjekt i tredje person. Menade du <suggestion>våra</suggestion>, eller <suggestion>hans</suggestion>, <suggestion>hennes</suggestion> eller <suggestion>deras</suggestion> om det är någon annans?</message>
+        <example correction="våra|hans|hennes|deras">Vi har glömt <marker>sina</marker> nycklar.</example>
+        <example>Vi har på sina ställen haft problem.</example>
+      </rule>
+      <rule>
+        <pattern>
+          <token postag="SENT_START"/>
+          <token case_sensitive="yes">Ni</token>
+          <token postag="VB:(PRS|PRT).*" postag_regexp="yes"/>
+          <token min="0" max="2" postag="AB"/>
+          <token min="0" postag="VB:(INF|SUP).*" postag_regexp="yes"/>
+          <token min="0" postag="PP"/>
+          <marker>
+            <token>sin</token>
+          </marker>
+        </pattern>
+        <message>"sin" syftar bara på ett subjekt i tredje person. Menade du <suggestion>er</suggestion>, eller <suggestion>hans</suggestion>, <suggestion>hennes</suggestion> eller <suggestion>deras</suggestion> om det är någon annans?</message>
+        <example correction="er|hans|hennes|deras">Ni får ta med <marker>sin</marker> lunch.</example>
+      </rule>
+      <rule>
+        <pattern>
+          <token postag="SENT_START"/>
+          <token case_sensitive="yes">Ni</token>
+          <token postag="VB:(PRS|PRT).*" postag_regexp="yes"/>
+          <token min="0" max="2" postag="AB"/>
+          <token min="0" postag="VB:(INF|SUP).*" postag_regexp="yes"/>
+          <token min="0" postag="PP"/>
+          <marker>
+            <token>sitt</token>
+          </marker>
+        </pattern>
+        <message>"sitt" syftar bara på ett subjekt i tredje person. Menade du <suggestion>ert</suggestion>, eller <suggestion>hans</suggestion>, <suggestion>hennes</suggestion> eller <suggestion>deras</suggestion> om det är någon annans?</message>
+        <example correction="ert|hans|hennes|deras">Ni tog <marker>sitt</marker> glas.</example>
+      </rule>
+      <rule>
+        <pattern>
+          <token postag="SENT_START"/>
+          <token case_sensitive="yes">Ni</token>
+          <token postag="VB:(PRS|PRT).*" postag_regexp="yes"/>
+          <token min="0" max="2" postag="AB"/>
+          <token min="0" postag="VB:(INF|SUP).*" postag_regexp="yes"/>
+          <token min="0" postag="PP"/>
+          <marker>
+            <token>sina</token>
+          </marker>
+        </pattern>
+        <message>"sina" syftar bara på ett subjekt i tredje person. Menade du <suggestion>era</suggestion>, eller <suggestion>hans</suggestion>, <suggestion>hennes</suggestion> eller <suggestion>deras</suggestion> om det är någon annans?</message>
+        <example correction="era|hans|hennes|deras">Ni tog <marker>sina</marker> böcker.</example>
+      </rule>
+    </rulegroup>
   </category>
   <!-- ====================================================================== -->
   <!-- Felaktiga sammansättningar som Hunspell godkänner... -->
