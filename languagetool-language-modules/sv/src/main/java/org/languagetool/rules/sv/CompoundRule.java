@@ -22,9 +22,17 @@ import org.languagetool.Language;
 import org.languagetool.UserConfig;
 import org.languagetool.rules.AbstractCompoundRule;
 import org.languagetool.rules.CompoundRuleData;
+import org.languagetool.rules.patterns.PatternToken;
+import org.languagetool.tagging.disambiguation.rules.DisambiguationPatternRule;
 
 import java.io.IOException;
+import java.util.Arrays;
+import java.util.List;
 import java.util.ResourceBundle;
+import java.util.function.Supplier;
+
+import static org.languagetool.rules.patterns.PatternRuleBuilderHelper.token;
+import static org.languagetool.rules.patterns.PatternRuleBuilderHelper.tokenRegex;
 
 /**
  * Checks that compounds (if in the list) are not written as separate words.
@@ -33,11 +41,27 @@ public class CompoundRule extends AbstractCompoundRule {
 
   private static volatile CompoundRuleData compoundData;
 
+  private static final List<List<PatternToken>> ANTI_PATTERNS = Arrays.asList(
+    Arrays.asList(  // "i bland annat Sverige": "in, among others, Sweden", not "ibland"
+      token("i"),
+      token("bland"),
+      tokenRegex("annat|andra")
+    )
+  );
+
+  private final Supplier<List<DisambiguationPatternRule>> antiPatterns;
+
   public CompoundRule(ResourceBundle messages, Language lang, UserConfig userConfig) throws IOException {
     super(messages, lang, userConfig,
             "Dessa ord skrivs samman med bindestreck.",
             "Dessa ord skrivs samman.",
             "Dessa ord skrivs samman med eller utan bindestreck.");
+    antiPatterns = cacheAntiPatterns(lang, ANTI_PATTERNS);
+  }
+
+  @Override
+  public List<DisambiguationPatternRule> getAntiPatterns() {
+    return antiPatterns.get();
   }
 
   @Override

@@ -42,12 +42,22 @@ public class CompoundRuleTest extends AbstractCompoundRuleTest {
     check(0, "IP-Adress");
     check(0, "moll-tonart");
     check(0, "e-mail");
+    check(0, "Den används i bland annat Sverige.");
+    check(0, "I bland annat Norge är det så.");
+    check(0, "Data i bland annat system X behöver skyddas.");
     // incorrect:
     check(1, "skit bra", "skitbra");
     check(1, "skit-bra", "skitbra");
     check(1, "IP Adress", "IP-Adress");
     check(1, "moll tonart", "moll-tonart", "molltonart");
     check(1, "e mail", "e-mail");
+    // one-letter first part, joined form only (SAOL):
+    check(1, "i hop", "ihop");
+    check(1, "i bland", "ibland");
+    check(1, "å sido", "åsido");
+    check(1, "I bland", "Ibland");
+    // an error right before an antipattern is still found:
+    check(1, "Han kom åter igen i bland annat Norge.", "återigen");
   }
   
 }

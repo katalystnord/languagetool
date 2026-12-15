@@ -124,13 +124,15 @@ public abstract class AbstractCompoundRule extends Rule {
       // we need to extend the token list so we find matches at the end of the original list:
       if (i >= tokens.length) {
         token = new AnalyzedTokenReadings(new AnalyzedToken("", "", null), prevTokens.peek().getStartPos());
+      } else if (tokens[i].isImmunized()) {
+        // keep the token's place, but with a text no compound contains, so the
+        // words on either side of it are never joined ("Data i bland annat system")
+        token = new AnalyzedTokenReadings(new AnalyzedToken(IMMUNIZED_GAP, null, null), tokens[i].getStartPos());
       } else {
         token = tokens[i];
       }
       if (i == 0) {
         addToQueue(token, prevTokens);
-        continue;
-      } else if (token.isImmunized()) {
         continue;
       }
 
@@ -170,7 +172,9 @@ public abstract class AbstractCompoundRule extends Rule {
             msg = withoutHyphenMessage;
           }
           String[] parts = stringToCheck.split(" ");
-          if (parts.length > 0 && parts[0].length() == 1) {
+          // a one-letter first part ("e mail") takes a hyphen, unless the
+          // entry asks for the joined form only ("i hop" -> "ihop"):
+          if (parts.length > 0 && parts[0].length() == 1 && data.getDashSuggestion().contains(stringToCheck)) {
             replacement.clear();
             replacement.add(origStringToCheck.replace(' ', '-'));
             msg = withHyphenMessage;
@@ -297,10 +301,15 @@ public abstract class AbstractCompoundRule extends Rule {
     return str;
   }
 
+  private static final String IMMUNIZED_GAP = "\uFFFF";  // a noncharacter, never in text
+
   private boolean isNotAllUppercase(String str) {
     String[] parts = str.split(" ");
-    for (String part : parts) {
-      if (!"-".equals(part)) { // do not treat '-' as an upper-case word
+    for (int i = 0; i < parts.length; i++) {
+      String part = parts[i];
+      // do not treat '-' as an upper-case word, nor a one-letter first part
+      // ("I hop" at sentence start)
+      if (!"-".equals(part) && !(i == 0 && part.length() == 1)) {
         if (StringTools.isAllUppercase(part)) {
           return false;
         }
