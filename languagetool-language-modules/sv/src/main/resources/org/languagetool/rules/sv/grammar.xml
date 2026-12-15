@@ -242,7 +242,13 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
            preposition between the subject and "sin": an object in between
            can be the subject of an infinitive ("Jag bad honom ta sin
            bok"). Fixed phrases keep "sin" with any subject (§ 85 not 3). -->
+      <!-- Distributive "var sin" (one each): "Vi fick var sin bok". Not
+           when "var" is the verb right after the subject: "Jag var sin
+           egen chef" is an error. -->
       <antipattern>
+        <token>
+          <exception regexp="yes" case_sensitive="yes">Jag|Du|Vi|Ni</exception>
+        </token>
         <token regexp="yes">var|vart</token>
         <token regexp="yes">sin|sitt|sina</token>
       </antipattern>
@@ -271,6 +277,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <message>"sin" syftar bara på ett subjekt i tredje person. Menade du <suggestion>min</suggestion>, eller <suggestion>hans</suggestion>, <suggestion>hennes</suggestion> eller <suggestion>deras</suggestion> om det är någon annans?</message>
         <example correction="min|hans|hennes|deras">Jag tog <marker>sin</marker> bok.</example>
         <example>Jag är på sin höjd 160 cm lång.</example>
+        <example correction="min|hans|hennes|deras">Jag var <marker>sin</marker> egen chef.</example>
         <example>Jag tog min bok.</example>
         <example>Jag bad honom ta sin bok.</example>
         <example>Vi fick var sin bok.</example>
