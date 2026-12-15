@@ -170,7 +170,9 @@ public abstract class AbstractCompoundRule extends Rule {
             msg = withoutHyphenMessage;
           }
           String[] parts = stringToCheck.split(" ");
-          if (parts.length > 0 && parts[0].length() == 1) {
+          // a one-letter first part ("e mail") takes a hyphen, unless the
+          // entry asks for the joined form only ("i hop" -> "ihop"):
+          if (parts.length > 0 && parts[0].length() == 1 && data.getDashSuggestion().contains(stringToCheck)) {
             replacement.clear();
             replacement.add(origStringToCheck.replace(' ', '-'));
             msg = withHyphenMessage;

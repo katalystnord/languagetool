@@ -68,6 +68,10 @@ public class CompoundRuleTest extends AbstractCompoundRuleTest {
     check(1, "säkerhets uppdatering", "säkerhetsuppdatering");
     check(1, "tvåfaktors autentisering", "tvåfaktorsautentisering");
     check(1, "webb läsare", "webbläsare");
+    // one-letter first part, joined form only (SAOL):
+    check(1, "i hop", "ihop");
+    check(1, "i bland", "ibland");
+    check(1, "å sido", "åsido");
   }
   
 }
